@@ -553,6 +553,46 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    /* Login & Segregation of Duties */
+    .login-wall {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-grad);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .login-wall.hidden { display: none; }
+    .login-card { width: min(400px, 100%); padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+    .role-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .role-opt {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 140ms ease;
+    }
+    .role-opt.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .role-banner {
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .banner-gudang { background: var(--amber-soft); color: var(--amber-ink); border: 1px solid #fde68a; }
+    .banner-sopir { background: var(--purple-soft); color: #5b21b6; border: 1px solid #ddd6fe; }
+
     .mobile-only { display: none; }
     .print-only { display: none; }
     @media (max-width: 960px) {
@@ -591,9 +631,7 @@
 
       <nav id="nav" class="side-nav" aria-label="Navigasi utama"></nav>
 
-      <div class="side-foot">
-        <button type="button" class="btn secondary sm" style="width:100%" onclick="resetDemo()">Kosongkan Data</button>
-      </div>
+      <div class="side-foot" id="sideFoot"></div>
     </aside>
 
     <div class="main-col">
@@ -604,12 +642,9 @@
             <div id="avatarInit" class="avatar">RN</div>
             <div class="user-meta">
               <b id="userName">Rina</b>
-              <select id="roleSel" aria-label="Pilih peran aktif" onchange="setRole(this.value)">
-                <option value="kasir">Kasir · ITB POS</option>
-                <option value="gudang">Petugas Gudang</option>
-                <option value="sopir">Sopir Armada</option>
-              </select>
+              <span id="userRoleLbl" class="muted" style="font-size:11.5px;font-weight:600">Kasir · ITB POS</span>
             </div>
+            <button type="button" class="btn secondary sm" style="min-height:28px;padding:3px 10px;border-radius:999px" onclick="logout()">Keluar</button>
           </div>
         </div>
       </header>
@@ -626,6 +661,42 @@
     <div id="dlgBody" class="dlg-body"></div>
   </dialog>
 
+  <div id="loginWall" class="login-wall">
+    <form class="glass login-card" onsubmit="submitLogin(event)">
+      <div class="brand" style="padding:0">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        </div>
+        <span>BangunDO.</span>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:18px;font-weight:700;margin-bottom:4px">Login Sistem DO</div>
+        <div class="muted">Masuk sesuai divisi untuk menerapkan Segregation of Duties</div>
+      </div>
+      <div>
+        <label for="loginUser" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px">Username</label>
+        <input id="loginUser" type="text" placeholder="Contoh: kasir1" style="width:100%" autocomplete="username" required>
+      </div>
+      <div>
+        <label for="loginPass" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px">Password</label>
+        <input id="loginPass" type="password" placeholder="Masukkan password" style="width:100%" autocomplete="current-password" required>
+      </div>
+      <p id="loginErr" class="err" style="margin:0"></p>
+      <button type="submit" class="btn" style="width:100%;border-radius:12px;min-height:44px;font-size:14px">Masuk</button>
+      <div style="background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;color:var(--muted)">
+        <b style="color:var(--ink);display:block;margin-bottom:6px">Demo Akun (Segregation of Duties):</b>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 10px">
+          <div><b>kasir1</b> / 1234</div>
+          <div><b>gudang1</b> / 1234</div>
+          <div><b>sopir1</b> / 1234</div>
+          <div class="muted">Kasir · ITB POS</div>
+          <div class="muted">Petugas Gudang</div>
+          <div class="muted">Sopir Armada</div>
+        </div>
+      </div>
+    </form>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -641,9 +712,16 @@ const STATUS_META = {
 };
 
 const ROLES = {
-  kasir: { init: 'RN', name: 'Rina', user: 'Rina (Kasir 1)', pages: ['Dashboard', 'Log DO'] },
-  gudang: { init: 'BD', name: 'Budi', user: 'Budi (Kepala Gudang)', pages: ['Antrean Gudang', 'Dashboard', 'Log DO'] },
-  sopir: { init: 'DD', name: 'Dedi', user: 'Dedi (Armada B 9281)', pages: ['Tugas Sopir', 'Dashboard'] }
+  kasir: { init: 'RN', name: 'Rina', label: 'Kasir · ITB POS', user: 'Rina (Kasir 1)', pages: ['Dashboard', 'Log DO'] },
+  gudang: { init: 'BD', name: 'Budi', label: 'Petugas Gudang', user: 'Budi (Kepala Gudang)', pages: ['Antrean Gudang', 'Dashboard', 'Log DO'] },
+  sopir: { init: 'DD', name: 'Dedi', label: 'Sopir Armada', user: 'Dedi (Armada B 9281)', pages: ['Tugas Sopir', 'Dashboard'] }
+};
+
+// shortcut: hardcoded demo accounts, swap to API auth when backend exists
+const ACCOUNTS = {
+  kasir1: { password: '1234', role: 'kasir' },
+  gudang1: { password: '1234', role: 'gudang' },
+  sopir1: { password: '1234', role: 'sopir' }
 };
 
 const BIG_ICONS = {
@@ -701,6 +779,7 @@ function seedData() {
 }
 
 let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || seedData();
+let loggedIn = false;
 let role = 'kasir';
 let page = 'Dashboard';
 let activeId = state.orders[0]?.posId || '';
@@ -730,9 +809,33 @@ function notify(msg) {
 
 function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 function resetDemo() { state = seedData(); activeId = ''; save(); render(); notify('Semua data dikosongkan'); }
-function setRole(r) { role = r; page = ROLES[role].pages[0]; q = ''; statusFilter = ''; render(); }
 function go(p) { page = p; render(); }
 function selectOrder(id) { activeId = id; render(); }
+
+function submitLogin(e) {
+  e.preventDefault();
+  const user = $('loginUser').value.trim().toLowerCase();
+  const pass = $('loginPass').value;
+  const acc = ACCOUNTS[user];
+  if (!acc || acc.password !== pass) {
+    $('loginErr').textContent = 'Username atau password salah.';
+    return;
+  }
+  role = acc.role;
+  loggedIn = true;
+  page = ROLES[role].pages[0];
+  $('loginWall').classList.add('hidden');
+  render();
+  notify(`Login sebagai ${ROLES[role].name} (${ROLES[role].label})`);
+}
+
+function logout() {
+  loggedIn = false;
+  $('loginWall').classList.remove('hidden');
+  $('loginUser').value = '';
+  $('loginPass').value = '';
+  $('loginErr').textContent = '';
+}
 function pill(st) { return `<span class="pill ${STATUS_META[st] || 'st-wait'}">${esc(st)}</span>`; }
 
 function addLog(order, action, note) {
@@ -808,13 +911,17 @@ function submitPosJson() {
 function nextActionBtn(o, small) {
   const sm = small ? ' sm' : '';
   const id = esc(o.posId);
+  // Segregation of Duties: only the right role sees each action button
   if (['Menunggu Cek Gudang', 'Sedang Dicek Gudang', 'Bermasalah'].includes(o.status)) {
+    if (role !== 'gudang') return `<span class="muted" style="font-size:11px">Hanya Gudang</span>`;
     return `<button type="button" class="btn${sm}" onclick="event.stopPropagation();openWarehouseVerify('${id}')">Cek Gudang</button>`;
   }
   if (o.status === 'Siap Dikirim') {
+    if (role !== 'sopir') return `<span class="muted" style="font-size:11px">Hanya Sopir</span>`;
     return `<button type="button" class="btn${sm}" onclick="event.stopPropagation();driverDepart('${id}')">Kirim</button>`;
   }
   if (o.status === 'Dalam Pengiriman') {
+    if (role !== 'sopir') return `<span class="muted" style="font-size:11px">Hanya Sopir</span>`;
     return `<button type="button" class="btn success${sm}" onclick="event.stopPropagation();openDriverHandover('${id}')">Serah Terima</button>`;
   }
   return '';
@@ -1044,10 +1151,12 @@ function renderOrdersBody() {
 }
 
 function render() {
-  $('roleSel').value = role;
+  if (!loggedIn) return;
   $('avatarInit').textContent = ROLES[role].init;
   $('userName').textContent = ROLES[role].name;
+  $('userRoleLbl').textContent = ROLES[role].label;
   $('nav').innerHTML = ROLES[role].pages.map(p => `<button type="button" class="${p === page ? 'active' : ''}" onclick="go('${p}')">${NAV_ICONS[p] || ''}<span>${p}</span></button>`).join('');
+  $('sideFoot').innerHTML = role === 'kasir' ? '<button type="button" class="btn secondary sm" style="width:100%" onclick="resetDemo()">Kosongkan Data</button>' : '';
 
   const all = state.orders;
   if (!all.some(o => o.posId === activeId) && all.length) activeId = all[0].posId;
@@ -1128,18 +1237,18 @@ function render() {
         <div class="spot-actions">
           ${nextActionBtn(spot, false)}
           <button type="button" class="btn secondary" onclick="openDetail('${esc(spot.posId)}')">Detail &amp; Cetak DO</button>
-          <button type="button" class="btn secondary" onclick="simulatePosPull()">+ Tarik ITB POS</button>
-          <button type="button" class="btn secondary" onclick="openPosImportModal()">Impor JSON</button>
+          ${role === 'kasir' ? `<button type="button" class="btn secondary" onclick="simulatePosPull()">+ Tarik ITB POS</button>
+          <button type="button" class="btn secondary" onclick="openPosImportModal()">Impor JSON</button>` : ''}
         </div>
       </div>` : `
       <div class="glass spot-card">
         <div>
           <div class="spot-id">Belum ada Delivery Order</div>
-          <div class="spot-sub">Tarik transaksi baru dari ITB POS atau impor payload JSON untuk menerbitkan DO digital.</div>
+          <div class="spot-sub">${role === 'kasir' ? 'Tarik transaksi baru dari ITB POS atau impor payload JSON untuk menerbitkan DO digital.' : 'Belum ada transaksi DO. Hubungi kasir untuk memasukkan pesanan.'}</div>
         </div>
         <div class="spot-actions">
-          <button type="button" class="btn" onclick="simulatePosPull()">+ Tarik Transaksi ITB POS</button>
-          <button type="button" class="btn secondary" onclick="openPosImportModal()">Impor JSON POS</button>
+          ${role === 'kasir' ? `<button type="button" class="btn" onclick="simulatePosPull()">+ Tarik Transaksi ITB POS</button>
+          <button type="button" class="btn secondary" onclick="openPosImportModal()">Impor JSON POS</button>` : `<span class="muted">Hanya kasir yang dapat memasukkan pesanan baru.</span>`}
         </div>
       </div>`}
 
