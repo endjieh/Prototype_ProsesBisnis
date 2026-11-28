@@ -9,26 +9,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-grad: radial-gradient(circle at 50% 10%, #ffffff 0%, #eef0f5 52%, #e3e6ee 100%);
-      --card: rgba(255, 255, 255, 0.86);
+      --bg-grad: radial-gradient(circle at 50% 10%, #ffffff 0%, #f0f4f7 52%, #e2eaf0 100%);
+      --card: rgba(255, 255, 255, 0.88);
       --card-border: rgba(255, 255, 255, 0.96);
-      --line: #e5e7eb;
-      --ink: #111827;
-      --ink-2: #374151;
-      --muted: #6b7280;
-      --purple: #8b5cf6;
-      --purple-soft: #ede9fe;
-      --lime: #bef264;
-      --lime-ink: #365314;
-      --amber: #f59e0b;
-      --amber-soft: #fef3c7;
-      --amber-ink: #92400e;
-      --blue-soft: #dbeafe;
-      --blue-ink: #1e40af;
-      --red-soft: #fee2e2;
-      --red-ink: #991b1b;
-      --shadow: 0 8px 30px rgba(17, 24, 39, 0.05);
-      --shadow-sm: 0 2px 10px rgba(17, 24, 39, 0.04);
+      --line: #d8e2ea;
+      --ink: #131B2B;
+      --ink-2: #2F4A63;
+      --muted: #5B91A3;
+      --primary: #131B2B;
+      --secondary: #2F4A63;
+      --tertiary: #5B91A3;
+      --accent-soft: #CFEAE0;
+      --accent-soft-ink: #131B2B;
+      --shadow: 0 8px 30px rgba(19, 27, 43, 0.06);
+      --shadow-sm: 0 2px 10px rgba(19, 27, 43, 0.04);
       --r: 18px;
     }
 
@@ -42,7 +36,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    :focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; }
     }
@@ -244,11 +238,11 @@
       gap: 12px;
     }
     .lime-card {
-      background: linear-gradient(155deg, #ecfccb 0%, #bef264 100%);
+      background: linear-gradient(155deg, #CFEAE0 0%, #b8e2d4 100%);
       border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: var(--r);
       padding: 18px;
-      color: var(--lime-ink);
+      color: #131B2B;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
@@ -356,13 +350,13 @@
       place-items: center;
       flex-shrink: 0;
     }
-    .ico-lime { background: rgba(54, 83, 20, 0.12); color: var(--lime-ink); }
-    .ico-amber { background: var(--amber-soft); color: var(--amber-ink); }
-    .ico-purple { background: var(--purple-soft); color: #5b21b6; }
+    .ico-lime { background: rgba(19, 27, 43, 0.08); color: #131B2B; }
+    .ico-amber { background: rgba(91, 145, 163, 0.16); color: #2F4A63; }
+    .ico-purple { background: rgba(47, 74, 99, 0.14); color: #131B2B; }
 
     .tele-val { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
     .tele-lbl { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
-    .lime-card .tele-lbl { color: rgba(54, 83, 20, 0.8); }
+    .lime-card .tele-lbl { color: rgba(19, 27, 43, 0.7); }
 
     /* Horizontal DO Quick Strip (clean, no icon clutter) */
     .do-strip {
@@ -386,8 +380,8 @@
     .do-chip:hover { background: rgba(255, 255, 255, 0.92); }
     .do-chip.active {
       background: #ffffff;
-      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.08);
-      border-color: #c4b5fd;
+      box-shadow: 0 6px 20px rgba(19, 27, 43, 0.08);
+      border-color: #5B91A3;
       transform: translateY(-2px);
     }
     .do-chip-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
@@ -483,12 +477,12 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    .st-wait { background: #f3f4f6; color: #374151; }
-    .st-check { background: var(--amber-soft); color: var(--amber-ink); }
-    .st-ready { background: var(--blue-soft); color: var(--blue-ink); }
-    .st-ship { background: var(--purple-soft); color: #5b21b6; }
-    .st-done { background: var(--lime); color: var(--lime-ink); }
-    .st-issue { background: var(--red-soft); color: var(--red-ink); }
+    .st-wait { background: #e5ebf0; color: #2F4A63; }
+    .st-check { background: rgba(91, 145, 163, 0.2); color: #131B2B; }
+    .st-ready { background: #CFEAE0; color: #131B2B; }
+    .st-ship { background: rgba(47, 74, 99, 0.18); color: #131B2B; }
+    .st-done { background: #2F4A63; color: #ffffff; }
+    .st-issue { background: #fee2e2; color: #991b1b; }
 
     .sku-tag {
       display: inline-block;
@@ -741,12 +735,12 @@ const MINI_TRUCK_SVG = `
 </svg>`;
 
 const TRACK_COLOR = {
-  'Menunggu Cek Gudang': '#94a3b8',
-  'Sedang Dicek Gudang': '#f59e0b',
-  'Siap Dikirim': '#3b82f6',
-  'Dalam Pengiriman': '#8b5cf6',
-  'Terkirim': '#65a30d',
-  'Bermasalah': '#ef4444'
+  'Menunggu Cek Gudang': '#5B91A3',
+  'Sedang Dicek Gudang': '#2F4A63',
+  'Siap Dikirim': '#5B91A3',
+  'Dalam Pengiriman': '#2F4A63',
+  'Terkirim': '#131B2B',
+  'Bermasalah': '#dc2626'
 };
 
 function getOrderPct(st) {
@@ -1019,23 +1013,23 @@ function renderChart() {
   // X labels
   const xLabels = pts.map(p => `<text x="${p.x}" y="${H - 4}" text-anchor="middle" fill="#9ca3af" font-size="8" font-family="inherit" font-weight="500">${p.label}</text>`).join('');
   // Dots
-  const dots = pts.map((p, i) => `<circle class="chart-dot" cx="${p.x}" cy="${p.y}" r="4" fill="#fff" stroke="#8b5cf6" stroke-width="2" data-idx="${i}" onmouseenter="showChartTip(event,${i})" onmouseleave="hideChartTip()"/>`).join('');
+  const dots = pts.map((p, i) => `<circle class="chart-dot" cx="${p.x}" cy="${p.y}" r="4" fill="#fff" stroke="#2F4A63" stroke-width="2" data-idx="${i}" onmouseenter="showChartTip(event,${i})" onmouseleave="hideChartTip()"/>`).join('');
 
   wrap.innerHTML = `
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:${H}px" aria-hidden="true">
       <defs>
         <linearGradient id="gChartFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.02"/>
+          <stop offset="0%" stop-color="#2F4A63" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#5B91A3" stop-opacity="0.02"/>
         </linearGradient>
         <filter id="glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
       ${gridLines}
       ${xLabels}
       <path d="${areaPath}" fill="url(#gChartFill)" class="chart-area"/>
-      <path d="${linePath}" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chart-line" filter="url(#glow)"/>
+      <path d="${linePath}" fill="none" stroke="#2F4A63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chart-line" filter="url(#glow)"/>
       ${dots}
-      ${pts.length && pts[pts.length - 1].count > 0 ? `<circle cx="${pts[pts.length - 1].x}" cy="${pts[pts.length - 1].y}" r="6" fill="#8b5cf6" opacity="0.18"><animate attributeName="r" values="6;10;6" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.18;0.06;0.18" dur="2s" repeatCount="indefinite"/></circle>` : ''}
+      ${pts.length && pts[pts.length - 1].count > 0 ? `<circle cx="${pts[pts.length - 1].x}" cy="${pts[pts.length - 1].y}" r="6" fill="#2F4A63" opacity="0.2"><animate attributeName="r" values="6;10;6" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.06;0.2" dur="2s" repeatCount="indefinite"/></circle>` : ''}
     </svg>
     <div class="chart-tip" id="chartTip"></div>`;
 }
@@ -1101,9 +1095,9 @@ function renderKlatenMap() {
 
   const polys = KLATEN_AREAS.map(a => {
     const c = counts[a.id];
-    let fill = '#e5e7eb';
-    if (c >= highThresh && c > 0) { fill = '#a78bfa'; highVol++; }
-    else if (c > 0) { fill = '#fcd34d'; lowVol++; }
+    let fill = '#dbe5ec';
+    if (c >= highThresh && c > 0) { fill = '#2F4A63'; highVol++; }
+    else if (c > 0) { fill = '#5B91A3'; lowVol++; }
     return `<path class="map-poly" d="${a.d}" fill="${fill}" onmouseenter="showMapTip('${esc(a.name)}',${c},${a.cx},${a.cy})" onmouseleave="hideMapTip()" onclick="q='${esc(a.name)}';renderOrdersBody();notify('Filter: ${esc(a.name)}')"/>`;
   }).join('');
 
@@ -1121,8 +1115,8 @@ function renderKlatenMap() {
         <div><div class="map-stat-lbl">Selesai terkirim</div><div class="map-stat-val">${donePct}%</div></div>
       </div>
       <div class="map-legend">
-        <span><i class="map-dot" style="background:#a78bfa"></i><b>${highVol}</b> High Vol.</span>
-        <span><i class="map-dot" style="background:#fcd34d"></i><b>${lowVol}</b> Low Vol.</span>
+        <span><i class="map-dot" style="background:#2F4A63"></i><b>${highVol}</b> High Vol.</span>
+        <span><i class="map-dot" style="background:#5B91A3"></i><b>${lowVol}</b> Low Vol.</span>
       </div>
     </div>`;
 }
