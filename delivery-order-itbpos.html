@@ -161,7 +161,7 @@
     /* Clean 12-col Overview Bento */
     .overview {
       display: grid;
-      grid-template-columns: 7fr 5fr;
+      grid-template-columns: 1.05fr 1fr;
       gap: 16px;
       margin-bottom: 14px;
       align-items: stretch;
@@ -275,6 +275,79 @@
       justify-content: space-between;
       gap: 12px;
     }
+    /* Interactive chart */
+    .chart-wrap { position: relative; width: 100%; }
+    .chart-wrap svg { display: block; width: 100%; }
+    .chart-dot { transition: r 120ms ease; cursor: pointer; }
+    .chart-dot:hover { r: 6; }
+    .chart-tip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--ink);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 120ms ease, transform 120ms ease;
+      z-index: 5;
+    }
+    .chart-tip.show { opacity: 1; transform: translateY(0); }
+    .chart-line { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawLine 1s ease forwards; }
+    @keyframes drawLine { to { stroke-dashoffset: 0; } }
+    @keyframes fadeArea { from { opacity: 0; } to { opacity: 1; } }
+    .chart-area { animation: fadeArea 1s ease forwards; }
+
+    /* Interactive Klaten Distribution Map */
+    .map-card { padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .map-svg-wrap { position: relative; width: 100%; }
+    .map-svg-wrap svg { display: block; width: 100%; height: 150px; }
+    .map-poly { cursor: pointer; stroke: #fff; stroke-width: 2; stroke-linejoin: round; transition: opacity 140ms ease, filter 140ms ease; }
+    .map-poly:hover { opacity: 0.85; filter: brightness(0.96); }
+    .map-tip {
+      position: absolute;
+      pointer-events: none;
+      background: #111827;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate(-50%, -100%);
+      transition: opacity 120ms ease;
+      z-index: 6;
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.18);
+    }
+    .map-tip::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: #111827;
+    }
+    .map-tip.show { opacity: 1; }
+    .map-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+    }
+    .map-stats { display: flex; gap: 28px; flex-wrap: wrap; }
+    .map-stat-lbl { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .map-stat-val { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .map-legend { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+    .map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .map-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
     .big-ico {
       width: 48px;
       height: 48px;
@@ -636,6 +709,7 @@ let page = 'Dashboard';
 let activeId = state.orders[0]?.posId || '';
 let q = '';
 let statusFilter = '';
+let mapPeriod = 'today';
 let toastTimer = null;
 
 const $ = id => document.getElementById(id);
@@ -678,9 +752,12 @@ function filteredOrders(overrideStatuses) {
 }
 
 const MOCK_POS_POOL = [
-  { customer: 'PT Bangun Jaya Abadi', phone: '0811-7720-551', address: 'Jl. Boulevard Graha Raya N1, Pondok Aren', paymentStatus: 'Lunas', items: [{ sku: 'BES-012', name: 'Besi Beton Ulir Ø12mm', unit: 'Batang', qty: 50 }, { sku: 'SMN-050', name: 'Semen Gresik 50 kg', unit: 'Sak', qty: 40 }] },
-  { customer: 'Bpk. Ahmad Fauzi', phone: '0821-4490-1203', address: 'Cluster Verona E2/7, Gading Serpong', paymentStatus: 'Lunas', items: [{ sku: 'KRM-6060', name: 'Granit Lantai 60x60 Cream', unit: 'Dus', qty: 24 }, { sku: 'NAT-001', name: 'Semen Nat Keramik 1 kg', unit: 'Bks', qty: 10 }] },
-  { customer: 'Toko Mitra Renovasi', phone: '0878-5512-8801', address: 'Jl. Ciater Raya No. 45, Serpong', paymentStatus: 'Tempo 7 Hari', items: [{ sku: 'TRK-012', name: 'Triplek 12mm Full', unit: 'Lembar', qty: 18 }, { sku: 'CAT-025', name: 'Cat Tembok 25 kg Putih', unit: 'Pail', qty: 4 }] }
+  { customer: 'PT Bangun Jaya Abadi', phone: '0811-7720-551', address: 'Jl. Pemuda No. 88, Klaten Tengah, Klaten', paymentStatus: 'Lunas', items: [{ sku: 'BES-012', name: 'Besi Beton Ulir Ø12mm', unit: 'Batang', qty: 50 }, { sku: 'SMN-050', name: 'Semen Gresik 50 kg', unit: 'Sak', qty: 40 }] },
+  { customer: 'Bpk. Ahmad Fauzi', phone: '0821-4490-1203', address: 'Jl. Slamet Riyadi No. 112, Surakarta (Solo)', paymentStatus: 'Lunas', items: [{ sku: 'KRM-6060', name: 'Granit Lantai 60x60 Cream', unit: 'Dus', qty: 24 }, { sku: 'NAT-001', name: 'Semen Nat Keramik 1 kg', unit: 'Bks', qty: 10 }] },
+  { customer: 'Toko Mitra Renovasi', phone: '0878-5512-8801', address: 'Jl. Kaliurang Km 7, Sleman, DIY', paymentStatus: 'Tempo 7 Hari', items: [{ sku: 'TRK-012', name: 'Triplek 12mm Full', unit: 'Lembar', qty: 18 }, { sku: 'CAT-025', name: 'Cat Tembok 25 kg Putih', unit: 'Pail', qty: 4 }] },
+  { customer: 'CV Karya Mandiri', phone: '0813-9012-4411', address: 'Jl. Malioboro No. 45, Kota Yogyakarta, DIY', paymentStatus: 'Lunas', items: [{ sku: 'SMN-050', name: 'Semen Gresik 50 kg', unit: 'Sak', qty: 60 }, { sku: 'PAS-001', name: 'Pasir Merapi 1 Truk', unit: 'Rit', qty: 2 }] },
+  { customer: 'Ibu Siti Aminah', phone: '0856-4123-7789', address: 'Jl. Pandanaran No. 15, Boyolali', paymentStatus: 'Lunas', items: [{ sku: 'GYP-009', name: 'Gypsum Board 9mm', unit: 'Lembar', qty: 30 }] },
+  { customer: 'Proyek Perumahan Griya', phone: '0812-2788-9900', address: 'Jl. Jenderal Sudirman No. 21, Sukoharjo', paymentStatus: 'Tempo 14 Hari', items: [{ sku: 'BES-010', name: 'Besi Beton Ø10mm', unit: 'Batang', qty: 80 }] }
 ];
 
 function ingestPosOrder(posPayload) {
@@ -792,6 +869,168 @@ function renderCards(list, emptyMsg) {
     </div>`;
   }).join('')}</div>`;
 }
+
+function renderChart() {
+  const wrap = $('doChart');
+  if (!wrap) return;
+  // Build 7-day data from orders (group by date)
+  const dayMap = {};
+  state.orders.forEach(o => {
+    const d = (o.createdAt || '').slice(0, 10);
+    if (d) dayMap[d] = (dayMap[d] || 0) + 1;
+  });
+  // Always show 7 days ending today
+  const today = new Date();
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today); d.setDate(d.getDate() - i);
+    const key = d.toISOString().slice(0, 10);
+    const label = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'][d.getDay()];
+    days.push({ key, label, count: dayMap[key] || 0 });
+  }
+  const maxV = Math.max(1, ...days.map(d => d.count));
+  const W = 300, H = 90, pad = { l: 28, r: 12, t: 10, b: 22 };
+  const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+  const pts = days.map((d, i) => ({
+    x: pad.l + (i / 6) * cw,
+    y: pad.t + ch - (d.count / maxV) * ch,
+    ...d
+  }));
+  // Smooth cubic bezier path
+  let linePath = `M${pts[0].x},${pts[0].y}`;
+  for (let i = 1; i < pts.length; i++) {
+    const cp = (pts[i].x - pts[i - 1].x) * 0.4;
+    linePath += ` C${pts[i - 1].x + cp},${pts[i - 1].y} ${pts[i].x - cp},${pts[i].y} ${pts[i].x},${pts[i].y}`;
+  }
+  const areaPath = linePath + ` L${pts[pts.length - 1].x},${pad.t + ch} L${pts[0].x},${pad.t + ch} Z`;
+  // Grid lines
+  const gridSteps = Math.min(maxV, 4);
+  let gridLines = '';
+  for (let i = 0; i <= gridSteps; i++) {
+    const y = pad.t + ch - (i / gridSteps) * ch;
+    const val = Math.round((i / gridSteps) * maxV);
+    gridLines += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#e5e7eb" stroke-width="0.7" stroke-dasharray="${i === 0 ? '0' : '3,3'}"/>`;
+    gridLines += `<text x="${pad.l - 5}" y="${y + 3.5}" text-anchor="end" fill="#9ca3af" font-size="8" font-family="inherit">${val}</text>`;
+  }
+  // X labels
+  const xLabels = pts.map(p => `<text x="${p.x}" y="${H - 4}" text-anchor="middle" fill="#9ca3af" font-size="8" font-family="inherit" font-weight="500">${p.label}</text>`).join('');
+  // Dots
+  const dots = pts.map((p, i) => `<circle class="chart-dot" cx="${p.x}" cy="${p.y}" r="4" fill="#fff" stroke="#8b5cf6" stroke-width="2" data-idx="${i}" onmouseenter="showChartTip(event,${i})" onmouseleave="hideChartTip()"/>`).join('');
+
+  wrap.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:${H}px" aria-hidden="true">
+      <defs>
+        <linearGradient id="gChartFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.02"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      ${gridLines}
+      ${xLabels}
+      <path d="${areaPath}" fill="url(#gChartFill)" class="chart-area"/>
+      <path d="${linePath}" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chart-line" filter="url(#glow)"/>
+      ${dots}
+      ${pts.length && pts[pts.length - 1].count > 0 ? `<circle cx="${pts[pts.length - 1].x}" cy="${pts[pts.length - 1].y}" r="6" fill="#8b5cf6" opacity="0.18"><animate attributeName="r" values="6;10;6" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.18;0.06;0.18" dur="2s" repeatCount="indefinite"/></circle>` : ''}
+    </svg>
+    <div class="chart-tip" id="chartTip"></div>`;
+}
+// shortcut: tooltip positioned relative to chart-wrap; works at current layout, may need adjust if chart moves
+window.showChartTip = function(e, idx) {
+  const wrap = $('doChart');
+  if (!wrap) return;
+  const dot = e.target;
+  const rect = wrap.getBoundingClientRect();
+  const dRect = dot.getBoundingClientRect();
+  const tip = $('chartTip');
+  // Build 7-day data again to get label
+  const today = new Date();
+  const days = [];
+  const dayMap = {};
+  state.orders.forEach(o => { const d = (o.createdAt || '').slice(0, 10); if (d) dayMap[d] = (dayMap[d] || 0) + 1; });
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today); d.setDate(d.getDate() - i);
+    const key = d.toISOString().slice(0, 10);
+    const label = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'][d.getDay()];
+    days.push({ key, label, count: dayMap[key] || 0 });
+  }
+  const day = days[idx];
+  if (!day) return;
+  tip.textContent = `${day.label}, ${day.key.slice(5)} — ${day.count} DO`;
+  tip.classList.add('show');
+  const tx = dRect.left - rect.left + dRect.width / 2 - tip.offsetWidth / 2;
+  const ty = dRect.top - rect.top - tip.offsetHeight - 8;
+  tip.style.left = Math.max(0, tx) + 'px';
+  tip.style.top = ty + 'px';
+};
+window.hideChartTip = function() { const t = $('chartTip'); if (t) t.classList.remove('show'); };
+
+const KLATEN_AREAS = [{"id":"boyolali","name":"Boyolali","keys":["boyolali"],"cx":160,"cy":60,"d":"M108,82L124.9,88.3L138.2,105L139.9,98.6L144.7,95.5L149.2,96.3L149.8,92.6L168.9,97.2L173.4,89.8L170.6,88.8L170.2,85.7L183.6,84.1L188.7,86.1L190.2,84L188.1,72L181.9,68.8L183.9,67L181.4,64.3L182.1,59.6L187.7,55L185.1,53.8L187.8,47.3L186.1,37.5L187.6,35.1L192.3,35.9L192.5,30L198,25.3L193.5,23L186,31L181,31.7L184.5,22.3L179.7,20.9L181.5,19.2L176.7,16.7L176.4,12L166.6,21.4L169.5,26.2L167,31L154.8,27.1L156.5,35.4L153.6,36.3L153.8,40.2L149.9,40.6L149.6,45.1L152.1,48.5L158.4,48.3L154.3,57.6L156.8,61.5L156.4,66.5L153.2,69.6L154.1,71.3L158.9,69.9L155.2,73L161.2,74.9L161.1,79L150.1,77.9L145.5,72.6L147.7,73.1L146.2,69.7L149.7,69.9L145.4,65.2L144.3,68.5L144,65.6L142,66.8L141.3,70.6L139.3,67.1L134.2,68.2L132.8,62.3L127.9,61.4L123.2,63.6L117.3,76.8L108,82Z M145.9,70.9L145.4,70.6L146,70.5L145.9,70.9Z"},{"id":"surakarta","name":"Surakarta (Solo)","keys":["surakarta","solo"],"cx":188,"cy":91,"d":"M181.4,89.3L183.9,93.9L187.5,93.1L190.7,97.4L193.3,97.5L200.1,88.6L190.1,84L186.5,88.9L181.4,89.3Z"},{"id":"karanganyar","name":"Karanganyar","keys":["karanganyar"],"cx":219,"cy":99,"d":"M170,87.2L186.5,88.9L187.4,86L177.6,84L170,87.2Z M188.1,72L190.5,85.1L197.5,86.2L200.1,88.5L198.7,92.3L208.3,95.5L206.5,101.1L214.7,101.9L214.9,111.5L217.3,114.2L213.7,124.6L218.9,124.8L220,128L218.3,129.7L218.7,130.5L228,128.3L233.3,132.8L234.2,128.3L245.3,124.2L245.7,126.3L250.6,120.9L258.9,119.5L261,101.2L253.6,91.7L252.5,84.4L249.1,81.8L245.6,85.5L241.8,85.4L239.5,84.3L239.5,79.5L236.7,78.9L232.3,81.8L233,86.6L213.4,78.7L200.7,77.6L194.8,72.1L188.1,72Z"},{"id":"klaten","name":"Klaten","keys":["klaten","delanggu","ceper","pedan","jatinom","prambanan"],"cx":157,"cy":113,"d":"M120.9,87.4L129.4,129.7L133.2,130.6L136.7,135.6L144,132.9L147.1,137.5L159,134.7L160.5,136.8L162.9,133.3L165,137.1L170.7,136.4L181.6,120.4L181.3,114.2L183.8,113.7L183.1,110.7L187.1,106.3L180.4,105.2L181,102.7L176.9,101.5L176.6,98.2L157.4,95.8L149.8,92.6L149.2,96.3L144.7,95.5L139.9,98.6L138.2,105L126.1,89.4L120.9,87.4Z"},{"id":"sukoharjo","name":"Sukoharjo","keys":["sukoharjo"],"cx":189,"cy":111,"d":"M168.9,97.1L176.6,98.2L176.9,101.5L181,102.7L180.4,105.2L187.1,106.4L183.1,110.7L183.8,113.7L181.3,114.2L181.6,120.4L171.4,133.4L178.3,140.5L181.6,137.4L184.5,139.1L184.4,136L188.4,134.2L197.5,138.5L198.5,128.3L201.7,125.9L207.9,127.6L212.8,132.1L213.7,120.9L217.3,114.2L214.9,111.5L214.7,101.9L206.5,101.1L208.3,95.5L198.6,92.3L194.8,96.6L190.7,97.4L187.5,93.1L183.9,93.9L181.8,88.2L173.2,86.8L170.9,87.5L173.4,89.8L168.9,97.1Z"},{"id":"sleman","name":"Sleman (DIY)","keys":["sleman"],"cx":108,"cy":131,"d":"M77.7,125L80.9,138.7L90.9,133.1L91.3,142.3L96.7,140.4L96.7,137.1L99.1,137.4L103.2,129.7L111.2,133.8L116.1,133.4L117.8,142.9L122.3,139.8L134.6,141.8L139.5,138.9L140.3,134.4L136.7,135.6L133.2,130.6L129.4,129.7L120.9,87.4L94.2,108.8L88.3,118.5L80.9,119.7L77.7,125Z"},{"id":"yogyakarta","name":"Kota Yogyakarta","keys":["yogyakarta","jogja","diy"],"cx":108,"cy":137,"d":"M103.2,129.7L103.1,140.7L107.5,140.5L110,143.5L111,141L113.4,142.4L111.7,133.8L106.3,130.2L103.2,129.7Z"},{"id":"bantul","name":"Bantul (DIY)","keys":["bantul"],"cx":108,"cy":152,"d":"M75.4,170.3L100.9,178.7L99.3,173.3L103.2,172.3L102.5,168.6L111.6,169.9L111.6,167.3L120.3,167.3L121.5,163.5L122.5,167.3L124.7,164.9L124.1,167.5L126.6,168.1L125.8,164.7L129.5,161.8L130.5,154.7L126.5,152.8L124.9,148.4L128.8,143L134.9,142L127.5,139.2L117.8,142.9L116.1,133.4L111.9,133.2L113.4,142.4L111,141L110,143.5L107.5,140.5L103.1,140.7L103,129.9L99.1,137.4L96.7,137.1L96.7,140.4L91.3,142.3L91.3,133.2L89.5,133.3L81.6,137.6L78.6,142.8L88.2,152.7L88.2,158.3L83.6,159.9L75.4,170.3Z"},{"id":"gunungkidul","name":"Gunungkidul","keys":["gunungkidul","wonosari"],"cx":151,"cy":177,"d":"M99.2,174.5L107.5,186.9L119,192.2L150.3,200.7L152.2,202L152.4,202L152.8,202.2L153,202.3L153.2,202.4L153.7,202.6L154.4,203.1L156.6,203.8L157.9,205L159.5,205.3L159.9,205.9L166.7,208.5L169.8,207.9L170.1,211.1L186.9,209L193.7,211.6L194.5,206.8L190.2,204.4L192.8,199L189.9,199.4L187,203.8L184.6,201.8L183.2,186.3L178.9,178.1L184.2,149.5L184.5,139.1L182.1,137.5L178.4,140.6L172.8,134.6L166.8,137.5L162.9,133.3L160.5,136.8L159,134.7L147.1,137.5L145.2,136.9L146.3,134L141.8,132.8L138.9,140.3L128.8,143L124.9,148.4L126.5,152.8L130.5,154.7L129.5,161.8L125.8,164.7L126.7,168L124.1,167.5L124.6,164.8L122.5,167.3L121.5,163.5L120.3,167.3L111.6,167.3L111.6,169.9L102.5,168.6L103.2,172.3L99.2,174.5Z M153,202.3L153.1,202.3L153.2,202.4L153,202.3Z"},{"id":"wonogiri","name":"Wonogiri","keys":["wonogiri"],"cx":231,"cy":160,"d":"M178.9,178.1L183.2,186.1L185.4,203.1L192.8,199L190.2,204.4L194.5,206.8L194.2,212.1L207.6,213L205.7,207.1L207.5,196.9L215.8,185.2L223.5,188.9L231.4,188.6L238.2,185.5L237.3,180.1L239.2,178.1L242.2,179.2L242.1,185.7L245.9,184.1L248.3,185.6L250.3,176.9L247.9,168.3L252.3,167.1L253.4,159.2L259.1,158.2L261.8,162.2L265.3,159.6L270.9,163.8L275.5,162.5L280.6,147.6L284.6,146.1L280.7,136.2L277.4,133.9L279.1,125.2L276.2,123.7L269.5,126.8L260.6,119.5L253.1,120L245.7,126.3L245.3,124.2L234.2,128.3L233.3,132.8L228,128.3L218.8,130.6L219.9,127.1L217.2,123.6L213.7,124.6L212.7,132.2L206.7,127.1L199.2,127.1L197.4,138.5L189,134.3L184.1,136.4L184.2,149.5L178.9,178.1Z"}];
+
+function detectArea(addr) {
+  const s = (addr || '').toLowerCase();
+  const hit = KLATEN_AREAS.find(a => a.keys.some(k => s.includes(k)));
+  return hit ? hit.id : 'klaten';
+}
+
+function ordersInPeriod(period) {
+  if (period === 'all') return state.orders;
+  const days = period === 'today' ? 0 : period === '7d' ? 7 : period === '30d' ? 30 : 90;
+  const cutoff = new Date();
+  cutoff.setHours(0, 0, 0, 0);
+  cutoff.setDate(cutoff.getDate() - days);
+  return state.orders.filter(o => {
+    const d = new Date((o.createdAt || '').replace(' ', 'T'));
+    return isNaN(d) ? true : d >= cutoff;
+  });
+}
+
+function renderKlatenMap() {
+  const wrap = $('klatenMap');
+  if (!wrap) return;
+  const list = ordersInPeriod(mapPeriod);
+  const counts = Object.fromEntries(KLATEN_AREAS.map(a => [a.id, 0]));
+  list.forEach(o => { counts[detectArea(o.address)]++; });
+  const maxC = Math.max(1, ...Object.values(counts));
+  const highThresh = Math.max(2, Math.ceil(maxC * 0.6));
+  let highVol = 0, lowVol = 0;
+
+  const polys = KLATEN_AREAS.map(a => {
+    const c = counts[a.id];
+    let fill = '#e5e7eb';
+    if (c >= highThresh && c > 0) { fill = '#a78bfa'; highVol++; }
+    else if (c > 0) { fill = '#fcd34d'; lowVol++; }
+    return `<path class="map-poly" d="${a.d}" fill="${fill}" onmouseenter="showMapTip('${esc(a.name)}',${c},${a.cx},${a.cy})" onmouseleave="hideMapTip()" onclick="q='${esc(a.name)}';renderOrdersBody();notify('Filter: ${esc(a.name)}')"/>`;
+  }).join('');
+
+  const done = list.filter(o => o.status === 'Terkirim').length;
+  const donePct = list.length ? Math.round((done / list.length) * 100) : 0;
+
+  wrap.innerHTML = `
+    <div class="map-svg-wrap">
+      <svg viewBox="0 0 360 225" aria-label="Peta distribusi Klaten">${polys}</svg>
+      <div class="map-tip" id="mapTip"></div>
+    </div>
+    <div class="map-foot">
+      <div class="map-stats">
+        <div><div class="map-stat-lbl">Total pengiriman</div><div class="map-stat-val">${list.length}</div></div>
+        <div><div class="map-stat-lbl">Selesai terkirim</div><div class="map-stat-val">${donePct}%</div></div>
+      </div>
+      <div class="map-legend">
+        <span><i class="map-dot" style="background:#a78bfa"></i><b>${highVol}</b> High Vol.</span>
+        <span><i class="map-dot" style="background:#fcd34d"></i><b>${lowVol}</b> Low Vol.</span>
+      </div>
+    </div>`;
+}
+window.showMapTip = function(name, count, cx, cy) {
+  const t = $('mapTip');
+  if (!t) return;
+  t.textContent = `${name} · ${count} pengiriman`;
+  t.style.left = ((cx / 360) * 100) + '%';
+  t.style.top = ((cy / 225) * 100 - 4) + '%';
+  t.classList.add('show');
+};
+window.hideMapTip = function() { const t = $('mapTip'); if (t) t.classList.remove('show'); };
 
 function renderOrdersBody() {
   const box = $('ordersBody');
@@ -924,30 +1163,30 @@ function render() {
           </div>
         </div>
 
-        <div class="glass tele-wide">
+        <div class="glass tele-card">
           <div class="tele-wide-head">
-            <div style="display:flex;align-items:center;gap:14px">
-              <div class="big-ico ico-purple" aria-hidden="true">${BIG_ICONS.pos}</div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="big-ico ico-purple" style="width:38px;height:38px;border-radius:11px" aria-hidden="true">${BIG_ICONS.pos}</div>
               <div>
-                <div class="tele-val">${all.length} DO <span class="muted" style="font-size:13px;font-weight:600">(${doneCount} terkirim)</span></div>
-                <div class="tele-lbl">Sinkronisasi Faktur ITB POS</div>
+                <div class="tele-val" style="font-size:20px">${all.length} DO <span class="muted" style="font-size:11.5px;font-weight:600">(${doneCount} terkirim)</span></div>
+                <div class="tele-lbl">Sinkronisasi ITB POS</div>
               </div>
             </div>
             <span class="pill st-ship">Aktif</span>
           </div>
-          <svg viewBox="0 0 280 56" style="width:100%;height:56px;display:block" aria-hidden="true">
-            <defs>
-              <linearGradient id="gLav" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.28"/>
-                <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <path d="M8 46 Q55 40 95 30 T185 20 T240 14 L272 10 L272 52 L8 52 Z" fill="url(#gLav)"/>
-            <path d="M8 46 Q55 40 95 30 T185 20 T240 14 L272 10" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="95" cy="30" r="3.5" fill="#fff" stroke="#8b5cf6" stroke-width="2"/>
-            <circle cx="185" cy="20" r="3.5" fill="#fff" stroke="#8b5cf6" stroke-width="2"/>
-            <circle cx="272" cy="10" r="4" fill="#fff" stroke="#8b5cf6" stroke-width="2.2"/>
-          </svg>
+          <div class="chart-wrap" id="doChart"></div>
+        </div>
+
+        <div class="glass map-card">
+          <div class="tele-wide-head">
+            <b style="font-size:13.5px">Peta Distribusi</b>
+            <select aria-label="Pilih periode peta" onchange="mapPeriod=this.value;renderKlatenMap()" style="min-height:28px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600">
+              ${[['today', 'Hari Ini'], ['7d', '1 Minggu'], ['30d', '1 Bulan'], ['90d', '3 Bulan'], ['all', 'Semua']].map(([k, lbl]) =>
+                `<option value="${k}" ${mapPeriod === k ? 'selected' : ''}>${lbl}</option>`
+              ).join('')}
+            </select>
+          </div>
+          <div id="klatenMap"></div>
         </div>
       </div>
     </section>
@@ -984,6 +1223,8 @@ function render() {
     </section>
   `;
   renderOrdersBody();
+  renderChart();
+  renderKlatenMap();
 }
 
 function openDetail(id) {
@@ -1082,7 +1323,8 @@ function submitWarehouse(id, targetStatus) {
     if (updated.some(it => !it.checked)) { $('whErr').textContent = 'Centang semua item sebelum menerbitkan DO.'; return; }
     if (updated.some(it => it.actualQty !== it.qty && !it.note)) { $('whErr').textContent = 'Ada selisih kuantitas aktual; isi catatan atau tandai Bermasalah.'; return; }
     if (!o.doNumber) {
-      o.doNumber = `DO-2611-${String(state.doSeq++).padStart(3, '0')}`;
+      const d = new Date(), p = n => String(n).padStart(2, '0');
+      o.doNumber = `${p(d.getDate())}/${p(d.getMonth() + 1)}/${String(d.getFullYear()).slice(-2)}-${String(state.doSeq++).padStart(3, '0')}`;
     }
   }
   o.items = updated; o.status = targetStatus;
