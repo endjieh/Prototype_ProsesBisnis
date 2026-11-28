@@ -1318,7 +1318,7 @@ function submitWarehouse(id, targetStatus) {
   const updated = o.items.map((it, idx) => ({ ...it, checked: $('chk_' + idx).checked, actualQty: Number($('qty_' + idx).value), note: $('note_' + idx).value.trim() }));
   if (targetStatus === 'Siap Dikirim') {
     if (updated.some(it => !it.checked)) { $('whErr').textContent = 'Centang semua item sebelum menerbitkan DO.'; return; }
-    if (updated.some(it => it.actualQty !== it.qty && !it.note)) { $('whErr').textContent = 'Ada selisih kuantitas aktual; isi catatan atau tandai Bermasalah.'; return; }
+    if (updated.some(it => it.actualQty !== it.qty)) { $('whErr').textContent = 'Ada selisih kuantitas aktual; DO tidak bisa diterbitkan. Tandai Bermasalah.'; return; }
     if (!o.doNumber) {
       const d = new Date(), p = n => String(n).padStart(2, '0');
       o.doNumber = `${p(d.getDate())}/${p(d.getMonth() + 1)}/${String(d.getFullYear()).slice(-2)}-${String(state.doSeq++).padStart(3, '0')}`;
