@@ -738,10 +738,10 @@ const MINI_TRUCK_SVG = `
 
 const TRACK_COLOR = {
   'Menunggu Cek Gudang': '#5B91A3',
-  'Sedang Dicek Gudang': '#2F4A63',
-  'Siap Dikirim': '#5B91A3',
-  'Dalam Pengiriman': '#2F4A63',
-  'Terkirim': '#131B2B',
+  'Sedang Dicek Gudang': '#16a34a',
+  'Siap Dikirim': '#16a34a',
+  'Dalam Pengiriman': '#15803d',
+  'Terkirim': '#166534',
   'Bermasalah': '#dc2626'
 };
 
@@ -1015,23 +1015,23 @@ function renderChart() {
   // X labels
   const xLabels = pts.map(p => `<text x="${p.x}" y="${H - 4}" text-anchor="middle" fill="#9ca3af" font-size="8" font-family="inherit" font-weight="500">${p.label}</text>`).join('');
   // Dots
-  const dots = pts.map((p, i) => `<circle class="chart-dot" cx="${p.x}" cy="${p.y}" r="4" fill="#fff" stroke="#2F4A63" stroke-width="2" data-idx="${i}" onmouseenter="showChartTip(event,${i})" onmouseleave="hideChartTip()"/>`).join('');
+  const dots = pts.map((p, i) => `<circle class="chart-dot" cx="${p.x}" cy="${p.y}" r="4" fill="#fff" stroke="#16a34a" stroke-width="2" data-idx="${i}" onmouseenter="showChartTip(event,${i})" onmouseleave="hideChartTip()"/>`).join('');
 
   wrap.innerHTML = `
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:${H}px" aria-hidden="true">
       <defs>
         <linearGradient id="gChartFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#2F4A63" stop-opacity="0.25"/>
-          <stop offset="100%" stop-color="#5B91A3" stop-opacity="0.02"/>
+          <stop offset="0%" stop-color="#16a34a" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#CFEAE0" stop-opacity="0.02"/>
         </linearGradient>
         <filter id="glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
       ${gridLines}
       ${xLabels}
       <path d="${areaPath}" fill="url(#gChartFill)" class="chart-area"/>
-      <path d="${linePath}" fill="none" stroke="#2F4A63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chart-line" filter="url(#glow)"/>
+      <path d="${linePath}" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chart-line" filter="url(#glow)"/>
       ${dots}
-      ${pts.length && pts[pts.length - 1].count > 0 ? `<circle cx="${pts[pts.length - 1].x}" cy="${pts[pts.length - 1].y}" r="6" fill="#2F4A63" opacity="0.2"><animate attributeName="r" values="6;10;6" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.06;0.2" dur="2s" repeatCount="indefinite"/></circle>` : ''}
+      ${pts.length && pts[pts.length - 1].count > 0 ? `<circle cx="${pts[pts.length - 1].x}" cy="${pts[pts.length - 1].y}" r="6" fill="#16a34a" opacity="0.2"><animate attributeName="r" values="6;10;6" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.06;0.2" dur="2s" repeatCount="indefinite"/></circle>` : ''}
     </svg>
     <div class="chart-tip" id="chartTip"></div>`;
 }
