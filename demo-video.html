@@ -892,6 +892,12 @@
         font-size: 13px;
       }
     }
+    /* Fullscreen stage without sidebar & subtitles */
+    .scenes-sidebar, .video-overlay, .sub-restore-btn { display: none !important; }
+    .player-stage { grid-template-columns: 1fr !important; padding: 0 !important; gap: 0 !important; }
+    .stage-canvas { padding: 0 !important; }
+    .studio-bezel { width: 100% !important; max-width: none !important; height: 100% !important; border-radius: 0 !important; border: 0 !important; }
+    .camera-viewport { height: 100% !important; aspect-ratio: auto !important; }
   </style>
 </head>
 
