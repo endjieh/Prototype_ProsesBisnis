@@ -27,7 +27,6 @@
       overflow: hidden;
     }
 
-    /* Video Player Container */
     .player-header {
       padding: 12px 24px;
       display: flex;
@@ -69,72 +68,74 @@
     .player-stage {
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 340px;
+      grid-template-columns: 1fr 320px;
       position: relative;
-      background: #000;
+      background: #070b14;
       overflow: hidden;
     }
     .frame-container {
       position: relative;
       width: 100%;
       height: 100%;
-      background: #fff;
+      background: #0d1422;
       overflow: hidden;
+    }
+
+    /* Screen-Studio style Camera Zoom & Pan Rig */
+    .camera-rig {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 50%;
+      transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1), transform-origin 850ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
     iframe {
       width: 100%;
       height: 100%;
       border: 0;
       display: block;
+      background: #fff;
     }
 
-    /* Click Animation Visual Overlay */
+    /* Realistic Cursor inside Camera Rig so it zooms together with UI */
     .virtual-cursor {
       position: absolute;
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       pointer-events: none;
       z-index: 99;
-      transition: left 600ms cubic-bezier(0.25, 1, 0.5, 1), top 600ms cubic-bezier(0.25, 1, 0.5, 1);
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5));
+      transition: left 680ms cubic-bezier(0.22, 1, 0.36, 1), top 680ms cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.45));
     }
-    .cursor-svg {
-      transition: transform 120ms ease;
-      transform-origin: top left;
-    }
-    .virtual-cursor.click .cursor-svg {
-      transform: scale(0.82) rotate(-6deg);
-    }
+    .cursor-svg { transition: transform 120ms ease; transform-origin: top left; }
+    .virtual-cursor.click .cursor-svg { transform: scale(0.8) rotate(-6deg); }
 
-    /* Shockwave Ripple on Click */
     .click-shockwave {
       position: absolute;
       top: 0;
       left: 0;
-      width: 54px;
-      height: 54px;
-      margin-top: -27px;
-      margin-left: -27px;
+      width: 52px;
+      height: 52px;
+      margin-top: -26px;
+      margin-left: -26px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(22, 163, 74, 0.8) 0%, rgba(207, 234, 224, 0.4) 40%, rgba(22, 163, 74, 0) 70%);
+      background: radial-gradient(circle, rgba(22, 163, 74, 0.85) 0%, rgba(207, 234, 224, 0.4) 45%, rgba(22, 163, 74, 0) 72%);
       border: 2px solid #16a34a;
       pointer-events: none;
       opacity: 0;
       transform: scale(0.2);
     }
-    .virtual-cursor.click .click-shockwave {
-      animation: shockwave 0.55s ease-out forwards;
-    }
+    .virtual-cursor.click .click-shockwave { animation: shockwave 0.55s ease-out forwards; }
     @keyframes shockwave {
       0% { opacity: 1; transform: scale(0.2); }
-      70% { opacity: 0.8; transform: scale(1.4); }
-      100% { opacity: 0; transform: scale(2.2); }
+      70% { opacity: 0.8; transform: scale(1.35); }
+      100% { opacity: 0; transform: scale(2.1); }
     }
 
-    /* Action Badge over Cursor */
     .click-badge {
       position: absolute;
-      top: -32px;
+      top: -30px;
       left: 14px;
       background: #131B2B;
       color: #CFEAE0;
@@ -147,13 +148,49 @@
       pointer-events: none;
       opacity: 0;
       transform: translateY(6px);
-      transition: opacity 150ms ease, transform 150ms ease;
+      transition: opacity 160ms ease, transform 160ms ease;
       box-shadow: 0 4px 14px rgba(0,0,0,0.4);
     }
-    .virtual-cursor.click .click-badge {
-      opacity: 1;
-      transform: translateY(0);
+    .virtual-cursor.click .click-badge { opacity: 1; transform: translateY(0); }
+
+    /* Division Switch Slide/Popup Overlay */
+    .div-popup {
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translate(-50%, -24px) scale(0.94);
+      background: rgba(19, 27, 43, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(207, 234, 224, 0.45);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 280ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .div-popup.show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+    .div-popup-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .div-popup-meta small { display: block; font-size: 10.5px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+    .div-popup-meta b { font-size: 14px; }
 
     /* Subtitles Card */
     .video-overlay {
@@ -163,98 +200,70 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 24px;
-      z-index: 20;
+      padding: 20px;
+      z-index: 25;
     }
     .subtitles-box {
       align-self: center;
-      max-width: 820px;
+      max-width: 780px;
       width: 100%;
-      background: rgba(19, 27, 43, 0.94);
+      background: rgba(19, 27, 43, 0.92);
       backdrop-filter: blur(14px);
       border: 1px solid rgba(207, 234, 224, 0.35);
-      padding: 16px 24px;
+      padding: 14px 22px;
       border-radius: 16px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
       text-align: center;
       transition: all 250ms ease;
     }
     .sub-role {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent);
       margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
     }
-    .sub-role::before, .sub-role::after {
-      content: '—';
-      color: var(--tertiary);
-    }
-    .sub-text {
-      font-size: 16px;
-      line-height: 1.5;
-      font-weight: 600;
-      color: #fff;
-    }
+    .sub-text { font-size: 15px; line-height: 1.48; font-weight: 600; color: #fff; }
 
     /* Sidebar Chapters */
     .scenes-sidebar {
       background: #131B2B;
       border-left: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 18px;
+      padding: 16px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
-    .scenes-sidebar h3 {
-      margin: 0 0 10px;
-      font-size: 13.5px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
+    .scenes-sidebar h3 { margin: 0 0 8px; font-size: 13px; color: var(--tertiary); text-transform: uppercase; letter-spacing: 0.05em; }
     .chapter-card {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
-      padding: 11px 13px;
+      padding: 10px 12px;
       cursor: pointer;
       transition: all 160ms ease;
       display: flex;
-      gap: 12px;
+      gap: 11px;
       align-items: center;
     }
-    .chapter-card:hover {
-      background: rgba(255, 255, 255, 0.08);
-      transform: translateX(2px);
-    }
-    .chapter-card.active {
-      background: rgba(207, 234, 224, 0.12);
-      border-color: var(--accent);
-    }
+    .chapter-card:hover { background: rgba(255, 255, 255, 0.08); transform: translateX(2px); }
+    .chapter-card.active { background: rgba(207, 234, 224, 0.12); border-color: var(--accent); }
     .ch-num {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.1);
       display: grid;
       place-items: center;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       flex-shrink: 0;
     }
-    .chapter-card.active .ch-num {
-      background: var(--accent);
-      color: var(--primary);
-    }
-    .ch-info b { display: block; font-size: 13px; }
-    .ch-info span { font-size: 11px; color: var(--muted); }
+    .chapter-card.active .ch-num { background: var(--accent); color: var(--primary); }
+    .ch-info b { display: block; font-size: 12.5px; }
+    .ch-info span { font-size: 11px; color: var(--tertiary); }
 
     /* Controls */
     .player-controls {
@@ -284,16 +293,8 @@
       width: 0%;
       transition: width 100ms linear;
     }
-    .ctrl-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .ctrl-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .ctrl-row { display: flex; justify-content: space-between; align-items: center; }
+    .ctrl-group { display: flex; align-items: center; gap: 10px; }
     .btn-ctrl {
       background: rgba(255, 255, 255, 0.1);
       border: 0;
@@ -310,12 +311,12 @@
     }
     .btn-ctrl:hover { background: rgba(255, 255, 255, 0.2); }
     .btn-ctrl.primary { background: var(--accent); color: var(--primary); font-weight: 700; }
-    .time-lbl { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .time-lbl { font-size: 12px; color: var(--tertiary); font-variant-numeric: tabular-nums; }
 
     @media (max-width: 900px) {
       .player-stage { grid-template-columns: 1fr; }
       .scenes-sidebar { display: none; }
-      .sub-text { font-size: 13.5px; }
+      .sub-text { font-size: 13px; }
     }
   </style>
 </head>
@@ -333,15 +334,25 @@
 
   <div class="player-stage">
     <div class="frame-container">
-      <iframe id="demoFrame" src="index.html"></iframe>
-      
-      <!-- Realistic Animated Cursor with Click Shockwave & Action Badges -->
-      <div id="virtualCursor" class="virtual-cursor" style="left:50%;top:50%">
-        <div class="click-shockwave"></div>
-        <div class="click-badge" id="clickBadge">Klik</div>
-        <svg class="cursor-svg" width="30" height="30" viewBox="0 0 24 24" fill="none">
-          <path d="M4 3L11 20L14 13L21 10L4 3Z" fill="#131B2B" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
-        </svg>
+      <div class="camera-rig" id="cameraRig">
+        <iframe id="demoFrame" src="index.html"></iframe>
+
+        <div id="virtualCursor" class="virtual-cursor" style="left:50%;top:50%">
+          <div class="click-shockwave"></div>
+          <div class="click-badge" id="clickBadge">Klik</div>
+          <svg class="cursor-svg" width="30" height="30" viewBox="0 0 24 24" fill="none">
+            <path d="M4 3L11 20L14 13L21 10L4 3Z" fill="#131B2B" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Division Switch Popup -->
+      <div class="div-popup" id="divPopup">
+        <div class="div-popup-ico" id="divPopIco">RN</div>
+        <div class="div-popup-meta">
+          <small id="divPopTag">Beralih Divisi · Segregation of Duties</small>
+          <b id="divPopName">Rina — Kasir · ITB POS</b>
+        </div>
       </div>
 
       <div class="video-overlay">
@@ -352,7 +363,6 @@
       </div>
     </div>
 
-    <!-- Chapter List -->
     <aside class="scenes-sidebar">
       <h3>Alur Fitur (Chapters)</h3>
       <div id="chapterList"></div>
@@ -371,7 +381,7 @@
         <button type="button" class="btn-ctrl" onclick="restartVideo()">↺ Ulangi Demo</button>
         <button type="button" class="btn-ctrl" id="ttsBtn" onclick="toggleSpeech()">🔊 Suara Narator: ON</button>
       </div>
-      <div class="time-lbl" id="timeDisplay">00:00 / 01:30</div>
+      <div class="time-lbl" id="timeDisplay">00:00 / 01:36</div>
     </div>
   </footer>
 
@@ -380,97 +390,109 @@ const SCENES = [
   {
     time: 0,
     role: "SEGREGATION OF DUTIES · HALAMAN LOGIN",
-    text: "Sistem BangunDO dilengkapi login dengan prinsip Segregation of Duties. Tiap divisi (Kasir, Gudang, Sopir) memiliki hak akses berbeda.",
-    target: { x: 50, y: 35 },
+    text: "Sistem BangunDO dilengkapi login Segregation of Duties. Tiap divisi (Kasir, Gudang, Sopir) memiliki akun dan hak akses berbeda.",
+    target: { x: 50, y: 36 },
+    zoom: 1.15,
     action: "hover",
-    badge: "Pilih Divisi"
+    badge: "Halaman Login"
   },
   {
     time: 7,
-    role: "KASIR · INPUT KREDENSIAL",
-    text: "Kasir menginput username 'kasir1' dan password '1234' untuk masuk ke sistem ITB POS.",
-    target: { x: 50, y: 44 },
+    role: "KASIR · MENGETIK AKUN",
+    text: "Kamera menyorot form login. Kasir mengetikkan username 'kasir1' dan password '1234' secara bertahap.",
+    target: { x: 50, y: 45 },
+    zoom: 1.38,
     action: "click",
-    badge: "Input User kasir1"
+    badge: "Ketik: kasir1"
   },
   {
-    time: 14,
-    role: "KASIR · KLIK LOGIN MASUK",
+    time: 15,
+    role: "KASIR · MASUK DASHBOARD",
     text: "Kasir menekan tombol Masuk. Sesi aktif dibuka khusus untuk divisi Kasir.",
-    target: { x: 50, y: 55 },
+    target: { x: 50, y: 57 },
+    zoom: 1.32,
     action: "click",
-    badge: "Klik Tombol Masuk"
+    badge: "Klik Masuk",
+    divPop: { ico: "RN", tag: "Login Berhasil · Divisi Kasir", name: "Rina — Kasir · ITB POS" }
   },
   {
-    time: 21,
+    time: 22,
     role: "KASIR · TARIK TRANSAKSI ITB POS",
-    text: "Kasir menekan tombol '+ Tarik ITB POS' untuk mengimpor faktur pembayaran baru. Perhatikan nomor DO masih kosong (menunggu cek gudang).",
-    target: { x: 25, y: 41 },
+    text: "Kasir mengklik '+ Tarik ITB POS' untuk mengambil faktur pembayaran terbaru. Nomor DO belum terbit sebelum dicek gudang.",
+    target: { x: 26, y: 42 },
+    zoom: 1.28,
     action: "click",
-    badge: "Tarik Faktur ITB POS"
+    badge: "+ Tarik ITB POS"
   },
   {
-    time: 32,
-    role: "DASHBOARD · SEBARAN PETA KLATEN & GRAFIK",
-    text: "Data faktur masuk otomatis memperbarui grafik tren harian dan peta distribusi pengiriman wilayah Klaten & sekitarnya.",
-    target: { x: 74, y: 35 },
+    time: 33,
+    role: "DASHBOARD · PETA KLATEN & GRAFIK",
+    text: "Kamera bergeser ke kanan: grafik tren harian dan peta distribusi Klaten & sekitarnya otomatis terupdate.",
+    target: { x: 78, y: 35 },
+    zoom: 1.32,
     action: "hover",
-    badge: "Analisis Wilayah"
+    badge: "Peta & Grafik"
   },
   {
-    time: 41,
-    role: "GUDANG · LOGIN VERIFIKASI",
-    text: "Sekarang ganti ke Petugas Gudang (gudang1). Kasir tidak bisa memverifikasi stok barang sendiri demi mencegah kecurangan.",
-    target: { x: 91, y: 5 },
+    time: 43,
+    role: "GUDANG · GANTI DIVISI & LOGIN",
+    text: "Untuk verifikasi fisik barang, kita beralih ke Petugas Gudang (gudang1). Kasir tidak diizinkan meloloskan barang sendiri.",
+    target: { x: 91, y: 6 },
+    zoom: 1.25,
     action: "click",
-    badge: "Ganti Akun Gudang"
+    badge: "Keluar → Login Gudang",
+    divPop: { ico: "BD", tag: "Beralih Divisi · Segregation of Duties", name: "Budi — Petugas Gudang (gudang1)" }
   },
   {
-    time: 51,
-    role: "GUDANG · CHECKER SKU & KUANTITAS FISIK",
-    text: "Petugas Gudang membuka Checker untuk mencentang fisik barang. Jika aktual berbeda dengan pesanan, DO ditahan sebagai Bermasalah.",
-    target: { x: 75, y: 78 },
+    time: 54,
+    role: "GUDANG · CHECKER SKU SATU PER SATU",
+    text: "Petugas Gudang membuka Checker dan mencentang tiap SKU fisik. Jika ada selisih kuantitas, DO otomatis ditahan.",
+    target: { x: 35, y: 50 },
+    zoom: 1.3,
     action: "click",
-    badge: "Verifikasi 100% SKU"
+    badge: "Centang SKU Gudang"
   },
   {
-    time: 63,
-    role: "PENERBITAN DO OTOMATIS (dd/mm/yy-001)",
-    text: "Bila kuantitas lolos cek, Gudang menekan 'Lolos Cek'. Nomor DO resmi berformat dd/mm/yy-001 otomatis diterbitkan dan siap dikirim!",
-    target: { x: 67, y: 88 },
+    time: 66,
+    role: "PENERBITAN DO RESMI (dd/mm/yy-001)",
+    text: "Semua SKU sesuai! Gudang mengklik 'Lolos Cek & Terbitkan DO'. Nomor DO resmi dd/mm/yy-001 langsung terbit.",
+    target: { x: 66, y: 74 },
+    zoom: 1.35,
     action: "click",
-    badge: "Terbitkan No. DO Resmi"
+    badge: "Terbitkan No. DO"
   },
   {
-    time: 74,
-    role: "SOPIR · LOGIN & PEMBERANGKATAN ARMADA",
-    text: "Sopir armada (sopir1) login dan menekan tombol 'Kirim' saat truk mulai berangkat mengantar bahan bangunan ke pelanggan.",
-    target: { x: 80, y: 78 },
+    time: 76,
+    role: "SOPIR · GANTI DIVISI & BERANGKAT",
+    text: "Beralih ke divisi Sopir (sopir1). Sopir menekan tombol 'Kirim' saat armada berangkat menuju lokasi pelanggan.",
+    target: { x: 22, y: 44 },
+    zoom: 1.28,
     action: "click",
-    badge: "Sopir Berangkat Kirim"
+    badge: "Sopir Berangkat Kirim",
+    divPop: { ico: "DD", tag: "Beralih Divisi · Armada Pengiriman", name: "Dedi — Sopir Armada (sopir1)" }
   },
   {
-    time: 82,
+    time: 86,
     role: "SERAH TERIMA & TANDA TANGAN DIGITAL",
-    text: "Tiba di tujuan, sopir menginput nama penerima dan meminta tanda tangan digital di layar. Status DO langsung Terkirim 100%!",
-    target: { x: 50, y: 85 },
+    text: "Tiba di tujuan, sopir mengetik nama penerima, menggambar tanda tangan digital, dan menyelesaikan DO menjadi Terkirim 100%!",
+    target: { x: 50, y: 66 },
+    zoom: 1.32,
     action: "click",
-    badge: "Simpan Tanda Tangan"
+    badge: "Tanda Tangan & Selesai"
   }
 ];
 
-const TOTAL_DURATION = 92;
+const TOTAL_DURATION = 96;
 let currentTime = 0;
 let isPlaying = true;
 let speechEnabled = true;
 let currentSceneIdx = -1;
-let ticker = null;
+let divPopTimer = null;
 
 const $ = id => document.getElementById(id);
 
 function initChapters() {
-  const list = $('chapterList');
-  list.innerHTML = SCENES.map((sc, i) => `
+  $('chapterList').innerHTML = SCENES.map((sc, i) => `
     <div class="chapter-card ${i === 0 ? 'active' : ''}" id="ch_${i}" onclick="jumpToScene(${i})">
       <div class="ch-num">${i + 1}</div>
       <div class="ch-info">
@@ -490,16 +512,47 @@ function speakText(text) {
   window.speechSynthesis.speak(utter);
 }
 
+function showDivPopup(pop) {
+  if (!pop) return;
+  $('divPopIco').textContent = pop.ico;
+  $('divPopTag').textContent = pop.tag;
+  $('divPopName').textContent = pop.name;
+  const el = $('divPopup');
+  el.classList.add('show');
+  clearTimeout(divPopTimer);
+  divPopTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function moveCamera(xPct, yPct, zoom) {
+  const rig = $('cameraRig');
+  const z = zoom || 1;
+  rig.style.transformOrigin = `${xPct}% ${yPct}%`;
+  rig.style.transform = `scale(${z})`;
+}
+
 function performClickEffect(badgeText) {
   const cur = $('virtualCursor');
-  const badge = $('clickBadge');
-  badge.textContent = badgeText || 'Klik';
+  $('clickBadge').textContent = badgeText || 'Klik';
   cur.classList.remove('click');
-  void cur.offsetWidth; // trigger reflow
+  void cur.offsetWidth;
   cur.classList.add('click');
-  setTimeout(() => {
-    cur.classList.remove('click');
-  }, 600);
+  setTimeout(() => cur.classList.remove('click'), 650);
+}
+
+// Smooth character-by-character typing animation
+function typeInto(el, text, speed = 85, done) {
+  if (!el) return done && done();
+  el.value = '';
+  el.focus();
+  let i = 0;
+  const iv = setInterval(() => {
+    if (!isPlaying) return;
+    el.value += text[i++];
+    if (i >= text.length) {
+      clearInterval(iv);
+      if (done) done();
+    }
+  }, speed);
 }
 
 function updateScene() {
@@ -518,18 +571,17 @@ function updateScene() {
       el.classList.toggle('active', i === idx);
     });
 
-    // Move virtual cursor
     const cur = $('virtualCursor');
     cur.style.left = sc.target.x + '%';
     cur.style.top = sc.target.y + '%';
+    moveCamera(sc.target.x, sc.target.y, sc.zoom);
 
-    // Click effect with delay after move
+    if (sc.divPop) showDivPopup(sc.divPop);
+
     setTimeout(() => {
-      if (sc.action === 'click') {
-        performClickEffect(sc.badge);
-      }
+      if (sc.action === 'click') performClickEffect(sc.badge);
       triggerIframeSim(idx);
-    }, 450);
+    }, 520);
 
     speakText(sc.text);
   }
@@ -540,64 +592,85 @@ function triggerIframeSim(idx) {
     const f = $('demoFrame').contentWindow;
     if (!f || !f.document) return;
 
-    if (idx === 1) { // Type kasir1
+    if (idx === 1) {
       f.logout && f.logout();
       const u = f.document.getElementById('loginUser');
       const p = f.document.getElementById('loginPass');
-      if (u && p) { u.value = 'kasir1'; p.value = '1234'; }
-    } else if (idx === 2) { // Submit login kasir
+      typeInto(u, 'kasir1', 90, () => {
+        const cur = $('virtualCursor');
+        cur.style.top = '51%';
+        typeInto(p, '1234', 90);
+      });
+    } else if (idx === 2) {
       const btn = f.document.querySelector('.login-card button[type="submit"]');
       if (btn) btn.click();
-    } else if (idx === 3) { // Pull ITB POS order
+    } else if (idx === 3) {
       if (f.simulatePosPull) f.simulatePosPull();
-    } else if (idx === 5) { // Switch to gudang1
+    } else if (idx === 5) {
       f.logout && f.logout();
       setTimeout(() => {
         const u = f.document.getElementById('loginUser');
         const p = f.document.getElementById('loginPass');
-        if (u && p) {
-          u.value = 'gudang1';
-          p.value = '1234';
-          f.submitLogin({ preventDefault: () => {} });
-        }
-      }, 300);
-    } else if (idx === 6) { // Open verify dialog
+        typeInto(u, 'gudang1', 75, () => {
+          typeInto(p, '1234', 75, () => f.submitLogin({ preventDefault: () => {} }));
+        });
+      }, 250);
+    } else if (idx === 6) {
       if (f.state && f.state.orders[0]) {
         f.openWarehouseVerify(f.state.orders[0].posId);
+        // Check checkboxes sequentially so viewer sees each click
+        const inputs = [...f.document.querySelectorAll('#dlgBody input[type="checkbox"]')];
+        inputs.forEach((chk, k) => {
+          setTimeout(() => { chk.checked = true; }, 450 + k * 450);
+        });
       }
-    } else if (idx === 7) { // Pass warehouse & issue DO
+    } else if (idx === 7) {
       if (f.state && f.state.orders[0]) {
-        // check all items
-        const inputs = f.document.querySelectorAll('#dlgBody input[type="checkbox"]');
-        inputs.forEach(i => i.checked = true);
+        f.document.querySelectorAll('#dlgBody input[type="checkbox"]').forEach(i => i.checked = true);
         f.submitWarehouse(f.state.orders[0].posId, 'Siap Dikirim');
       }
-    } else if (idx === 8) { // Switch to sopir1 & Kirim
+    } else if (idx === 8) {
       f.logout && f.logout();
       setTimeout(() => {
         const u = f.document.getElementById('loginUser');
         const p = f.document.getElementById('loginPass');
-        if (u && p) {
-          u.value = 'sopir1';
-          p.value = '1234';
-          f.submitLogin({ preventDefault: () => {} });
-          setTimeout(() => {
-            if (f.state && f.state.orders[0]) {
-              f.driverDepart(f.state.orders[0].posId);
-            }
-          }, 350);
-        }
-      }, 300);
-    } else if (idx === 9) { // Handover
+        typeInto(u, 'sopir1', 70, () => {
+          typeInto(p, '1234', 70, () => {
+            f.submitLogin({ preventDefault: () => {} });
+            setTimeout(() => {
+              if (f.state && f.state.orders[0]) f.driverDepart(f.state.orders[0].posId);
+            }, 650);
+          });
+        });
+      }, 250);
+    } else if (idx === 9) {
       if (f.state && f.state.orders[0]) {
         f.openDriverHandover(f.state.orders[0].posId);
         setTimeout(() => {
           const rn = f.document.getElementById('recvName');
-          if (rn) rn.value = 'Pak Budi Santoso (Mandor)';
-          // mock signature stroke
-          f.sigHasStroke = true;
-          f.submitHandover(f.state.orders[0].posId);
-        }, 800);
+          typeInto(rn, 'Pak Budi (Mandor)', 65, () => {
+            // Animate signature stroke on canvas
+            const c = f.document.getElementById('sigPad');
+            if (c) {
+              const ctx = c.getContext('2d');
+              ctx.beginPath();
+              ctx.moveTo(80, 80);
+              let step = 0;
+              const pts = [[120, 45], [160, 85], [210, 40], [260, 75], [320, 55]];
+              const siv = setInterval(() => {
+                if (step >= pts.length) {
+                  clearInterval(siv);
+                  f.sigHasStroke = true;
+                  setTimeout(() => f.submitHandover(f.state.orders[0].posId), 450);
+                  return;
+                }
+                ctx.lineTo(pts[step][0], pts[step][1]);
+                ctx.stroke();
+                step++;
+              }, 160);
+            }
+          });
+        }, 350);
       }
     }
   } catch (e) {
@@ -611,17 +684,16 @@ function tick() {
   if (currentTime > TOTAL_DURATION) {
     currentTime = TOTAL_DURATION;
     togglePlay(false);
+    moveCamera(50, 50, 1);
   }
   renderPlayer();
   updateScene();
 }
 
 function renderPlayer() {
-  const pct = (currentTime / TOTAL_DURATION) * 100;
-  $('timeFill').style.width = pct + '%';
+  $('timeFill').style.width = (currentTime / TOTAL_DURATION) * 100 + '%';
   const formatT = sec => {
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
+    const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   };
   $('timeDisplay').textContent = `${formatT(currentTime)} / ${formatT(TOTAL_DURATION)}`;
@@ -655,6 +727,7 @@ function restartVideo() {
   currentSceneIdx = -1;
   isPlaying = true;
   togglePlay(true);
+  moveCamera(50, 50, 1);
   $('demoFrame').src = 'index.html';
   renderPlayer();
   updateScene();
@@ -668,7 +741,7 @@ function toggleSpeech() {
 }
 
 initChapters();
-ticker = setInterval(tick, 250);
+setInterval(tick, 250);
 renderPlayer();
 updateScene();
 </script>
