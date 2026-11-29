@@ -1,0 +1,1405 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BangunDO · Integrasi ITB POS — Toko Bangunan Sejahtera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-grad: radial-gradient(circle at 50% 10%, #ffffff 0%, #f0f4f7 52%, #e2eaf0 100%);
+      --card: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(255, 255, 255, 0.96);
+      --line: #d8e2ea;
+      --ink: #131B2B;
+      --ink-2: #2F4A63;
+      --muted: #5B91A3;
+      --primary: #131B2B;
+      --secondary: #2F4A63;
+      --tertiary: #5B91A3;
+      --accent-soft: #CFEAE0;
+      --accent-soft-ink: #131B2B;
+      --shadow: 0 8px 30px rgba(19, 27, 43, 0.06);
+      --shadow-sm: 0 2px 10px rgba(19, 27, 43, 0.04);
+      --r: 18px;
+    }
+
+    * { box-sizing: border-box; font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font: 13.5px/1.5 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+
+    /* Highlight ring pulse injected for video demo precision focus */
+    .demo-hl-ring {
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.65), 0 0 0 8px rgba(207, 234, 224, 0.55) !important;
+      transition: box-shadow 220ms ease !important;
+    }
+
+    .shell { display: grid; grid-template-columns: 176px 1fr; gap: 18px; width: 100%; padding: 18px 24px 90px; align-items: start; }
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      padding: 2px 4px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #CFEAE0;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .side-nav { display: flex; flex-direction: column; gap: 4px; }
+    .side-nav button {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 10px;
+      border-radius: 10px;
+      font: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      min-height: 38px;
+      transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+    .side-nav button:hover { background: rgba(207, 234, 224, 0.45); color: var(--ink); }
+    .side-nav button.active {
+      background: #CFEAE0;
+      color: #131B2B;
+      box-shadow: var(--shadow-sm);
+    }
+    .side-foot { padding-top: 8px; }
+
+    .main-col { min-width: 0; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .top-title { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .top-title b { color: var(--ink); }
+
+    .top-right { display: flex; align-items: center; gap: 10px; }
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--card-border);
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .user-meta { line-height: 1.25; }
+    .user-meta b { display: block; font-size: 12.5px; }
+
+    .glass {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+    }
+
+    .overview {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 16px;
+      margin-bottom: 14px;
+      align-items: stretch;
+    }
+
+    .spot-card {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .spot-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .spot-id { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .spot-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    .route-wrap { padding-top: 34px; }
+    .route-track {
+      position: relative;
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 99px;
+      margin: 8px 0 6px;
+    }
+    .route-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      border-radius: 99px;
+      transition: width 300ms ease, background 200ms ease;
+    }
+    .route-truck {
+      position: absolute;
+      bottom: 4px;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 34px;
+      transition: left 300ms ease;
+      filter: drop-shadow(0 3px 6px rgba(17, 24, 39, 0.16));
+      pointer-events: none;
+    }
+    .mini-track {
+      height: 5px;
+      background: #e5e7eb;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 5px;
+      min-width: 90px;
+    }
+    .mini-track > i { display: block; height: 100%; border-radius: 99px; }
+    .route-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .route-meta b { color: var(--ink); }
+
+    .spot-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: rgba(249, 250, 251, 0.85);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+    }
+    .spot-info span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .spot-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .telemetry {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .lime-card {
+      background: linear-gradient(155deg, #CFEAE0 0%, #b8e2d4 100%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: var(--r);
+      padding: 18px;
+      color: #131B2B;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tele-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tele-wide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .chart-wrap { position: relative; width: 100%; }
+    .chart-wrap svg { display: block; width: 100%; }
+    .chart-dot { transition: r 120ms ease; cursor: pointer; }
+    .chart-dot:hover { r: 6; }
+    .chart-tip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--ink);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 120ms ease, transform 120ms ease;
+      z-index: 5;
+    }
+    .chart-tip.show { opacity: 1; transform: translateY(0); }
+    .chart-line { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawLine 1s ease forwards; }
+    @keyframes drawLine { to { stroke-dashoffset: 0; } }
+    @keyframes fadeArea { from { opacity: 0; } to { opacity: 1; } }
+    .chart-area { animation: fadeArea 1s ease forwards; }
+
+    .map-card { padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .map-svg-wrap { position: relative; width: 100%; }
+    .map-svg-wrap svg { display: block; width: 100%; height: 150px; }
+    .map-poly { cursor: pointer; stroke: #fff; stroke-width: 2; stroke-linejoin: round; transition: opacity 140ms ease, filter 140ms ease; }
+    .map-poly:hover { opacity: 0.85; filter: brightness(0.96); }
+    .map-tip {
+      position: absolute;
+      pointer-events: none;
+      background: #111827;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate(-50%, -100%);
+      transition: opacity 120ms ease;
+      z-index: 6;
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.18);
+    }
+    .map-tip::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: #111827;
+    }
+    .map-tip.show { opacity: 1; }
+    .map-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+    }
+    .map-stats { display: flex; gap: 28px; flex-wrap: wrap; }
+    .map-stat-lbl { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .map-stat-val { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .map-legend { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+    .map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .map-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    .big-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .ico-lime { background: rgba(19, 27, 43, 0.08); color: #131B2B; }
+    .ico-amber { background: rgba(91, 145, 163, 0.16); color: #2F4A63; }
+    .ico-purple { background: rgba(47, 74, 99, 0.14); color: #131B2B; }
+
+    .tele-val { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .tele-lbl { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .lime-card .tele-lbl { color: rgba(19, 27, 43, 0.7); }
+
+    .do-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 2px 2px 12px;
+      margin-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .do-chip {
+      flex: 0 0 210px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 13px;
+      padding: 10px 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+    }
+    .do-chip:hover { background: rgba(255, 255, 255, 0.92); }
+    .do-chip.active {
+      background: #ffffff;
+      box-shadow: 0 6px 20px rgba(19, 27, 43, 0.08);
+      border-color: #5B91A3;
+      transform: translateY(-2px);
+    }
+    .do-chip-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .do-chip b { font-size: 13px; font-variant-numeric: tabular-nums; }
+    .do-chip span { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .orders-card { padding: 20px; overflow-x: auto; }
+    .orders-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .orders-head h3 { margin: 0; font-size: 16px; font-weight: 700; }
+    .count-badge {
+      background: #CFEAE0;
+      color: #131B2B;
+      border-radius: 7px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    .seg-tabs { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+    .seg-tabs button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-tabs button:hover { color: var(--ink); background: rgba(207, 234, 224, 0.4); }
+    .seg-tabs button.active { background: #CFEAE0; color: #131B2B; font-weight: 700; box-shadow: 0 1px 4px rgba(19, 27, 43, 0.08); }
+
+    .tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+    input, select, textarea, button { font-family: inherit; }
+    input, select, textarea {
+      font: inherit;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      min-height: 40px;
+    }
+    input.grow { flex: 1; min-width: 220px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 0;
+      border-radius: 11px;
+      padding: 9px 15px;
+      min-height: 40px;
+      background: var(--ink);
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 120ms ease, transform 80ms ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn:active { transform: translateY(1px); }
+    .btn.secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .btn.secondary:hover { background: #f9fafb; }
+    .btn.success { background: #2F4A63; color: #CFEAE0; border: 1px solid #5B91A3; }
+    .btn.danger { background: #b91c1c; }
+    .btn.sm { padding: 6px 11px; font-size: 12px; min-height: 32px; border-radius: 8px; }
+
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #f1f3f6; vertical-align: middle; }
+    th { font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    tbody tr { cursor: pointer; transition: background 100ms ease; }
+    tbody tr:hover { background: rgba(207, 234, 224, 0.35); }
+    tbody tr.selected-row { background: rgba(207, 234, 224, 0.55); }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .st-wait { background: #e5ebf0; color: #2F4A63; }
+    .st-check { background: rgba(91, 145, 163, 0.2); color: #131B2B; }
+    .st-ready { background: #CFEAE0; color: #131B2B; }
+    .st-ship { background: rgba(47, 74, 99, 0.18); color: #131B2B; }
+    .st-done { background: #2F4A63; color: #ffffff; }
+    .st-issue { background: #fee2e2; color: #991b1b; }
+
+    .sku-tag {
+      display: inline-block;
+      background: #f3f4f6;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .muted { font-size: 12px; color: var(--muted); }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .m-card { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .item-mini { background: rgba(249, 250, 251, 0.9); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; }
+    .item-mini div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dashed var(--line); }
+    .item-mini div:last-child { border-bottom: 0; }
+    .m-actions { display: flex; gap: 8px; margin-top: auto; }
+    .m-actions .btn { flex: 1; min-height: 44px; }
+
+    dialog {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(17, 24, 39, 0.22);
+      width: min(720px, 94vw);
+      padding: 0;
+      max-height: 84vh;
+      overflow: hidden;
+      background: #fff;
+      color: var(--ink);
+    }
+    dialog::backdrop { background: rgba(17, 24, 39, 0.45); backdrop-filter: blur(3px); }
+    .dlg-head { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--line); background: #f9fafb; }
+    .dlg-head h3 { margin: 0; font-size: 16px; font-weight: 700; }
+    .dlg-body { padding: 18px 20px; overflow-y: auto; max-height: calc(84vh - 60px); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .box { background: #f9fafb; border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: 12.5px; }
+    .box div + div { margin-top: 3px; }
+    .log-item { border-left: 2px solid #d1d5db; padding: 2px 0 10px 12px; margin-left: 4px; font-size: 12.5px; }
+    .sig-pad { border: 1.5px dashed #9ca3af; border-radius: 10px; background: #fff; touch-action: none; width: 100%; height: 125px; cursor: crosshair; }
+    .warn-row { background: #fffbeb; }
+    .err { color: #b91c1c; font-size: 12.5px; font-weight: 600; margin: 8px 0 0; }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      top: 18px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+      z-index: 120;
+      box-shadow: 0 10px 26px rgba(19, 27, 43, 0.25);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .login-wall {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-grad);
+      display: grid;
+      place-items: center;
+      padding: 20px 20px 80px;
+      z-index: 100;
+    }
+    .login-wall.hidden { display: none; }
+    .login-card { width: min(400px, 100%); padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+
+    .mobile-only { display: none; }
+    .print-only { display: none; }
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr; padding: 12px 14px 80px; gap: 14px; }
+      .sidebar { position: static; flex-direction: row; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+      .side-nav { flex-direction: row; overflow-x: auto; }
+      .side-nav button { width: auto; white-space: nowrap; }
+      .overview { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .telemetry { grid-template-columns: 1fr; }
+      .spot-info, .grid-2 { grid-template-columns: 1fr; }
+      .desktop-only { display: none; }
+      .mobile-only { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        </div>
+        <span>BangunDO.</span>
+      </div>
+
+      <nav id="nav" class="side-nav" aria-label="Navigasi utama"></nav>
+      <div class="side-foot" id="sideFoot"></div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="top-title"><b>Toko Bangunan Sejahtera</b> · Integrasi DO &amp; ITB POS</div>
+        <div class="top-right">
+          <button type="button" class="btn secondary sm" style="border-radius:999px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px" onclick="notify('Anda sedang menonton Video Demo Interaktif BangunDO')">
+            <span style="color:#ef4444">●</span> Video Demo Aktif
+          </button>
+          <div class="user-pill">
+            <div id="avatarInit" class="avatar">RN</div>
+            <div class="user-meta">
+              <b id="userName">Rina</b>
+              <span id="userRoleLbl" class="muted" style="font-size:11.5px;font-weight:600">Kasir · ITB POS</span>
+            </div>
+            <button type="button" id="btnLogout" class="btn secondary sm" style="min-height:28px;padding:3px 10px;border-radius:999px" onclick="logout()">Keluar</button>
+          </div>
+        </div>
+      </header>
+
+      <main id="content"></main>
+    </div>
+  </div>
+
+  <dialog id="dlg" aria-labelledby="dlgTitle">
+    <div class="dlg-head">
+      <h3 id="dlgTitle">Detail</h3>
+      <button type="button" id="dlgCloseBtn" class="btn secondary sm no-print" onclick="dlg.close()">Tutup</button>
+    </div>
+    <div id="dlgBody" class="dlg-body"></div>
+  </dialog>
+
+  <div id="loginWall" class="login-wall">
+    <form class="glass login-card" id="loginForm" onsubmit="submitLogin(event)">
+      <div class="brand" style="padding:0">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        </div>
+        <span>BangunDO.</span>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:18px;font-weight:700;margin-bottom:4px">Login Sistem DO</div>
+        <div class="muted">Masuk sesuai divisi untuk menerapkan Segregation of Duties</div>
+      </div>
+      <div>
+        <label for="loginUser" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px">Username</label>
+        <input id="loginUser" type="text" placeholder="Contoh: kasir1" style="width:100%" autocomplete="username" required>
+      </div>
+      <div>
+        <label for="loginPass" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px">Password</label>
+        <input id="loginPass" type="password" placeholder="Masukkan password" style="width:100%" autocomplete="current-password" required>
+      </div>
+      <p id="loginErr" class="err" style="margin:0"></p>
+      <button type="submit" id="loginSubmitBtn" class="btn" style="width:100%;border-radius:12px;min-height:44px;font-size:14px">Masuk</button>
+      <div id="demoAccountBox" style="background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;color:var(--muted)">
+        <b style="color:var(--ink);display:block;margin-bottom:6px">Demo Akun (Segregation of Duties):</b>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 10px">
+          <div><b>kasir1</b> / 1234</div>
+          <div><b>gudang1</b> / 1234</div>
+          <div><b>sopir1</b> / 1234</div>
+          <div class="muted">Kasir · ITB POS</div>
+          <div class="muted">Petugas Gudang</div>
+          <div class="muted">Sopir Armada</div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const STATUS_FLOW = ['Menunggu Cek Gudang', 'Sedang Dicek Gudang', 'Siap Dikirim', 'Dalam Pengiriman', 'Terkirim'];
+const STATUS_META = {
+  'Menunggu Cek Gudang': 'st-wait',
+  'Sedang Dicek Gudang': 'st-check',
+  'Siap Dikirim': 'st-ready',
+  'Dalam Pengiriman': 'st-ship',
+  'Terkirim': 'st-done',
+  'Bermasalah': 'st-issue'
+};
+
+const ROLES = {
+  kasir: { init: 'RN', name: 'Rina', label: 'Kasir · ITB POS', user: 'Rina (Kasir 1)', pages: ['Dashboard', 'Log DO'] },
+  gudang: { init: 'BD', name: 'Budi', label: 'Petugas Gudang', user: 'Budi (Kepala Gudang)', pages: ['Antrean Gudang', 'Dashboard', 'Log DO'] },
+  sopir: { init: 'DD', name: 'Dedi', label: 'Sopir Armada', user: 'Dedi (Armada B 9281)', pages: ['Tugas Sopir', 'Dashboard'] }
+};
+
+const ACCOUNTS = {
+  kasir1: { password: '1234', role: 'kasir' },
+  gudang1: { password: '1234', role: 'gudang' },
+  sopir1: { password: '1234', role: 'sopir' }
+};
+
+const BIG_ICONS = {
+  check: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  truck: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>',
+  pos: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h6"/></svg>'
+};
+
+const MINI_TRUCK_SVG = `
+<svg class="route-truck" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M14 8H40L36 30H14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 14H46C51 14 55 18 55 23V30H48" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27 30H38" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M10 14H19M7 20H18M4 26H17" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="22" cy="32" r="5" fill="#fff" stroke="currentColor" stroke-width="3.2"/>
+  <circle cx="44" cy="32" r="5" fill="#fff" stroke="currentColor" stroke-width="3.2"/>
+</svg>`;
+
+const TRACK_COLOR = {
+  'Menunggu Cek Gudang': '#5B91A3',
+  'Sedang Dicek Gudang': '#16a34a',
+  'Siap Dikirim': '#16a34a',
+  'Dalam Pengiriman': '#15803d',
+  'Terkirim': '#166534',
+  'Bermasalah': '#dc2626'
+};
+
+function getOrderPct(st) {
+  if (st === 'Bermasalah') return 35;
+  const idx = Math.max(0, STATUS_FLOW.indexOf(st || 'Menunggu Cek Gudang'));
+  return Math.min(100, Math.round(((idx + 1) / STATUS_FLOW.length) * 100));
+}
+
+const PROGRESS_DESC = {
+  'Menunggu Cek Gudang': 'Tahap 1/5 · Menunggu pengecekan barang di gudang',
+  'Sedang Dicek Gudang': 'Tahap 2/5 · Petugas gudang sedang memverifikasi SKU',
+  'Siap Dikirim': 'Tahap 3/5 · Lolos cek & DO terbit, siap dimuat ke truk',
+  'Dalam Pengiriman': 'Tahap 4/5 · Truk sedang menuju lokasi pelanggan',
+  'Terkirim': 'Tahap 5/5 · Barang sudah diterima di lokasi',
+  'Bermasalah': 'Tertahan · Ada selisih/kendala stok di gudang'
+};
+
+const NAV_ICONS = {
+  'Dashboard': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>',
+  'Log DO': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
+  'Antrean Gudang': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  'Tugas Sopir': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>'
+};
+
+function seedData() {
+  return { posSeq: 1, doSeq: 1, orders: [] };
+}
+
+let state = seedData();
+let loggedIn = false;
+let role = 'kasir';
+let page = 'Dashboard';
+let activeId = '';
+let q = '';
+let statusFilter = '';
+let mapPeriod = 'today';
+let toastTimer = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const findOrder = id => state.orders.find(x => x.posId === id || x.doNumber === id);
+const orderLabel = o => o.doNumber ? '#' + o.doNumber : o.posId + ' (Menunggu DO)';
+const nowStr = () => {
+  const d = new Date();
+  const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+};
+
+function notify(msg) {
+  const t = $('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function save() { /* In-memory state for clean video demo playback */ }
+function resetDemo() { state = seedData(); activeId = ''; render(); notify('Semua data dikosongkan'); }
+function go(p) { page = p; render(); }
+function selectOrder(id) { activeId = id; render(); }
+
+function submitLogin(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const user = $('loginUser').value.trim().toLowerCase();
+  const pass = $('loginPass').value;
+  const acc = ACCOUNTS[user];
+  if (!acc || acc.password !== pass) {
+    $('loginErr').textContent = 'Username atau password salah.';
+    return;
+  }
+  role = acc.role;
+  loggedIn = true;
+  page = ROLES[role].pages[0];
+  $('loginWall').classList.add('hidden');
+  render();
+  notify('Login sebagai ' + ROLES[role].name + ' (' + ROLES[role].label + ')');
+}
+
+function logout() {
+  if (dlg && dlg.open) dlg.close();
+  loggedIn = false;
+  $('loginWall').classList.remove('hidden');
+  $('loginUser').value = '';
+  $('loginPass').value = '';
+  $('loginErr').textContent = '';
+}
+function pill(st) { return '<span class="pill ' + (STATUS_META[st] || 'st-wait') + '">' + esc(st) + '</span>'; }
+
+function addLog(order, action, note) {
+  order.logs.unshift({ time: nowStr(), actor: ROLES[role].user, role: role.charAt(0).toUpperCase() + role.slice(1), action, note: note || '-' });
+}
+
+function filteredOrders(overrideStatuses) {
+  const term = q.trim().toLowerCase();
+  return state.orders.filter(o => {
+    const matchText = !term || [o.doNumber, o.posId, o.customer, o.address].join(' ').toLowerCase().includes(term);
+    const matchStatus = overrideStatuses ? overrideStatuses.includes(o.status) : (!statusFilter || o.status === statusFilter);
+    return matchText && matchStatus;
+  });
+}
+
+const MOCK_POS_POOL = [
+  { customer: 'PT Bangun Jaya Abadi', phone: '0811-7720-551', address: 'Jl. Pemuda No. 88, Klaten Tengah, Klaten', paymentStatus: 'Lunas', items: [{ sku: 'BES-012', name: 'Besi Beton Ulir Ø12mm', unit: 'Batang', qty: 50 }, { sku: 'SMN-050', name: 'Semen Gresik 50 kg', unit: 'Sak', qty: 40 }] },
+  { customer: 'Bpk. Ahmad Fauzi', phone: '0821-4490-1203', address: 'Jl. Slamet Riyadi No. 112, Surakarta (Solo)', paymentStatus: 'Lunas', items: [{ sku: 'KRM-6060', name: 'Granit Lantai 60x60 Cream', unit: 'Dus', qty: 24 }, { sku: 'NAT-001', name: 'Semen Nat Keramik 1 kg', unit: 'Bks', qty: 10 }] },
+  { customer: 'Toko Mitra Renovasi', phone: '0878-5512-8801', address: 'Jl. Kaliurang Km 7, Sleman, DIY', paymentStatus: 'Tempo 7 Hari', items: [{ sku: 'TRK-012', name: 'Triplek 12mm Full', unit: 'Lembar', qty: 18 }, { sku: 'CAT-025', name: 'Cat Tembok 25 kg Putih', unit: 'Pail', qty: 4 }] },
+  { customer: 'CV Karya Mandiri', phone: '0813-9012-4411', address: 'Jl. Malioboro No. 45, Kota Yogyakarta, DIY', paymentStatus: 'Lunas', items: [{ sku: 'SMN-050', name: 'Semen Gresik 50 kg', unit: 'Sak', qty: 60 }, { sku: 'PAS-001', name: 'Pasir Merapi 1 Truk', unit: 'Rit', qty: 2 }] }
+];
+
+function ingestPosOrder(posPayload) {
+  if (!posPayload || !posPayload.customer || !Array.isArray(posPayload.items) || !posPayload.items.length) {
+    throw new Error('Payload ITB POS tidak valid: customer dan items wajib diisi.');
+  }
+  const posId = posPayload.posId || ('POS-ITB-261129-' + String(state.posSeq++).padStart(3, '0'));
+  const order = {
+    posId, doNumber: null, createdAt: nowStr(),
+    customer: String(posPayload.customer), phone: String(posPayload.phone || '-'),
+    address: String(posPayload.address || '-'), paymentStatus: String(posPayload.paymentStatus || 'Lunas'),
+    status: 'Menunggu Cek Gudang', driverNote: '', receiverName: '', signatureData: '',
+    items: posPayload.items.map(it => ({ sku: String(it.sku), name: String(it.name), unit: String(it.unit || 'Pcs'), qty: Number(it.qty), actualQty: Number(it.qty), checked: false, note: '' })),
+    logs: []
+  };
+  addLog(order, 'Order Masuk dari ITB POS', 'Faktur ' + posId + ' (' + order.paymentStatus + ') — menunggu cek gudang sebelum DO terbit');
+  state.orders.unshift(order);
+  activeId = posId;
+  save();
+  return order;
+}
+
+function simulatePosPull() {
+  const sample = MOCK_POS_POOL[(state.posSeq - 1) % MOCK_POS_POOL.length];
+  const created = ingestPosOrder(sample);
+  render();
+  notify(created.posId + ' masuk antrean cek gudang');
+}
+
+function openPosImportModal() {
+  const exampleJson = JSON.stringify({
+    posId: 'POS-ITB-261129-099',
+    customer: 'CV Mandiri Konstruksi',
+    phone: '0812-3344-5566',
+    address: 'Jl. Veteran No. 18, Delanggu, Klaten',
+    paymentStatus: 'Lunas',
+    items: [
+      { sku: 'BES-010', name: 'Besi Beton Ø10mm', unit: 'Batang', qty: 30 },
+      { sku: 'SMN-040', name: 'Semen 40 kg', unit: 'Sak', qty: 20 }
+    ]
+  }, null, 2);
+  $('dlgTitle').textContent = 'Impor JSON / Webhook ITB POS';
+  $('dlgBody').innerHTML =
+    '<p class="muted" style="margin-top:0">Tempel payload JSON transaksi ITB POS untuk menerbitkan antrean DO digital.</p>' +
+    '<textarea id="posJsonInput" rows="10" style="width:100%;font-family:monospace;font-size:12px">' + esc(exampleJson) + '</textarea>' +
+    '<p id="posErr" class="err"></p>' +
+    '<div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">' +
+      '<button type="button" class="btn secondary" onclick="dlg.close()">Batal</button>' +
+      '<button type="button" id="btnSubmitPosJson" class="btn" onclick="submitPosJson()">Terbitkan DO</button>' +
+    '</div>';
+  dlg.showModal();
+}
+
+function submitPosJson() {
+  try {
+    const created = ingestPosOrder(JSON.parse($('posJsonInput').value));
+    dlg.close(); render(); notify(created.posId + ' masuk antrean cek gudang');
+  } catch (err) { $('posErr').textContent = err.message; }
+}
+
+function nextActionBtn(o, small) {
+  const sm = small ? ' sm' : '';
+  const id = esc(o.posId);
+  if (['Menunggu Cek Gudang', 'Sedang Dicek Gudang', 'Bermasalah'].includes(o.status)) {
+    if (role !== 'gudang') return '<span class="muted" style="font-size:11px">Hanya Gudang</span>';
+    return '<button type="button" data-action="verify" data-id="' + id + '" class="btn' + sm + '" onclick="event.stopPropagation();openWarehouseVerify(\'' + id + '\')">Cek Gudang</button>';
+  }
+  if (o.status === 'Siap Dikirim') {
+    if (role !== 'sopir') return '<span class="muted" style="font-size:11px">Hanya Sopir</span>';
+    return '<button type="button" data-action="depart" data-id="' + id + '" class="btn' + sm + '" onclick="event.stopPropagation();driverDepart(\'' + id + '\')">Kirim</button>';
+  }
+  if (o.status === 'Dalam Pengiriman') {
+    if (role !== 'sopir') return '<span class="muted" style="font-size:11px">Hanya Sopir</span>';
+    return '<button type="button" data-action="handover" data-id="' + id + '" class="btn success' + sm + '" onclick="event.stopPropagation();openDriverHandover(\'' + id + '\')">Serah Terima</button>';
+  }
+  return '';
+}
+
+function renderOrderRows(list) {
+  if (!list.length) return '<tr><td colspan="7" class="muted" style="text-align:center;padding:24px">Tidak ada pesanan / Delivery Order yang cocok.</td></tr>';
+  return list.map(o => {
+    const checkedCount = o.items.filter(i => i.checked).length;
+    const id = esc(o.posId);
+    const pct = getOrderPct(o.status);
+    const col = TRACK_COLOR[o.status] || '#94a3b8';
+    const actionBtn = nextActionBtn(o, true) + ' <button type="button" data-action="detail" data-id="' + id + '" class="btn secondary sm" onclick="event.stopPropagation();openDetail(\'' + id + '\')">Detail</button>';
+    return '<tr class="' + (o.posId === activeId ? 'selected-row' : '') + '" onclick="selectOrder(\'' + id + '\')">' +
+      '<td>' + (o.doNumber ? '<b>#' + esc(o.doNumber) + '</b>' : '<span class="muted">Belum terbit</span>') + '</td>' +
+      '<td>' + esc(o.customer) + '</td>' +
+      '<td class="muted">' + esc(o.posId) + '</td>' +
+      '<td class="muted">' + esc(o.address) + '</td>' +
+      '<td><b>' + o.items.length + ' SKU</b> <span class="muted">(' + checkedCount + '/' + o.items.length + ')</span></td>' +
+      '<td>' + pill(o.status) + '<div class="mini-track"><i style="width:' + pct + '%;background:' + col + '"></i></div></td>' +
+      '<td style="white-space:nowrap">' + actionBtn + '</td>' +
+    '</tr>';
+  }).join('');
+}
+
+function renderCards(list, emptyMsg) {
+  if (!list.length) return '<div class="glass m-card muted" style="text-align:center;padding:28px">' + esc(emptyMsg) + '</div>';
+  return '<div class="cards">' + list.map(o => {
+    const id = esc(o.posId);
+    return '<div class="glass m-card" data-card-id="' + id + '">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">' +
+        '<div><b style="font-size:15px">' + esc(orderLabel(o)) + '</b><div class="muted">' + esc(o.posId) + ' · ' + esc(o.paymentStatus) + '</div></div>' +
+        pill(o.status) +
+      '</div>' +
+      '<div><b>' + esc(o.customer) + '</b> <span class="muted">(' + esc(o.phone) + ')</span><div class="muted">' + esc(o.address) + '</div></div>' +
+      '<div class="item-mini">' + o.items.map(it => '<div><span><span class="sku-tag">' + esc(it.sku) + '</span> ' + esc(it.name) + '</span><b>' + it.actualQty + '/' + it.qty + ' ' + esc(it.unit) + '</b></div>').join('') + '</div>' +
+      '<div class="m-actions">' + nextActionBtn(o, false) + '<button type="button" data-action="detail" data-id="' + id + '" class="btn secondary" onclick="openDetail(\'' + id + '\')">Detail &amp; Log</button></div>' +
+    '</div>';
+  }).join('') + '</div>';
+}
+
+function renderChart() {
+  const wrap = $('doChart');
+  if (!wrap) return;
+  const dayMap = {};
+  state.orders.forEach(o => {
+    const d = (o.createdAt || '').slice(0, 10);
+    if (d) dayMap[d] = (dayMap[d] || 0) + 1;
+  });
+  const today = new Date();
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today); d.setDate(d.getDate() - i);
+    const key = d.toISOString().slice(0, 10);
+    const label = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'][d.getDay()];
+    days.push({ key, label, count: dayMap[key] || 0 });
+  }
+  const maxV = Math.max(1, ...days.map(d => d.count));
+  const W = 300, H = 90, pad = { l: 28, r: 12, t: 10, b: 22 };
+  const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+  const pts = days.map((d, i) => ({ x: pad.l + (i / 6) * cw, y: pad.t + ch - (d.count / maxV) * ch, ...d }));
+  let linePath = 'M' + pts[0].x + ',' + pts[0].y;
+  for (let i = 1; i < pts.length; i++) {
+    const cp = (pts[i].x - pts[i - 1].x) * 0.4;
+    linePath += ' C' + (pts[i - 1].x + cp) + ',' + pts[i - 1].y + ' ' + (pts[i].x - cp) + ',' + pts[i].y + ' ' + pts[i].x + ',' + pts[i].y;
+  }
+  const areaPath = linePath + ' L' + pts[pts.length - 1].x + ',' + (pad.t + ch) + ' L' + pts[0].x + ',' + (pad.t + ch) + ' Z';
+  const gridSteps = Math.min(maxV, 4);
+  let gridLines = '';
+  for (let i = 0; i <= gridSteps; i++) {
+    const y = pad.t + ch - (i / gridSteps) * ch;
+    const val = Math.round((i / gridSteps) * maxV);
+    gridLines += '<line x1="' + pad.l + '" y1="' + y + '" x2="' + (W - pad.r) + '" y2="' + y + '" stroke="#e5e7eb" stroke-width="0.7" stroke-dasharray="' + (i === 0 ? '0' : '3,3') + '"/>';
+    gridLines += '<text x="' + (pad.l - 5) + '" y="' + (y + 3.5) + '" text-anchor="end" fill="#9ca3af" font-size="8" font-family="inherit">' + val + '</text>';
+  }
+  const xLabels = pts.map(p => '<text x="' + p.x + '" y="' + (H - 4) + '" text-anchor="middle" fill="#9ca3af" font-size="8" font-family="inherit" font-weight="500">' + p.label + '</text>').join('');
+  const dots = pts.map((p, i) => '<circle class="chart-dot" id="chartDot_' + i + '" cx="' + p.x + '" cy="' + p.y + '" r="4" fill="#fff" stroke="#16a34a" stroke-width="2" data-idx="' + i + '" onmouseenter="showChartTip(event,' + i + ')" onmouseleave="hideChartTip()"/>').join('');
+
+  wrap.innerHTML =
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:' + H + 'px" aria-hidden="true">' +
+      '<defs><linearGradient id="gChartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="0.25"/><stop offset="100%" stop-color="#CFEAE0" stop-opacity="0.02"/></linearGradient></defs>' +
+      gridLines + xLabels +
+      '<path d="' + areaPath + '" fill="url(#gChartFill)" class="chart-area"/>' +
+      '<path d="' + linePath + '" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chart-line"/>' +
+      dots +
+    '</svg><div class="chart-tip" id="chartTip"></div>';
+}
+
+window.showChartTip = function(e, idx) {
+  const wrap = $('doChart');
+  if (!wrap) return;
+  const dot = e && e.target ? e.target : $('chartDot_' + idx);
+  if (!dot) return;
+  const rect = wrap.getBoundingClientRect();
+  const dRect = dot.getBoundingClientRect();
+  const tip = $('chartTip');
+  const today = new Date();
+  const days = [];
+  const dayMap = {};
+  state.orders.forEach(o => { const d = (o.createdAt || '').slice(0, 10); if (d) dayMap[d] = (dayMap[d] || 0) + 1; });
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today); d.setDate(d.getDate() - i);
+    const key = d.toISOString().slice(0, 10);
+    const label = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'][d.getDay()];
+    days.push({ key, label, count: dayMap[key] || 0 });
+  }
+  const day = days[idx];
+  if (!day) return;
+  tip.textContent = day.label + ', ' + day.key.slice(5) + ' — ' + day.count + ' DO';
+  tip.classList.add('show');
+  const tx = dRect.left - rect.left + dRect.width / 2 - tip.offsetWidth / 2;
+  const ty = dRect.top - rect.top - tip.offsetHeight - 8;
+  tip.style.left = Math.max(0, Math.min(rect.width - tip.offsetWidth, tx)) + 'px';
+  tip.style.top = Math.max(0, ty) + 'px';
+};
+window.hideChartTip = function() { const t = $('chartTip'); if (t) t.classList.remove('show'); };
+
+const KLATEN_AREAS = [
+  {"id":"boyolali","name":"Boyolali","keys":["boyolali"],"cx":160,"cy":60,"d":"M108,82L124.9,88.3L138.2,105L139.9,98.6L144.7,95.5L149.2,96.3L149.8,92.6L168.9,97.2L173.4,89.8L170.6,88.8L170.2,85.7L183.6,84.1L188.7,86.1L190.2,84L188.1,72L181.9,68.8L183.9,67L181.4,64.3L182.1,59.6L187.7,55L185.1,53.8L187.8,47.3L186.1,37.5L187.6,35.1L192.3,35.9L192.5,30L198,25.3L193.5,23L186,31L181,31.7L184.5,22.3L179.7,20.9L181.5,19.2L176.7,16.7L176.4,12L166.6,21.4L169.5,26.2L167,31L154.8,27.1L156.5,35.4L153.6,36.3L153.8,40.2L149.9,40.6L149.6,45.1L152.1,48.5L158.4,48.3L154.3,57.6L156.8,61.5L156.4,66.5L153.2,69.6L154.1,71.3L158.9,69.9L155.2,73L161.2,74.9L161.1,79L150.1,77.9L145.5,72.6L147.7,73.1L146.2,69.7L149.7,69.9L145.4,65.2L144.3,68.5L144,65.6L142,66.8L141.3,70.6L139.3,67.1L134.2,68.2L132.8,62.3L127.9,61.4L123.2,63.6L117.3,76.8L108,82Z"},
+  {"id":"surakarta","name":"Surakarta (Solo)","keys":["surakarta","solo"],"cx":188,"cy":91,"d":"M181.4,89.3L183.9,93.9L187.5,93.1L190.7,97.4L193.3,97.5L200.1,88.6L190.1,84L186.5,88.9L181.4,89.3Z"},
+  {"id":"karanganyar","name":"Karanganyar","keys":["karanganyar"],"cx":219,"cy":99,"d":"M188.1,72L190.5,85.1L197.5,86.2L200.1,88.5L198.7,92.3L208.3,95.5L206.5,101.1L214.7,101.9L214.9,111.5L217.3,114.2L213.7,124.6L218.9,124.8L220,128L218.3,129.7L218.7,130.5L228,128.3L233.3,132.8L234.2,128.3L245.3,124.2L245.7,126.3L250.6,120.9L258.9,119.5L261,101.2L253.6,91.7L252.5,84.4L249.1,81.8L245.6,85.5L241.8,85.4L239.5,84.3L239.5,79.5L236.7,78.9L232.3,81.8L233,86.6L213.4,78.7L200.7,77.6L194.8,72.1L188.1,72Z"},
+  {"id":"klaten","name":"Klaten","keys":["klaten","delanggu","ceper","pedan","jatinom","prambanan"],"cx":157,"cy":113,"d":"M120.9,87.4L129.4,129.7L133.2,130.6L136.7,135.6L144,132.9L147.1,137.5L159,134.7L160.5,136.8L162.9,133.3L165,137.1L170.7,136.4L181.6,120.4L181.3,114.2L183.8,113.7L183.1,110.7L187.1,106.3L180.4,105.2L181,102.7L176.9,101.5L176.6,98.2L157.4,95.8L149.8,92.6L149.2,96.3L144.7,95.5L139.9,98.6L138.2,105L126.1,89.4L120.9,87.4Z"},
+  {"id":"sukoharjo","name":"Sukoharjo","keys":["sukoharjo"],"cx":189,"cy":111,"d":"M168.9,97.1L176.6,98.2L176.9,101.5L181,102.7L180.4,105.2L187.1,106.4L183.1,110.7L183.8,113.7L181.3,114.2L181.6,120.4L171.4,133.4L178.3,140.5L181.6,137.4L184.5,139.1L184.4,136L188.4,134.2L197.5,138.5L198.5,128.3L201.7,125.9L207.9,127.6L212.8,132.1L213.7,120.9L217.3,114.2L214.9,111.5L214.7,101.9L206.5,101.1L208.3,95.5L198.6,92.3L194.8,96.6L190.7,97.4L187.5,93.1L183.9,93.9L181.8,88.2L173.2,86.8L170.9,87.5L173.4,89.8L168.9,97.1Z"},
+  {"id":"sleman","name":"Sleman (DIY)","keys":["sleman"],"cx":108,"cy":131,"d":"M77.7,125L80.9,138.7L90.9,133.1L91.3,142.3L96.7,140.4L96.7,137.1L99.1,137.4L103.2,129.7L111.2,133.8L116.1,133.4L117.8,142.9L122.3,139.8L134.6,141.8L139.5,138.9L140.3,134.4L136.7,135.6L133.2,130.6L129.4,129.7L120.9,87.4L94.2,108.8L88.3,118.5L80.9,119.7L77.7,125Z"},
+  {"id":"yogyakarta","name":"Kota Yogyakarta","keys":["yogyakarta","jogja","diy"],"cx":108,"cy":137,"d":"M103.2,129.7L103.1,140.7L107.5,140.5L110,143.5L111,141L113.4,142.4L111.7,133.8L106.3,130.2L103.2,129.7Z"},
+  {"id":"bantul","name":"Bantul (DIY)","keys":["bantul"],"cx":108,"cy":152,"d":"M75.4,170.3L100.9,178.7L99.3,173.3L103.2,172.3L102.5,168.6L111.6,169.9L111.6,167.3L120.3,167.3L121.5,163.5L122.5,167.3L124.7,164.9L124.1,167.5L126.6,168.1L125.8,164.7L129.5,161.8L130.5,154.7L126.5,152.8L124.9,148.4L128.8,143L134.9,142L127.5,139.2L117.8,142.9L116.1,133.4L111.9,133.2L113.4,142.4L111,141L110,143.5L107.5,140.5L103.1,140.7L103,129.9L99.1,137.4L96.7,137.1L96.7,140.4L91.3,142.3L91.3,133.2L89.5,133.3L81.6,137.6L78.6,142.8L88.2,152.7L88.2,158.3L83.6,159.9L75.4,170.3Z"},
+  {"id":"gunungkidul","name":"Gunungkidul","keys":["gunungkidul","wonosari"],"cx":151,"cy":177,"d":"M99.2,174.5L107.5,186.9L119,192.2L150.3,200.7L166.7,208.5L169.8,207.9L170.1,211.1L186.9,209L193.7,211.6L194.5,206.8L190.2,204.4L192.8,199L187,203.8L184.6,201.8L183.2,186.3L178.9,178.1L184.2,149.5L184.5,139.1L182.1,137.5L178.4,140.6L172.8,134.6L166.8,137.5L162.9,133.3L160.5,136.8L159,134.7L147.1,137.5L145.2,136.9L146.3,134L141.8,132.8L138.9,140.3L128.8,143L124.9,148.4L126.5,152.8L130.5,154.7L129.5,161.8L125.8,164.7L126.7,168L120.3,167.3L111.6,167.3L111.6,169.9L102.5,168.6L103.2,172.3L99.2,174.5Z"},
+  {"id":"wonogiri","name":"Wonogiri","keys":["wonogiri"],"cx":231,"cy":160,"d":"M178.9,178.1L183.2,186.1L185.4,203.1L192.8,199L190.2,204.4L194.5,206.8L194.2,212.1L207.6,213L205.7,207.1L207.5,196.9L215.8,185.2L223.5,188.9L231.4,188.6L238.2,185.5L237.3,180.1L239.2,178.1L242.2,179.2L242.1,185.7L245.9,184.1L248.3,185.6L250.3,176.9L247.9,168.3L252.3,167.1L253.4,159.2L259.1,158.2L261.8,162.2L265.3,159.6L270.9,163.8L275.5,162.5L280.6,147.6L284.6,146.1L280.7,136.2L277.4,133.9L279.1,125.2L276.2,123.7L269.5,126.8L260.6,119.5L253.1,120L245.7,126.3L245.3,124.2L234.2,128.3L233.3,132.8L228,128.3L218.8,130.6L219.9,127.1L217.2,123.6L213.7,124.6L212.7,132.2L206.7,127.1L199.2,127.1L197.4,138.5L189,134.3L184.1,136.4L184.2,149.5L178.9,178.1Z"}
+];
+
+function detectArea(addr) {
+  const s = (addr || '').toLowerCase();
+  const hit = KLATEN_AREAS.find(a => a.keys.some(k => s.includes(k)));
+  return hit ? hit.id : 'klaten';
+}
+
+function ordersInPeriod(period) {
+  if (period === 'all') return state.orders;
+  const days = period === 'today' ? 0 : period === '7d' ? 7 : period === '30d' ? 30 : 90;
+  const cutoff = new Date();
+  cutoff.setHours(0, 0, 0, 0);
+  cutoff.setDate(cutoff.getDate() - days);
+  return state.orders.filter(o => {
+    const d = new Date((o.createdAt || '').replace(' ', 'T'));
+    return isNaN(d) ? true : d >= cutoff;
+  });
+}
+
+function renderKlatenMap() {
+  const wrap = $('klatenMap');
+  if (!wrap) return;
+  const list = ordersInPeriod(mapPeriod);
+  const counts = Object.fromEntries(KLATEN_AREAS.map(a => [a.id, 0]));
+  list.forEach(o => { counts[detectArea(o.address)]++; });
+  const maxC = Math.max(1, ...Object.values(counts));
+  const highThresh = Math.max(2, Math.ceil(maxC * 0.6));
+  let highVol = 0, lowVol = 0;
+
+  const polys = KLATEN_AREAS.map(a => {
+    const c = counts[a.id];
+    let fill = '#dbe5ec';
+    if (c >= highThresh && c > 0) { fill = '#2F4A63'; highVol++; }
+    else if (c > 0) { fill = '#5B91A3'; lowVol++; }
+    return '<path class="map-poly" data-area="' + a.id + '" d="' + a.d + '" fill="' + fill + '" onmouseenter="showMapTip(\'' + esc(a.name) + '\',' + c + ',' + a.cx + ',' + a.cy + ')" onmouseleave="hideMapTip()" onclick="q=\'' + esc(a.name) + '\';renderOrdersBody();notify(\'Filter: ' + esc(a.name) + '\')"/>';
+  }).join('');
+
+  const done = list.filter(o => o.status === 'Terkirim').length;
+  const donePct = list.length ? Math.round((done / list.length) * 100) : 0;
+
+  wrap.innerHTML =
+    '<div class="map-svg-wrap">' +
+      '<svg viewBox="0 0 360 225" aria-label="Peta distribusi Klaten">' + polys + '</svg>' +
+      '<div class="map-tip" id="mapTip"></div>' +
+    '</div>' +
+    '<div class="map-foot">' +
+      '<div class="map-stats">' +
+        '<div><div class="map-stat-lbl">Total pengiriman</div><div class="map-stat-val">' + list.length + '</div></div>' +
+        '<div><div class="map-stat-lbl">Selesai terkirim</div><div class="map-stat-val">' + donePct + '%</div></div>' +
+      '</div>' +
+      '<div class="map-legend">' +
+        '<span><i class="map-dot" style="background:#2F4A63"></i><b>' + highVol + '</b> High Vol.</span>' +
+        '<span><i class="map-dot" style="background:#5B91A3"></i><b>' + lowVol + '</b> Low Vol.</span>' +
+      '</div>' +
+    '</div>';
+}
+
+window.showMapTip = function(name, count, cx, cy) {
+  const t = $('mapTip');
+  if (!t) return;
+  t.textContent = name + ' · ' + count + ' pengiriman';
+  t.style.left = ((cx / 360) * 100) + '%';
+  t.style.top = ((cy / 225) * 100 - 4) + '%';
+  t.classList.add('show');
+};
+window.hideMapTip = function() { const t = $('mapTip'); if (t) t.classList.remove('show'); };
+
+function renderOrdersBody() {
+  const box = $('ordersBody');
+  if (!box) return;
+  const list = filteredOrders();
+  box.innerHTML =
+    '<div class="desktop-only">' +
+      '<table>' +
+        '<thead><tr><th>Order ID</th><th>Pelanggan</th><th>Faktur ITB POS</th><th>Tujuan</th><th>Material</th><th>Status</th><th>Aksi</th></tr></thead>' +
+        '<tbody>' + renderOrderRows(list) + '</tbody>' +
+      '</table>' +
+    '</div>' +
+    '<div class="mobile-only">' + renderCards(list, 'Tidak ada DO yang cocok.') + '</div>';
+}
+
+function render() {
+  if (!loggedIn) return;
+  $('avatarInit').textContent = ROLES[role].init;
+  $('userName').textContent = ROLES[role].name;
+  $('userRoleLbl').textContent = ROLES[role].label;
+  $('nav').innerHTML = ROLES[role].pages.map(p => '<button type="button" class="' + (p === page ? 'active' : '') + '" onclick="go(\'' + p + '\')">' + (NAV_ICONS[p] || '') + '<span>' + p + '</span></button>').join('');
+  $('sideFoot').innerHTML = role === 'kasir' ? '<button type="button" class="btn secondary sm" style="width:100%" onclick="resetDemo()">Kosongkan Data</button>' : '';
+
+  const all = state.orders;
+  if (!all.some(o => o.posId === activeId) && all.length) activeId = all[0].posId;
+  const spot = all.find(o => o.posId === activeId) || all[0] || null;
+
+  if (page === 'Log DO') {
+    const logs = all.flatMap(o => o.logs.map(l => ({ ...l, posId: o.posId, label: orderLabel(o) })));
+    $('content').innerHTML =
+      '<div class="glass orders-card">' +
+        '<div class="orders-head"><h3>Riwayat &amp; Log Aktivitas DO <span class="count-badge">' + logs.length + '</span></h3></div>' +
+        '<table><thead><tr><th>Waktu</th><th>No. DO / POS</th><th>Petugas</th><th>Aksi</th><th>Catatan</th></tr></thead>' +
+        '<tbody>' + (logs.map(l => '<tr onclick="openDetail(\'' + esc(l.posId) + '\')"><td class="muted" style="white-space:nowrap">' + esc(l.time) + '</td><td><b>' + esc(l.label) + '</b></td><td><b>' + esc(l.actor) + '</b> <span class="muted">(' + esc(l.role) + ')</span></td><td><b>' + esc(l.action) + '</b></td><td>' + esc(l.note) + '</td></tr>').join('') || '<tr><td colspan="5" class="muted" style="text-align:center;padding:24px">Belum ada log aktivitas.</td></tr>') + '</tbody></table>' +
+      '</div>';
+    return;
+  }
+
+  if (page === 'Tugas Sopir') {
+    const list = filteredOrders(['Siap Dikirim', 'Dalam Pengiriman', 'Terkirim']);
+    $('content').innerHTML =
+      '<div class="tools"><input class="grow" placeholder="Cari No. DO atau alamat tujuan..." value="' + esc(q) + '" oninput="q=this.value;render()"></div>' +
+      renderCards(list, 'Belum ada DO siap kirim atau dalam pengiriman.');
+    return;
+  }
+
+  if (page === 'Antrean Gudang') {
+    const list = filteredOrders(['Menunggu Cek Gudang', 'Sedang Dicek Gudang', 'Bermasalah']);
+    $('content').innerHTML =
+      '<div class="tools"><input class="grow" placeholder="Cari No. DO atau pelanggan..." value="' + esc(q) + '" oninput="q=this.value;render()"></div>' +
+      renderCards(list, 'Semua antrean DO gudang sudah terverifikasi.');
+    return;
+  }
+
+  const totalItems = all.reduce((s, o) => s + o.items.length, 0);
+  const checkedItems = all.reduce((s, o) => s + o.items.filter(i => i.checked).length, 0);
+  const checkPct = totalItems ? Math.round((checkedItems / totalItems) * 100) : 0;
+  const routePct = spot ? getOrderPct(spot.status) : 0;
+  const routeCol = spot ? (TRACK_COLOR[spot.status] || '#94a3b8') : '#94a3b8';
+  const waitCount = all.filter(o => o.status === 'Menunggu Cek Gudang' || o.status === 'Sedang Dicek Gudang').length;
+  const shipCount = all.filter(o => o.status === 'Siap Dikirim' || o.status === 'Dalam Pengiriman').length;
+  const doneCount = all.filter(o => o.status === 'Terkirim').length;
+
+  $('content').innerHTML =
+    '<section class="overview">' +
+      (spot ? (
+      '<div class="glass spot-card" id="spotCard">' +
+        '<div class="spot-head">' +
+          '<div><div class="spot-id">' + esc(orderLabel(spot)) + '</div><div class="spot-sub">' + esc(spot.posId) + ' · ' + esc(spot.paymentStatus) + ' · ' + esc(spot.createdAt) + '</div></div>' +
+          pill(spot.status) +
+        '</div>' +
+        '<div class="route-wrap">' +
+          '<div class="route-track"><div class="route-fill" style="width:' + routePct + '%;background:' + routeCol + '"></div><div style="position:absolute;left:' + Math.min(93, Math.max(7, routePct)) + '%;bottom:0;color:' + routeCol + '">' + MINI_TRUCK_SVG + '</div></div>' +
+          '<div class="route-meta"><span><b>Progress:</b> ' + esc(PROGRESS_DESC[spot.status] || spot.status) + '</span><b>' + routePct + '%</b></div>' +
+          '<div class="spot-info"><div><span>Pelanggan</span><b>' + esc(spot.customer) + '</b> (' + esc(spot.phone) + ')</div><div><span>Alamat Pengiriman</span><b>' + esc(spot.address) + '</b></div></div>' +
+        '</div>' +
+        '<div class="spot-actions">' +
+          nextActionBtn(spot, false) +
+          '<button type="button" class="btn secondary" onclick="openDetail(\'' + esc(spot.posId) + '\')">Detail &amp; Cetak DO</button>' +
+          (role === 'kasir' ? '<button type="button" id="btnPullPos" class="btn secondary" onclick="simulatePosPull()">+ Tarik ITB POS</button><button type="button" id="btnImportJson" class="btn secondary" onclick="openPosImportModal()">Impor JSON</button>' : '') +
+        '</div>' +
+      '</div>') : (
+      '<div class="glass spot-card" id="spotCard">' +
+        '<div><div class="spot-id">Belum ada Delivery Order</div><div class="spot-sub">' + (role === 'kasir' ? 'Tarik transaksi baru dari ITB POS atau impor payload JSON untuk menerbitkan DO digital.' : 'Belum ada transaksi DO. Hubungi kasir untuk memasukkan pesanan.') + '</div></div>' +
+        '<div class="spot-actions">' +
+          (role === 'kasir' ? '<button type="button" id="btnPullPos" class="btn" onclick="simulatePosPull()">+ Tarik Transaksi ITB POS</button><button type="button" id="btnImportJson" class="btn secondary" onclick="openPosImportModal()">Impor JSON POS</button>' : '<span class="muted">Hanya kasir yang dapat memasukkan pesanan baru.</span>') +
+        '</div>' +
+      '</div>')) +
+
+      '<div class="telemetry">' +
+        '<div class="lime-card">' +
+          '<div class="big-ico ico-lime" aria-hidden="true">' + BIG_ICONS.check + '</div>' +
+          '<div><div class="tele-val">' + checkedItems + '/' + totalItems + '</div><div class="tele-lbl">SKU Terverifikasi (' + checkPct + '%)</div></div>' +
+        '</div>' +
+        '<div class="glass tele-card">' +
+          '<div class="big-ico ico-amber" aria-hidden="true">' + BIG_ICONS.truck + '</div>' +
+          '<div><div class="tele-val">' + (waitCount + shipCount) + ' DO</div><div class="tele-lbl">' + waitCount + ' gudang · ' + shipCount + ' pengiriman</div></div>' +
+        '</div>' +
+        '<div class="glass tele-card" id="chartCard">' +
+          '<div class="tele-wide-head">' +
+            '<div style="display:flex;align-items:center;gap:10px">' +
+              '<div class="big-ico ico-purple" style="width:38px;height:38px;border-radius:11px" aria-hidden="true">' + BIG_ICONS.pos + '</div>' +
+              '<div><div class="tele-val" style="font-size:20px">' + all.length + ' DO <span class="muted" style="font-size:11.5px;font-weight:600">(' + doneCount + ' terkirim)</span></div><div class="tele-lbl">Sinkronisasi ITB POS</div></div>' +
+            '</div>' +
+            '<span class="pill st-ship">Aktif</span>' +
+          '</div>' +
+          '<div class="chart-wrap" id="doChart"></div>' +
+        '</div>' +
+        '<div class="glass map-card" id="mapCard">' +
+          '<div class="tele-wide-head">' +
+            '<b style="font-size:13.5px">Peta Distribusi</b>' +
+            '<select aria-label="Pilih periode peta" onchange="mapPeriod=this.value;renderKlatenMap()" style="min-height:28px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600">' +
+              [['today', 'Hari Ini'], ['7d', '1 Minggu'], ['30d', '1 Bulan'], ['90d', '3 Bulan'], ['all', 'Semua']].map(([k, lbl]) =>
+                '<option value="' + k + '" ' + (mapPeriod === k ? 'selected' : '') + '>' + lbl + '</option>'
+              ).join('') +
+            '</select>' +
+          '</div>' +
+          '<div id="klatenMap"></div>' +
+        '</div>' +
+      '</div>' +
+    '</section>' +
+
+    '<section class="do-strip" id="doStrip" aria-label="Pilih DO cepat">' +
+      all.map(o => {
+        const pct = getOrderPct(o.status);
+        const col = TRACK_COLOR[o.status] || '#94a3b8';
+        return '<button type="button" class="do-chip ' + (o.posId === activeId ? 'active' : '') + '" data-chip-id="' + esc(o.posId) + '" onclick="selectOrder(\'' + esc(o.posId) + '\')">' +
+          '<div class="do-chip-top"><b>' + (o.doNumber ? '#' + esc(o.doNumber) : esc(o.posId)) + '</b><span class="muted">' + pct + '%</span></div>' +
+          '<span>' + esc(o.customer) + ' · ' + esc(o.status) + '</span>' +
+          '<div class="mini-track"><i style="width:' + pct + '%;background:' + col + '"></i></div>' +
+        '</button>';
+      }).join('') +
+    '</section>' +
+
+    '<section class="glass orders-card" id="ordersCard">' +
+      '<div class="orders-head">' +
+        '<h3>Delivery Orders <span class="count-badge">' + all.length + '</span></h3>' +
+        '<div class="seg-tabs" role="tablist">' +
+          ['', 'Menunggu Cek Gudang', 'Siap Dikirim', 'Dalam Pengiriman', 'Terkirim', 'Bermasalah'].map(st =>
+            '<button type="button" data-filter="' + st + '" class="' + (statusFilter === st ? 'active' : '') + '" onclick="statusFilter=\'' + st + '\';render()">' + (st ? st.replace(' Cek Gudang', '') : 'Semua') + '</button>'
+          ).join('') +
+        '</div>' +
+      '</div>' +
+      '<div class="tools"><input class="grow" placeholder="Cari No. DO, No. Faktur ITB POS, atau nama pelanggan..." value="' + esc(q) + '" oninput="q=this.value;renderOrdersBody()"></div>' +
+      '<div id="ordersBody"></div>' +
+    '</section>';
+  renderOrdersBody();
+  renderChart();
+  renderKlatenMap();
+}
+
+function openDetail(id) {
+  const o = findOrder(id);
+  if (!o) return;
+  $('dlgTitle').textContent = o.doNumber ? ('Delivery Order #' + o.doNumber) : ('Antrean POS · ' + o.posId);
+  $('dlgBody').innerHTML =
+    '<div class="grid-2">' +
+      '<div class="box">' +
+        '<div><b>No. Delivery Order:</b> ' + (o.doNumber ? '<b>#' + esc(o.doNumber) + '</b>' : '<span class="muted">Belum terbit (menunggu cek gudang)</span>') + '</div>' +
+        '<div><b>No. Faktur ITB POS:</b> ' + esc(o.posId) + '</div>' +
+        '<div><b>Tanggal Masuk:</b> ' + esc(o.createdAt) + ' · ' + esc(o.paymentStatus) + '</div>' +
+        '<div style="margin-top:6px">' + pill(o.status) + '</div>' +
+      '</div>' +
+      '<div class="box">' +
+        '<div><b>Pelanggan:</b> ' + esc(o.customer) + '</div>' +
+        '<div><b>Telepon:</b> ' + esc(o.phone) + '</div>' +
+        '<div><b>Alamat:</b> ' + esc(o.address) + '</div>' +
+        (o.receiverName ? '<div><b>Penerima:</b> ' + esc(o.receiverName) + '</div>' : '') +
+      '</div>' +
+    '</div>' +
+    '<h4 style="margin:0 0 8px">Daftar Material (' + o.items.length + ' SKU)</h4>' +
+    '<table><thead><tr><th>SKU</th><th>Material</th><th>Order</th><th>Aktual</th><th>Cek</th><th>Catatan</th></tr></thead>' +
+    '<tbody>' + o.items.map(it =>
+      '<tr class="' + (it.actualQty !== it.qty ? 'warn-row' : '') + '">' +
+        '<td><span class="sku-tag">' + esc(it.sku) + '</span></td>' +
+        '<td>' + esc(it.name) + '</td>' +
+        '<td>' + it.qty + ' ' + esc(it.unit) + '</td>' +
+        '<td><b>' + it.actualQty + ' ' + esc(it.unit) + '</b></td>' +
+        '<td>' + (it.checked ? '<b style="color:#15803d">Ya</b>' : '<span class="muted">Belum</span>') + '</td>' +
+        '<td>' + esc(it.note || '-') + '</td>' +
+      '</tr>').join('') + '</tbody></table>' +
+    (o.signatureData ? '<div id="detailSigBox" style="margin-top:12px"><b>Tanda Tangan Penerima</b><br><img src="' + o.signatureData + '" alt="Tanda tangan" style="max-height:86px;border:1px solid var(--line);border-radius:10px;margin-top:6px"></div>' : '') +
+    '<div class="no-print" id="detailAuditLog">' +
+      '<h4 style="margin:16px 0 8px">Riwayat &amp; Log Aktivitas</h4>' +
+      '<div>' + o.logs.map(l => '<div class="log-item"><b>' + esc(l.action) + '</b> · <span class="muted">' + esc(l.time) + ' · ' + esc(l.actor) + '</span><div class="muted">' + esc(l.note) + '</div></div>').join('') + '</div>' +
+    '</div>' +
+    '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap" class="no-print">' +
+      (o.doNumber ? '<button type="button" id="btnPrintDo" class="btn" onclick="notify(\'Siap mencetak Bukti DO #' + esc(o.doNumber) + '\')">Cetak / Unduh Bukti DO</button>' : '<span class="muted" style="align-self:center">Cetak DO aktif setelah lolos pengecekan gudang.</span>') +
+      nextActionBtn(o, false) +
+    '</div>';
+  dlg.showModal();
+}
+
+function openWarehouseVerify(id) {
+  const o = findOrder(id);
+  if (!o) return;
+  if (o.status === 'Menunggu Cek Gudang') {
+    o.status = 'Sedang Dicek Gudang';
+    addLog(o, 'Mulai Cek Gudang', 'Petugas gudang membuka checker verifikasi barang');
+    save(); render();
+  }
+  $('dlgTitle').textContent = 'Checker Gudang — ' + (o.doNumber ? '#' + o.doNumber : o.posId);
+  $('dlgBody').innerHTML =
+    '<div class="box" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+      '<div><b>' + esc(o.customer) + '</b> · ' + esc(o.posId) + '<div class="muted">' + esc(o.address) + '</div></div>' +
+      pill(o.status) +
+    '</div>' +
+    '<table><thead><tr><th>Cek</th><th>SKU &amp; Material</th><th>Order</th><th>Aktual</th><th>Catatan Selisih</th></tr></thead>' +
+    '<tbody>' + o.items.map((it, idx) =>
+      '<tr>' +
+        '<td><input type="checkbox" id="chk_' + idx + '" style="width:17px;height:17px;min-height:0" ' + (it.checked ? 'checked' : '') + '></td>' +
+        '<td><span class="sku-tag">' + esc(it.sku) + '</span><div style="margin-top:2px">' + esc(it.name) + '</div></td>' +
+        '<td>' + it.qty + ' ' + esc(it.unit) + '</td>' +
+        '<td><input type="number" id="qty_' + idx + '" min="0" step="any" value="' + it.actualQty + '" style="width:76px"></td>' +
+        '<td><input type="text" id="note_' + idx + '" value="' + esc(it.note) + '" placeholder="Jika ada selisih..." style="width:100%"></td>' +
+      '</tr>').join('') + '</tbody></table>' +
+    '<label for="whGeneralNote" style="display:block;margin:12px 0 5px;font-weight:600;font-size:12.5px">Catatan Umum Gudang</label>' +
+    '<input type="text" id="whGeneralNote" style="width:100%" placeholder="Contoh: Barang siap di area muat">' +
+    '<p id="whErr" class="err"></p>' +
+    '<div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">' +
+      '<button type="button" class="btn danger" onclick="submitWarehouse(\'' + esc(o.posId) + '\', \'Bermasalah\')">Tandai Bermasalah</button>' +
+      '<button type="button" id="btnPassWarehouse" class="btn success" onclick="submitWarehouse(\'' + esc(o.posId) + '\', \'Siap Dikirim\')">Lolos Cek &amp; Terbitkan DO</button>' +
+    '</div>';
+  dlg.showModal();
+}
+
+function submitWarehouse(id, targetStatus) {
+  const o = findOrder(id);
+  if (!o) return;
+  const updated = o.items.map((it, idx) => ({ ...it, checked: $('chk_' + idx).checked, actualQty: Number($('qty_' + idx).value), note: $('note_' + idx).value.trim() }));
+  if (targetStatus === 'Siap Dikirim') {
+    if (updated.some(it => !it.checked)) { $('whErr').textContent = 'Centang semua item sebelum menerbitkan DO.'; return; }
+    if (updated.some(it => it.actualQty !== it.qty)) { $('whErr').textContent = 'Ada selisih kuantitas aktual; DO tidak bisa diterbitkan. Tandai Bermasalah.'; return; }
+    if (!o.doNumber) {
+      const d = new Date(), p = n => String(n).padStart(2, '0');
+      o.doNumber = p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + String(d.getFullYear()).slice(-2) + '-' + String(state.doSeq++).padStart(3, '0');
+    }
+  }
+  o.items = updated; o.status = targetStatus;
+  const gNote = $('whGeneralNote').value.trim();
+  const diff = updated.filter(it => it.actualQty !== it.qty).length;
+  const actionTitle = targetStatus === 'Siap Dikirim' ? ('Lolos Cek · DO #' + o.doNumber + ' Terbit') : 'Tandai Bermasalah (DO Ditahan)';
+  addLog(o, actionTitle, gNote || (diff ? diff + ' item selisih' : 'Semua ' + updated.length + ' SKU lolos verifikasi'));
+  save(); dlg.close(); render(); notify(targetStatus === 'Siap Dikirim' ? ('DO #' + o.doNumber + ' terbit & Siap Dikirim') : (o.posId + ' ditandai Bermasalah'));
+}
+
+function driverDepart(id) {
+  const o = findOrder(id);
+  if (!o || o.status !== 'Siap Dikirim') return;
+  o.status = 'Dalam Pengiriman';
+  addLog(o, 'Dalam Pengiriman', 'Sopir berangkat menuju lokasi tujuan');
+  save(); if (dlg.open) dlg.close(); render(); notify('#' + o.doNumber + ' Dalam Pengiriman');
+}
+
+function openDriverHandover(id) {
+  const o = findOrder(id);
+  if (!o) return;
+  $('dlgTitle').textContent = 'Serah Terima — #' + o.doNumber;
+  $('dlgBody').innerHTML =
+    '<div class="box" style="margin-bottom:12px"><b>' + esc(o.customer) + '</b> (' + esc(o.phone) + ')<div class="muted">' + esc(o.address) + '</div></div>' +
+    '<label for="recvName" style="display:block;margin-bottom:5px;font-weight:600;font-size:12.5px">Nama Penerima *</label>' +
+    '<input id="recvName" style="width:100%;margin-bottom:10px" placeholder="Contoh: Pak Budi (Mandor)">' +
+    '<label for="recvNote" style="display:block;margin-bottom:5px;font-weight:600;font-size:12.5px">Catatan Serah Terima</label>' +
+    '<input id="recvNote" style="width:100%;margin-bottom:10px" placeholder="Contoh: Barang lengkap di lokasi">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><b>Tanda Tangan Penerima</b><button type="button" class="btn secondary sm" onclick="clearSig()">Hapus TTD</button></div>' +
+    '<canvas id="sigPad" class="sig-pad" width="520" height="125"></canvas>' +
+    '<p id="drvErr" class="err"></p>' +
+    '<div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px">' +
+      '<button type="button" class="btn secondary" onclick="dlg.close()">Batal</button>' +
+      '<button type="button" id="btnConfirmHandover" class="btn success" onclick="submitHandover(\'' + esc(o.posId) + '\')">Konfirmasi Terkirim</button>' +
+    '</div>';
+  dlg.showModal();
+  initSigPad();
+}
+
+let sigHasStroke = false;
+function initSigPad() {
+  sigHasStroke = false;
+  const c = $('sigPad'), ctx = c.getContext('2d');
+  ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#131B2B';
+  let drawing = false;
+  const pos = e => { const r = c.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return { x: (t.clientX - r.left) * (c.width / r.width), y: (t.clientY - r.top) * (c.height / r.height) }; };
+  const start = e => { drawing = true; sigHasStroke = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+  const move = e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
+  const end = () => { drawing = false; };
+  c.onmousedown = start; c.onmousemove = move; window.onmouseup = end;
+  c.ontouchstart = start; c.ontouchmove = move; c.ontouchend = end;
+}
+function clearSig() { $('sigPad').getContext('2d').clearRect(0, 0, 520, 125); sigHasStroke = false; }
+
+function submitHandover(id) {
+  const o = findOrder(id);
+  if (!o) return;
+  const name = $('recvName').value.trim();
+  if (!name) { $('drvErr').textContent = 'Nama penerima wajib diisi.'; return; }
+  o.receiverName = name; o.driverNote = $('recvNote').value.trim();
+  o.signatureData = sigHasStroke ? $('sigPad').toDataURL('image/png') : '';
+  o.status = 'Terkirim';
+  addLog(o, 'Terkirim', 'Diterima oleh ' + name + (o.driverNote ? ' · ' + o.driverNote : ''));
+  save(); dlg.close(); render(); notify('#' + o.doNumber + ' selesai terkirim');
+}
+
+/* Exposed helper for parent Video Demo Player to cleanly reset/reconstruct state */
+window.__demoApi = {
+  resetAll() {
+    if (dlg && dlg.open) dlg.close();
+    state = seedData();
+    loggedIn = false;
+    role = 'kasir';
+    page = 'Dashboard';
+    activeId = '';
+    q = '';
+    statusFilter = '';
+    mapPeriod = 'today';
+    window.scrollTo(0, 0);
+    $('loginWall').classList.remove('hidden');
+    $('loginUser').value = '';
+    $('loginPass').value = '';
+    $('loginErr').textContent = '';
+  },
+  quickLogin(u) {
+    $('loginUser').value = u;
+    $('loginPass').value = '1234';
+    submitLogin({ preventDefault: () => {} });
+  },
+  getState: () => state,
+  setSigHasStroke: v => { sigHasStroke = v; },
+  drawDemoSignatureDirect() {
+    const c = document.createElement('canvas');
+    c.width = 520; c.height = 125;
+    const ctx = c.getContext('2d');
+    ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#131B2B';
+    const pts = [[85,84],[108,38],[128,90],[148,54],[176,84],[208,60],[238,82],[274,46],[296,84],[332,64],[376,70],[424,56]];
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.stroke();
+    return c.toDataURL('image/png');
+  }
+};
+</script>
+</body>
+</html>
