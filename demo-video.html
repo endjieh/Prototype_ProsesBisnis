@@ -976,7 +976,7 @@
         <button type="button" class="btn-ctrl active-green" id="ttsBtn" onclick="toggleSpeech()">🔊 Narator: ON</button>
         <button type="button" class="btn-ctrl" onclick="toggleVoicePopover()">🎙️ Suara</button>
       </div>
-      <div class="time-lbl" id="timeDisplay">00:00 / 02:20</div>
+      <div class="time-lbl" id="timeDisplay">00:00 / 03:50</div>
     </div>
   </footer>
 
@@ -993,94 +993,94 @@
 const SCENES = [
   {
     id: 0,
-    shortTitle: "Pembukaan & Login SoD",
+    shortTitle: "Pembukaan & Login Kasir",
     role: "PEMBUKAAN · SEGREGATION OF DUTIES",
-    estSec: 7.8,
-    narration: "Halo! Selamat datang di BangunDO, sistem Delivery Order digital untuk Toko Bangunan Sejahtera yang terintegrasi langsung dengan ITB POS. Di halaman login ini, kita sudah menerapkan prinsip Segregation of Duties—jadi Kasir, Gudang, dan Sopir punya akun serta hak aksesnya masing-masing."
+    estSec: 19.9,
+    narration: "Halo, selamat datang di demo aplikasi BangunDO yang terintegrasi dengan ITB POS. Di halaman awal ini, sistem sudah menerapkan pemisahan peran atau Segregation of Duties—jadi akses untuk Kasir, Petugas Gudang, dan Sopir dipisah dengan jelas supaya alur kerja tetap aman dan terkontrol. Kita mulai dulu dengan masuk sebagai Kasir."
   },
   {
     id: 1,
-    shortTitle: "Login Kasir (kasir1)",
-    role: "KASIR · LOGIN ITB POS",
-    estSec: 7.1,
-    narration: "Yuk kita mulai dari sisi Kasir dulu. Kita masukkan username kasir satu, lalu password-nya, kemudian klik tombol Masuk untuk membuka dashboard Kasir."
+    shortTitle: "Dashboard & Tarik ITB POS",
+    role: "KASIR · TARIK DATA ITB POS",
+    estSec: 14.8,
+    narration: "Begitu masuk ke dashboard, tampilannya langsung bersih dan ringkas. Tugas pertama Kasir adalah menarik data transaksi terbaru dari ITB POS. Cukup klik tombol Tarik Data ITB POS, dan pesanan yang sudah dibayar langsung masuk ke antrean tanpa perlu input ulang secara manual."
   },
   {
     id: 2,
-    shortTitle: "Tarik Transaksi ITB POS",
-    role: "KASIR · TARIK DATA ITB POS",
-    estSec: 9.4,
-    narration: "Nah, di sini Kasir tinggal klik tombol Tarik Transaksi ITB POS buat mengambil faktur pembayaran pelanggan secara instan. Kita coba tarik dua faktur sekaligus—untuk proyek di Klaten dan Surakarta. Perhatikan ya, nomor DO-nya masih kosong karena harus dicek fisik dulu oleh tim Gudang."
+    shortTitle: "Impor JSON / Webhook",
+    role: "KASIR · IMPOR JSON",
+    estSec: 14.9,
+    narration: "Selain tarik data langsung, aplikasi ini juga menyediakan fitur Impor JSON. Ini berguna banget kalau ada data faktur massal atau cadangan dari sistem POS yang ingin dimasukkan sekaligus. Tinggal pilih atau tempel datanya, lalu impor, dan daftar antrean langsung terbarui."
   },
   {
     id: 3,
-    shortTitle: "Impor JSON / Webhook POS",
-    role: "KASIR · IMPOR JSON WEBHOOK",
-    estSec: 8.6,
-    narration: "Selain tarik otomatis, BangunDO juga punya fitur Impor JSON untuk integrasi webhook dari mesin kasir. Begitu payload transaksi ditempel dan kita klik Terbitkan DO, pesanan langsung masuk ke antrean."
+    shortTitle: "Spotlight Operasional",
+    role: "DASHBOARD · SPOTLIGHT DO AKTIF",
+    estSec: 24.4,
+    narration: "Di bagian atas dashboard, ada kartu Spotlight yang menampilkan ringkasan operasional pengiriman secara cepat. Dari sini, tim bisa langsung memantau status armada dan progres pesanan aktif dalam sekali lihat."
   },
   {
     id: 4,
-    shortTitle: "Spotlight & Progress Truk",
-    role: "DASHBOARD · SPOTLIGHT DO AKTIF",
-    estSec: 8.6,
-    narration: "Di bagian kiri dashboard, ada kartu Spotlight DO Aktif lengkap dengan progress bar berikon truk yang bergerak sesuai tahapan pengiriman. Kita juga bisa berpindah antar pesanan dengan cepat lewat strip DO di bawahnya."
+    shortTitle: "Grafik & Peta Distribusi",
+    role: "DASHBOARD · GRAFIK & PETA KLATEN",
+    estSec: 12.2,
+    narration: "Geser sedikit, kita punya visualisasi analitik lengkap. Di sebelah sini ada grafik tren pengiriman selama 7 hari terakhir untuk melihat volume harian, dan di sebelahnya ada Peta Distribusi Klaten yang memetakan sebaran pengiriman ke 10 wilayah sekaligus."
   },
   {
     id: 5,
-    shortTitle: "Grafik 7 Hari & Peta Klaten",
-    role: "DASHBOARD · GRAFIK & PETA KLATEN",
-    estSec: 9.4,
-    narration: "Kerennya lagi, semua data transaksi langsung memperbarui grafik tren tujuh hari dan Peta Distribusi Klaten serta sekitarnya. Coba arahkan kursor ke wilayah Klaten atau Surakarta—langsung muncul jumlah pengirimannya secara real-time!"
+    shortTitle: "Tabel DO & Filter",
+    role: "DASHBOARD · TABEL DELIVERY ORDERS",
+    estSec: 22.8,
+    narration: "Lanjut ke bagian bawah, ada tabel utama Delivery Orders. Di sini kita bisa memfilter pesanan berdasarkan status—mulai dari Menunggu Cek Gudang, Siap Dikirim, Dalam Pengiriman, Terkirim, sampai Bermasalah. Ada juga kolom pencarian cepat untuk mencari berdasarkan Nomor DO, Nomor Faktur ITB POS, atau nama pelanggan."
   },
   {
     id: 6,
-    shortTitle: "Tabel DO, Filter & Detail",
-    role: "DASHBOARD · TABEL & DETAIL ORDER",
-    estSec: 10.2,
-    narration: "Sekarang kita gulir sedikit ke bawah ke daftar Delivery Orders. Kita bisa filter berdasarkan status, lalu klik Detail untuk melihat rincian material SKU dan riwayat aktivitas awal sebelum kita lanjut ke divisi Gudang."
+    shortTitle: "Detail DO & Cetak Terkunci",
+    role: "DASHBOARD · DETAIL ORDER",
+    estSec: 29,
+    narration: "Kalau kita klik salah satu antrean, jendela detail akan terbuka. Di dalamnya terlihat info lengkap pelanggan, alamat tujuan, daftar material per SKU, hingga perbandingan jumlah order dan jumlah aktual. Karena pesanan ini belum dicek gudang, Nomor DO-nya belum terbit dan tombol cetak bukti DO masih terkunci."
   },
   {
     id: 7,
-    shortTitle: "Ganti Akun Petugas Gudang",
+    shortTitle: "Pindah ke Petugas Gudang",
     role: "GUDANG · LOGIN VERIFIKASI",
     estSec: 7.8,
-    narration: "Karena Kasir tidak boleh memverifikasi stok sendiri, kita klik Keluar dulu lalu masuk memakai akun Petugas Gudang—gudang satu. Begitu login, Pak Budi langsung disambut halaman khusus Antrean Gudang."
+    narration: "Sekarang kita pindah peran ke Petugas Gudang. Di tahap ini, gudang bertanggung jawab memastikan semua barang yang mau dikirim benar-benar cocok dengan faktur dari kasir."
   },
   {
     id: 8,
-    shortTitle: "Verifikasi Checker SKU",
+    shortTitle: "Checker SKU Gudang",
     role: "GUDANG · CHECKER FISIK BARANG",
-    estSec: 10.2,
-    narration: "Kita buka tombol Cek Gudang pada pesanan Klaten. Di sini petugas wajib mencentang fisik tiap SKU satu per satu—mulai dari Besi Beton sampai Semen Gresik—lalu menambahkan catatan gudang. Kalau ada selisih jumlah, sistem otomatis menahan DO agar tidak bocor."
+    estSec: 9.2,
+    narration: "Saat Petugas Gudang membuka menu Checker, status pesanan otomatis berubah menjadi Sedang Dicek Gudang. Petugas tinggal mencentang setiap SKU, mencocokkan kuantitas aktualnya, dan menulis catatan jika ada selisih. Kalau ada barang kurang atau rusak, tinggal klik Tandai Bermasalah supaya DO ditahan."
   },
   {
     id: 9,
-    shortTitle: "Terbitkan No. DO Resmi",
+    shortTitle: "Terbitkan No. DO",
     role: "GUDANG · PENERBITAN DO OTOMATIS",
-    estSec: 7.1,
-    narration: "Setelah semua fisik barang dipastikan cocok seratus persen, kita klik Lolos Cek dan Terbitkan DO. Nomor DO resmi berformat tanggal otomatis terbit, dan statusnya berubah menjadi Siap Dikirim!"
+    estSec: 15,
+    narration: "Jika semua item sudah dicentang dan jumlah aktualnya sesuai 100%, kita klik Lolos Cek dan Terbitkan DO. Sistem langsung menerbitkan Nomor Delivery Order secara otomatis sesuai format tanggal dan nomor urut, lalu mengubah statusnya menjadi Siap Dikirim."
   },
   {
     id: 10,
-    shortTitle: "Login Sopir & Berangkat",
-    role: "SOPIR · PEMBERANGKATAN ARMADA",
-    estSec: 8.6,
-    narration: "Lanjut ke tahap pengiriman! Kita keluar lalu masuk sebagai Sopir Armada—sopir satu. Di halaman Tugas Sopir, Pak Dedi cukup menekan tombol Kirim saat armada mulai berangkat membawa material menuju lokasi proyek."
+    shortTitle: "Sopir Kirim Armada",
+    role: "SOPIR · PEMBERANGKATAN",
+    estSec: 18.2,
+    narration: "Berikutnya, giliran Sopir Armada yang masuk ke akunnya. Sopir bisa melihat daftar DO yang sudah berstatus Siap Dikirim. Begitu barang naik ke kendaraan dan armada siap jalan, sopir cukup klik tombol kirim untuk mengubah statusnya menjadi Dalam Pengiriman."
   },
   {
     id: 11,
     shortTitle: "Serah Terima & TTD Digital",
     role: "SOPIR · TANDA TANGAN DIGITAL",
-    estSec: 11,
-    narration: "Begitu truk sampai di lokasi, sopir klik Serah Terima, lalu mengisi nama penerima beserta catatan kondisi barang. Mandor proyek tinggal membubuhkan tanda tangan digital langsung di layar, kemudian klik Konfirmasi Terkirim."
+    estSec: 23.2,
+    narration: "Sesampainya di lokasi proyek atau alamat pelanggan, sopir membuka formulir Serah Terima. Di sini sopir mengisi nama penerima, menambahkan catatan serah terima bila perlu, lalu meminta penerima membubuhkan tanda tangan langsung di kanvas tanda tangan digital. Setelah itu, klik Konfirmasi Terkirim."
   },
   {
     id: 12,
     shortTitle: "Bukti DO & Audit Trail",
-    role: "PENUTUP · BUKTI DO & RIWAYAT LENGKAP",
-    estSec: 9.4,
-    narration: "Selesai! Kita buka Detail dan Log untuk melihat hasilnya. Status sudah Terkirim dengan tanda tangan digital tersimpan rapi, tombol Cetak Bukti DO siap digunakan, dan seluruh jejak Kasir, Gudang, hingga Sopir tercatat transparan. Terima kasih sudah menyimak demo BangunDO!"
+    role: "PENUTUP · BUKTI DO & RIWAYAT",
+    estSec: 18.9,
+    narration: "Selesai! Sekarang status pesanan sudah Terkirim. Jika kita buka lagi detailnya, tanda tangan penerima sudah tersimpan rapi, tombol Cetak atau Unduh Bukti DO siap digunakan lengkap dengan kolom pengesahan Gudang, Pengirim, dan Penerima, serta seluruh riwayat aktivitas tercatat otomatis di Audit Trail dari awal sampai akhir. Terima kasih sudah menyimak demo BangunDO dan ITB POS!"
   }
 ];
 
@@ -1165,13 +1165,11 @@ function getChosenVoice() {
   return availableVoices.find(v => v.voiceURI === selectedVoiceURI) || null;
 }
 
-const VO_DURATION = 115.2;
-function getVoStartSec(idx) {
-  return getSceneStartSec(idx) * (VO_DURATION / TOTAL_EST_SEC);
-}
-function getVoEndSec(idx) {
-  return (getSceneStartSec(idx) + SCENES[idx].estSec) * (VO_DURATION / TOTAL_EST_SEC);
-}
+// Actual audio cue points (seconds in vo.wav) detected from silence analysis
+const VO_CUES = [0, 19.9, 34.7, 49.6, 74.0, 86.2, 109.0, 138.0, 145.8, 155.0, 170.0, 188.2, 211.4, 230.3];
+const VO_DURATION = 230.3;
+function getVoStartSec(idx) { return VO_CUES[idx] || 0; }
+function getVoEndSec(idx) { return VO_CUES[idx + 1] || VO_DURATION; }
 
 function speakScene(text, token, idx) {
   return new Promise(resolve => {
