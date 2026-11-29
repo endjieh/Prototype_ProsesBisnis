@@ -1090,42 +1090,42 @@
         id: 7,
         shortTitle: "Pindah ke Petugas Gudang",
         role: "GUDANG · LOGIN VERIFIKASI",
-        estSec: 29.3,
+        estSec: 10.4,
         narration: "Sekarang kita pindah peran ke Petugas Gudang. Di tahap ini, gudang bertanggung jawab memastikan semua barang yang mau dikirim benar-benar cocok dengan faktur dari kasir."
       },
       {
         id: 8,
         shortTitle: "Checker SKU Gudang",
         role: "GUDANG · CHECKER FISIK BARANG",
-        estSec: 16.6,
+        estSec: 18.9,
         narration: "Saat Petugas Gudang membuka menu Checker, status pesanan otomatis berubah menjadi Sedang Dicek Gudang. Petugas tinggal mencentang setiap SKU, mencocokkan kuantitas aktualnya, dan menulis catatan jika ada selisih. Kalau ada barang kurang atau rusak, tinggal klik Tandai Bermasalah supaya DO ditahan."
       },
       {
         id: 9,
         shortTitle: "Terbitkan No. DO",
         role: "GUDANG · PENERBITAN DO OTOMATIS",
-        estSec: 15,
+        estSec: 16.6,
         narration: "Jika semua item sudah dicentang dan jumlah aktualnya sesuai 100%, kita klik Lolos Cek dan Terbitkan DO. Sistem langsung menerbitkan Nomor Delivery Order secara otomatis sesuai format tanggal dan nomor urut, lalu mengubah statusnya menjadi Siap Dikirim."
       },
       {
         id: 10,
         shortTitle: "Sopir Kirim Armada",
         role: "SOPIR · PEMBERANGKATAN",
-        estSec: 18.2,
+        estSec: 15,
         narration: "Berikutnya, giliran Sopir Armada yang masuk ke akunnya. Sopir bisa melihat daftar DO yang sudah berstatus Siap Dikirim. Begitu barang naik ke kendaraan dan armada siap jalan, sopir cukup klik tombol kirim untuk mengubah statusnya menjadi Dalam Pengiriman."
       },
       {
         id: 11,
         shortTitle: "Serah Terima & TTD Digital",
         role: "SOPIR · TANDA TANGAN DIGITAL",
-        estSec: 23.2,
+        estSec: 18.2,
         narration: "Sesampainya di lokasi proyek atau alamat pelanggan, sopir membuka formulir Serah Terima. Di sini sopir mengisi nama penerima, menambahkan catatan serah terima bila perlu, lalu meminta penerima membubuhkan tanda tangan langsung di kanvas tanda tangan digital. Setelah itu, klik Konfirmasi Terkirim."
       },
       {
         id: 12,
         shortTitle: "Bukti DO & Audit Trail",
         role: "PENUTUP · BUKTI DO & RIWAYAT",
-        estSec: 18.9,
+        estSec: 42.1,
         narration: "Selesai! Sekarang status pesanan sudah Terkirim. Jika kita buka lagi detailnya, tanda tangan penerima sudah tersimpan rapi, tombol Cetak atau Unduh Bukti DO siap digunakan lengkap dengan kolom pengesahan Gudang, Pengirim, dan Penerima, serta seluruh riwayat aktivitas tercatat otomatis di Audit Trail dari awal sampai akhir. Terima kasih sudah menyimak demo BangunDO dan ITB POS!"
       }
     ];
@@ -1212,7 +1212,7 @@
     }
 
     // Actual audio cue points (seconds in vo.wav) detected from silence analysis
-    const VO_CUES = [0, 19.9, 34.7, 49.6, 60.9, 74.8, 92.6, 109.1, 138.4, 155.0, 170.0, 188.2, 211.4, 230.3];
+    const VO_CUES = [0, 19.9, 34.7, 49.6, 60.9, 74.8, 92.6, 109.1, 119.5, 138.4, 155.0, 170.0, 188.2, 230.3];
     const VO_DURATION = 230.3;
     function getVoStartSec(idx) { return VO_CUES[idx] || 0; }
     function getVoEndSec(idx) { return VO_CUES[idx + 1] || VO_DURATION; }
@@ -1739,16 +1739,21 @@
         resetCamera(false);
       }
 
-      // --- Scene 8: Checker SKU Gudang (9.2s) ---
+      // --- Scene 8: Checker SKU Gudang (18.9s) ---
       else if (idx === 8) {
         const verifyBtn = doc.querySelector('button[data-action="verify"]');
-        await clickElement(verifyBtn, 'Klik · Cek Gudang', { zoom: 1.45 }, token);
+        await clickElement(verifyBtn, 'Klik · Cek Gudang', { zoom: 1.45, moveWait: 320 }, token);
         await wait(600, token);
         await clickElement('#chk_0', 'Centang · SKU #1', { zoom: 1.56 }, token);
         await wait(400, token);
         await clickElement('#chk_1', 'Centang · SKU #2', { zoom: 1.56 }, token);
         await wait(400, token);
-        await typeIntoElement('#whGeneralNote', 'Barang lengkap, siap di area muat', 'Ketik Catatan Gudang', { zoom: 1.42, charDelay: 30 }, token);
+        await typeIntoElement('#whGeneralNote', 'Barang lengkap, siap di area muat', 'Ketik Catatan Gudang', { zoom: 1.42, charDelay: 35 }, token);
+        await wait(500, token);
+        const flagBtn = doc.querySelector('#dlgBody button.btn.danger');
+        if (flagBtn) {
+          await hoverElement(flagBtn, 'Tandai Bermasalah (Jika Selisih)', { zoom: 1.4, hold: 1800 }, token);
+        }
       }
 
       // --- Scene 9: Terbitkan No. DO (15.0s) ---
