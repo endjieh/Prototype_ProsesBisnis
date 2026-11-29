@@ -1458,16 +1458,16 @@ function prepareBaselineForScene(idx) {
   api.resetAll();
   hideScrollPill();
 
-  if (idx === 0 || idx === 1) {
+  if (idx === 0) {
     return;
   }
 
   api.quickLogin('kasir1');
-  if (idx === 2) return;
+  if (idx === 1) return;
 
   win.simulatePosPull();
   win.simulatePosPull();
-  if (idx === 3) return;
+  if (idx === 2) return;
 
   win.ingestPosOrder({
     posId: 'POS-ITB-261129-099',
