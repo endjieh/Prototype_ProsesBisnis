@@ -1743,7 +1743,11 @@
       else if (idx === 8) {
         const verifyBtn = doc.querySelector('button[data-action="verify"]');
         await clickElement(verifyBtn, 'Klik · Cek Gudang', { zoom: 1.45, moveWait: 320 }, token);
-        await wait(600, token);
+        await wait(500, token);
+        const statusPill = doc.querySelector('#dlgBody .pill');
+        if (statusPill) {
+          await hoverElement(statusPill, 'Status: Sedang Dicek Gudang', { zoom: 1.45, hold: 2400 }, token);
+        }
         await clickElement('#chk_0', 'Centang · SKU #1', { zoom: 1.56 }, token);
         await wait(400, token);
         await clickElement('#chk_1', 'Centang · SKU #2', { zoom: 1.56 }, token);
@@ -1752,23 +1756,26 @@
         await wait(500, token);
         const flagBtn = doc.querySelector('#dlgBody button.btn.danger');
         if (flagBtn) {
-          await hoverElement(flagBtn, 'Tandai Bermasalah (Jika Selisih)', { zoom: 1.4, hold: 1800 }, token);
+          await hoverElement(flagBtn, 'Tandai Bermasalah (Jika Selisih)', { zoom: 1.4, hold: 2000 }, token);
         }
       }
 
-      // --- Scene 9: Terbitkan No. DO (15.0s) ---
+      // --- Scene 9: Terbitkan No. DO (16.6s) ---
       else if (idx === 9) {
-        await wait(800, token);
+        await wait(500, token);
         const chk0 = doc.getElementById('chk_0');
-        if (chk0) await hoverElement(chk0, 'SKU #1 Terverifikasi ✓', { zoom: 1.5, hold: 1200 }, token);
+        if (chk0) await hoverElement(chk0, 'SKU #1 Terverifikasi ✓', { zoom: 1.5, hold: 1100 }, token);
         const chk1 = doc.getElementById('chk_1');
-        if (chk1) await hoverElement(chk1, 'SKU #2 Terverifikasi ✓', { zoom: 1.5, hold: 1200 }, token);
-        await wait(600, token);
+        if (chk1) await hoverElement(chk1, 'SKU #2 Terverifikasi ✓', { zoom: 1.5, hold: 1100 }, token);
         await clickElement('#btnPassWarehouse', 'Lolos Cek & Terbitkan DO', { zoom: 1.52 }, token);
-        await wait(1500, token);
-        const doChip = doc.querySelector('.do-chip.active');
-        if (doChip) {
-          await hoverElement(doChip, 'No. DO Resmi Terbit!', { zoom: 1.4, hold: 2000 }, token);
+        await wait(1000, token);
+        const spotId = doc.querySelector('#spotCard .spot-id');
+        if (spotId) {
+          await hoverElement(spotId, 'No. DO Resmi Terbit!', { zoom: 1.42, hold: 2000 }, token);
+        }
+        const spotPill = doc.querySelector('#spotCard .pill');
+        if (spotPill) {
+          await hoverElement(spotPill, 'Status: Siap Dikirim', { zoom: 1.42, hold: 2000 }, token);
         }
         resetCamera(false);
       }
