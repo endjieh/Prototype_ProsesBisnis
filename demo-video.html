@@ -1924,6 +1924,7 @@ window.onload = function () {
 
   const frame = $('demoFrame');
   frame.onload = function () {
+    frame.onload = null;
     isPlaying = true;
     $('playIcon').textContent = '⏸ Pause';
     playScene(0, true);
