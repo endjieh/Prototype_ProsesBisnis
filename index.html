@@ -658,6 +658,11 @@
       dialog { position: static; border: 0; box-shadow: none; width: 100%; max-height: none; }
       .dlg-body { max-height: none; overflow: visible; padding: 0; }
     }
+    /* Parallax, Pinned Section & Horizontal Scroll */
+    .overview, .telemetry { will-change: transform; transition: transform 80ms linear; }
+    .orders-head { position: sticky; top: 12px; z-index: 15; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); }
+    .do-strip { scroll-snap-type: x mandatory; scroll-behavior: smooth; overflow-x: auto; scrollbar-width: thin; }
+    .do-chip { scroll-snap-align: start; flex: 0 0 auto; }
   </style>
 </head>
 <body>
@@ -1542,6 +1547,32 @@ function submitHandover(id) {
 }
 
 render();
+
+// Parallax on scroll + mouse-wheel horizontal scroll on .do-strip
+(function initMotionEffects() {
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const ov = document.querySelector('.overview');
+        const tel = document.querySelector('.telemetry');
+        if (ov) ov.style.transform = `translate3d(0, ${Math.min(28, y * 0.06)}px, 0)`;
+        if (tel) tel.style.transform = `translate3d(0, ${Math.max(-18, y * -0.03)}px, 0)`;
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+  document.addEventListener('wheel', (e) => {
+    const strip = e.target.closest('.do-strip');
+    if (strip && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      strip.scrollLeft += e.deltaY;
+    }
+  }, { passive: false });
+})();
 </script>
 </body>
 </html>
