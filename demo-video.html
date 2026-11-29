@@ -1636,8 +1636,9 @@
           await clickElement(chips[1], 'Pilih DO Lain', { zoom: 1.36 }, token);
           await wait(700, token);
         }
-        if (chips[0]) {
-          await clickElement(chips[0], 'Kembali ke DO #1', { zoom: 1.36 }, token);
+        const firstChip = doc.querySelectorAll('.do-chip')[0];
+        if (firstChip) {
+          await clickElement(firstChip, 'Kembali ke DO #1', { zoom: 1.36 }, token);
         }
         resetCamera(false);
       }
@@ -1656,35 +1657,40 @@
         resetCamera(false);
       }
 
-      // --- Scene 5: Tabel DO & Filter (22.8s) ---
+      // --- Scene 5: Tabel DO & Filter (21.3s) ---
       else if (idx === 5) {
         await hoverElement('#ordersCard', 'Tabel Delivery Orders', { zoom: 1.15, hold: 1500 }, token);
-        const filterBtns = doc.querySelectorAll('button[data-filter]');
-        for (let i = 1; i < Math.min(4, filterBtns.length); i++) {
+        for (let i = 1; i < 4; i++) {
           if (token !== runToken) return;
-          await clickElement(filterBtns[i], filterBtns[i].textContent.trim(), { zoom: 1.32 }, token);
+          const btn = doc.querySelectorAll('button[data-filter]')[i];
+          if (!btn) break;
+          await clickElement(btn, btn.textContent.trim(), { zoom: 1.32 }, token);
           await wait(900, token);
         }
-        if (filterBtns[0]) {
-          await clickElement(filterBtns[0], 'Semua Status', { zoom: 1.32 }, token);
+        const resetBtn = doc.querySelector('button[data-filter=""]');
+        if (resetBtn) {
+          await clickElement(resetBtn, 'Semua Status', { zoom: 1.32 }, token);
           await wait(600, token);
         }
-        const searchInput = doc.querySelector('.orders-card input.grow, #ordersCard input.grow, .tools input');
-        if (searchInput) {
-          await clickElement(searchInput, 'Kolom Pencarian Cepat', { zoom: 1.38 }, token);
+        const searchSel = '#ordersCard .tools input';
+        if (doc.querySelector(searchSel)) {
+          await clickElement(searchSel, 'Kolom Pencarian Cepat', { zoom: 1.38 }, token);
           await wait(300, token);
-          searchInput.focus();
-          searchInput.value = '';
-          const searchText = 'Klaten';
-          for (let c = 0; c < searchText.length; c++) {
-            if (token !== runToken) return;
-            searchInput.value += searchText[c];
+          const searchInput = doc.querySelector(searchSel);
+          if (searchInput) {
+            searchInput.focus();
+            searchInput.value = '';
+            const searchText = 'Klaten';
+            for (let c = 0; c < searchText.length; c++) {
+              if (token !== runToken) return;
+              searchInput.value += searchText[c];
+              searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+              await wait(80, token);
+            }
+            await wait(1200, token);
+            searchInput.value = '';
             searchInput.dispatchEvent(new Event('input', { bubbles: true }));
-            await wait(80, token);
           }
-          await wait(1200, token);
-          searchInput.value = '';
-          searchInput.dispatchEvent(new Event('input', { bubbles: true }));
         }
         resetCamera(false);
       }
