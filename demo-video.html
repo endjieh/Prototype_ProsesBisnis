@@ -1076,14 +1076,14 @@
         id: 5,
         shortTitle: "Tabel DO & Filter",
         role: "DASHBOARD · TABEL DELIVERY ORDERS",
-        estSec: 21.3,
+        estSec: 17.8,
         narration: "Lanjut ke bagian bawah, ada tabel utama Delivery Orders. Di sini kita bisa memfilter pesanan berdasarkan status—mulai dari Menunggu Cek Gudang, Siap Dikirim, Dalam Pengiriman, Terkirim, sampai Bermasalah. Ada juga kolom pencarian cepat untuk mencari berdasarkan Nomor DO, Nomor Faktur ITB POS, atau nama pelanggan."
       },
       {
         id: 6,
         shortTitle: "Detail DO & Cetak Terkunci",
         role: "DASHBOARD · DETAIL ORDER",
-        estSec: 19.9,
+        estSec: 23.4,
         narration: "Kalau kita klik salah satu antrean, jendela detail akan terbuka. Di dalamnya terlihat info lengkap pelanggan, alamat tujuan, daftar material per SKU, hingga perbandingan jumlah order dan jumlah aktual. Karena pesanan ini belum dicek gudang, Nomor DO-nya belum terbit dan tombol cetak bukti DO masih terkunci."
       },
       {
@@ -1212,7 +1212,7 @@
     }
 
     // Actual audio cue points (seconds in vo.wav) detected from silence analysis
-    const VO_CUES = [0, 19.9, 34.7, 49.6, 60.9, 74.8, 96.1, 116.0, 138.4, 155.0, 170.0, 188.2, 211.4, 230.3];
+    const VO_CUES = [0, 19.9, 34.7, 49.6, 60.9, 74.8, 92.6, 116.0, 138.4, 155.0, 170.0, 188.2, 211.4, 230.3];
     const VO_DURATION = 230.3;
     function getVoStartSec(idx) { return VO_CUES[idx] || 0; }
     function getVoEndSec(idx) { return VO_CUES[idx + 1] || VO_DURATION; }
@@ -1657,25 +1657,25 @@
         resetCamera(false);
       }
 
-      // --- Scene 5: Tabel DO & Filter (21.3s) ---
+      // --- Scene 5: Tabel DO & Filter (17.8s) ---
       else if (idx === 5) {
-        await hoverElement('#ordersCard', 'Tabel Delivery Orders', { zoom: 1.15, hold: 1500 }, token);
-        for (let i = 1; i < 4; i++) {
+        await hoverElement('#ordersCard', 'Tabel Delivery Orders', { zoom: 1.15, hold: 700, moveWait: 350 }, token);
+        const totalFilters = doc.querySelectorAll('button[data-filter]').length;
+        for (let i = 1; i < totalFilters; i++) {
           if (token !== runToken) return;
           const btn = doc.querySelectorAll('button[data-filter]')[i];
           if (!btn) break;
-          await clickElement(btn, btn.textContent.trim(), { zoom: 1.32 }, token);
-          await wait(900, token);
+          await clickElement(btn, btn.textContent.trim(), { zoom: 1.3, moveWait: 320 }, token);
+          await wait(350, token);
         }
         const resetBtn = doc.querySelector('button[data-filter=""]');
         if (resetBtn) {
-          await clickElement(resetBtn, 'Semua Status', { zoom: 1.32 }, token);
-          await wait(600, token);
+          await clickElement(resetBtn, 'Semua Status', { zoom: 1.3, moveWait: 320 }, token);
+          await wait(300, token);
         }
         const searchSel = '#ordersCard .tools input';
         if (doc.querySelector(searchSel)) {
-          await clickElement(searchSel, 'Kolom Pencarian Cepat', { zoom: 1.38 }, token);
-          await wait(300, token);
+          await clickElement(searchSel, 'Kolom Pencarian Cepat', { zoom: 1.38, moveWait: 320 }, token);
           const searchInput = doc.querySelector(searchSel);
           if (searchInput) {
             searchInput.focus();
@@ -1685,9 +1685,9 @@
               if (token !== runToken) return;
               searchInput.value += searchText[c];
               searchInput.dispatchEvent(new Event('input', { bubbles: true }));
-              await wait(80, token);
+              await wait(65, token);
             }
-            await wait(1200, token);
+            await wait(700, token);
             searchInput.value = '';
             searchInput.dispatchEvent(new Event('input', { bubbles: true }));
           }
@@ -1695,14 +1695,14 @@
         resetCamera(false);
       }
 
-      // --- Scene 6: Detail DO & Cetak Terkunci (29.0s) ---
+      // --- Scene 6: Detail DO & Cetak Terkunci (23.4s) ---
       else if (idx === 6) {
         const detBtn = doc.querySelector('button[data-action="detail"]');
-        await clickElement(detBtn, 'Buka Detail Antrean DO', { zoom: 1.42 }, token);
-        await wait(1500, token);
+        await clickElement(detBtn, 'Buka Detail Antrean DO', { zoom: 1.42, moveWait: 320 }, token);
+        await wait(600, token);
         const gridBoxes = doc.querySelectorAll('#dlgBody .box');
         if (gridBoxes[0]) {
-          await hoverElement(gridBoxes[0], 'Info Pelanggan & Faktur', { zoom: 1.35, hold: 2000 }, token);
+          await hoverElement(gridBoxes[0], 'Info Pelanggan & Faktur', { zoom: 1.35, hold: 1800 }, token);
         }
         if (gridBoxes[1]) {
           await hoverElement(gridBoxes[1], 'Alamat Tujuan', { zoom: 1.35, hold: 1800 }, token);
@@ -1710,26 +1710,16 @@
         const dlgBody = doc.getElementById('dlgBody');
         if (dlgBody) {
           await smoothScrollContainer(dlgBody, 200, 'Menggulir ke Daftar Material ↕', token);
-          await wait(1200, token);
+          await wait(600, token);
         }
         const tbl = doc.querySelector('#dlgBody table');
         if (tbl) {
           await hoverElement(tbl, 'Daftar Material per SKU', { zoom: 1.3, hold: 2200 }, token);
         }
-        await wait(600, token);
         const printBtn = doc.getElementById('btnPrintDo');
         const printHint = printBtn || doc.querySelector('#dlgBody .muted');
         if (printHint) {
-          await hoverElement(printHint, 'Cetak DO Terkunci', { zoom: 1.45, hold: 2000 }, token);
-        }
-        await wait(500, token);
-        if (dlgBody) {
-          await smoothScrollContainer(dlgBody, dlgBody.scrollHeight, 'Menggulir ke Log Aktivitas ↕', token);
-          await wait(1200, token);
-        }
-        const auditLog = doc.getElementById('detailAuditLog');
-        if (auditLog) {
-          await hoverElement(auditLog, 'Riwayat Aktivitas', { zoom: 1.3, hold: 1800 }, token);
+          await hoverElement(printHint, 'Cetak DO Terkunci', { zoom: 1.45, hold: 1800 }, token);
         }
         await clickElement('#dlgCloseBtn', 'Tutup Detail', { zoom: 1.3 }, token);
         resetCamera(false);
