@@ -1016,42 +1016,42 @@ const SCENES = [
     id: 3,
     shortTitle: "Spotlight Operasional",
     role: "DASHBOARD · SPOTLIGHT DO AKTIF",
-    estSec: 24.4,
+    estSec: 11.3,
     narration: "Di bagian atas dashboard, ada kartu Spotlight yang menampilkan ringkasan operasional pengiriman secara cepat. Dari sini, tim bisa langsung memantau status armada dan progres pesanan aktif dalam sekali lihat."
   },
   {
     id: 4,
     shortTitle: "Grafik & Peta Distribusi",
     role: "DASHBOARD · GRAFIK & PETA KLATEN",
-    estSec: 12.2,
+    estSec: 13.9,
     narration: "Geser sedikit, kita punya visualisasi analitik lengkap. Di sebelah sini ada grafik tren pengiriman selama 7 hari terakhir untuk melihat volume harian, dan di sebelahnya ada Peta Distribusi Klaten yang memetakan sebaran pengiriman ke 10 wilayah sekaligus."
   },
   {
     id: 5,
     shortTitle: "Tabel DO & Filter",
     role: "DASHBOARD · TABEL DELIVERY ORDERS",
-    estSec: 22.8,
+    estSec: 21.3,
     narration: "Lanjut ke bagian bawah, ada tabel utama Delivery Orders. Di sini kita bisa memfilter pesanan berdasarkan status—mulai dari Menunggu Cek Gudang, Siap Dikirim, Dalam Pengiriman, Terkirim, sampai Bermasalah. Ada juga kolom pencarian cepat untuk mencari berdasarkan Nomor DO, Nomor Faktur ITB POS, atau nama pelanggan."
   },
   {
     id: 6,
     shortTitle: "Detail DO & Cetak Terkunci",
     role: "DASHBOARD · DETAIL ORDER",
-    estSec: 29,
+    estSec: 19.9,
     narration: "Kalau kita klik salah satu antrean, jendela detail akan terbuka. Di dalamnya terlihat info lengkap pelanggan, alamat tujuan, daftar material per SKU, hingga perbandingan jumlah order dan jumlah aktual. Karena pesanan ini belum dicek gudang, Nomor DO-nya belum terbit dan tombol cetak bukti DO masih terkunci."
   },
   {
     id: 7,
     shortTitle: "Pindah ke Petugas Gudang",
     role: "GUDANG · LOGIN VERIFIKASI",
-    estSec: 7.8,
+    estSec: 22.4,
     narration: "Sekarang kita pindah peran ke Petugas Gudang. Di tahap ini, gudang bertanggung jawab memastikan semua barang yang mau dikirim benar-benar cocok dengan faktur dari kasir."
   },
   {
     id: 8,
     shortTitle: "Checker SKU Gudang",
     role: "GUDANG · CHECKER FISIK BARANG",
-    estSec: 9.2,
+    estSec: 16.6,
     narration: "Saat Petugas Gudang membuka menu Checker, status pesanan otomatis berubah menjadi Sedang Dicek Gudang. Petugas tinggal mencentang setiap SKU, mencocokkan kuantitas aktualnya, dan menulis catatan jika ada selisih. Kalau ada barang kurang atau rusak, tinggal klik Tandai Bermasalah supaya DO ditahan."
   },
   {
@@ -1166,7 +1166,7 @@ function getChosenVoice() {
 }
 
 // Actual audio cue points (seconds in vo.wav) detected from silence analysis
-const VO_CUES = [0, 19.9, 34.7, 49.6, 74.0, 86.2, 109.0, 138.0, 145.8, 155.0, 170.0, 188.2, 211.4, 230.3];
+const VO_CUES = [0, 19.9, 34.7, 49.6, 60.9, 74.8, 96.1, 116.0, 138.4, 155.0, 170.0, 188.2, 211.4, 230.3];
 const VO_DURATION = 230.3;
 function getVoStartSec(idx) { return VO_CUES[idx] || 0; }
 function getVoEndSec(idx) { return VO_CUES[idx + 1] || VO_DURATION; }
@@ -1578,29 +1578,17 @@ async function runSceneActions(idx, token) {
     resetCamera(false);
   }
 
-  // --- Scene 3: Spotlight Operasional (24.4s) ---
+  // --- Scene 3: Spotlight Operasional (11.3s) ---
   else if (idx === 3) {
-    await hoverElement('#spotCard', 'Kartu Spotlight DO Aktif', { zoom: 1.3, hold: 2000 }, token);
-    await wait(600, token);
+    await hoverElement('#spotCard', 'Kartu Spotlight DO Aktif', { zoom: 1.3, hold: 1800 }, token);
     const routeTrack = doc.querySelector('.route-track');
     if (routeTrack) {
-      await hoverElement(routeTrack, 'Progress Pengiriman', { zoom: 1.45, hold: 2000 }, token);
+      await hoverElement(routeTrack, 'Progress Pengiriman', { zoom: 1.45, hold: 1800 }, token);
     }
-    await wait(500, token);
     const chips = doc.querySelectorAll('.do-chip');
     if (chips[1]) {
       await clickElement(chips[1], 'Pilih DO Lain', { zoom: 1.36 }, token);
-      await wait(1200, token);
-    }
-    await hoverElement('#spotCard', 'Status Armada & Progres', { zoom: 1.25, hold: 1800 }, token);
-    if (chips[0]) {
-      await wait(600, token);
-      await clickElement(chips[0], 'Kembali ke DO Pertama', { zoom: 1.36 }, token);
-      await wait(800, token);
-    }
-    if (chips[2]) {
-      await clickElement(chips[2], 'DO Ketiga', { zoom: 1.36 }, token);
-      await wait(800, token);
+      await wait(700, token);
     }
     if (chips[0]) {
       await clickElement(chips[0], 'Kembali ke DO #1', { zoom: 1.36 }, token);
