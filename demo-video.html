@@ -1176,16 +1176,25 @@ function getVoEndSec(idx) {
 function speakScene(text, token, idx) {
   return new Promise(resolve => {
     const audio = $('voAudio');
-    if (!audio) { resolve(); return; }
+    const sceneDurMs = (SCENES[idx].estSec * (VO_DURATION / TOTAL_EST_SEC) * 1000) / speechRate;
+    if (!audio) { setTimeout(resolve, sceneDurMs); return; }
     audio.muted = !speechEnabled;
     audio.playbackRate = speechRate;
-    if (isPlaying) audio.play().catch(() => {});
+
+    let fallbackTimer = null;
+    if (isPlaying) {
+      audio.play().catch(() => {
+        // Autoplay blocked: fall back to timer so video never stalls
+        fallbackTimer = setTimeout(() => { clearInterval(check); resolve(); }, sceneDurMs);
+      });
+    }
 
     const targetEnd = getVoEndSec(idx);
     const check = setInterval(() => {
-      if (token !== runToken) { clearInterval(check); resolve(); return; }
+      if (token !== runToken) { clearInterval(check); clearTimeout(fallbackTimer); resolve(); return; }
       if (audio.ended || audio.currentTime >= targetEnd) {
         clearInterval(check);
+        clearTimeout(fallbackTimer);
         resolve();
       }
     }, 100);
