@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Demo Interaktif · BangunDO & ITB POS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+    :root {
+      --primary: #131B2B;
+      --secondary: #2F4A63;
+      --tertiary: #5B91A3;
+      --accent: #CFEAE0;
+      --green: #16a34a;
+      --bg: #0b111e;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Video Player Container */
+    .player-header {
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(19, 27, 43, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .player-header h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge-live {
+      background: #ef4444;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .badge-live::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .player-stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      position: relative;
+      background: #000;
+      overflow: hidden;
+    }
+    .frame-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      overflow: hidden;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Overlay Spotlight & Subtitles */
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      z-index: 20;
+    }
+    .subtitles-box {
+      align-self: center;
+      max-width: 780px;
+      background: rgba(19, 27, 43, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(207, 234, 224, 0.35);
+      padding: 16px 24px;
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      text-align: center;
+      transition: all 250ms ease;
+    }
+    .sub-role {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .sub-text {
+      font-size: 17px;
+      line-height: 1.45;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* Virtual Pointer Animation */
+    .virtual-cursor {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+      z-index: 50;
+      transition: left 700ms cubic-bezier(0.2, 0.8, 0.2, 1), top 700ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 150ms ease;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+    }
+    .virtual-cursor.click {
+      transform: scale(0.85);
+    }
+    .cursor-ripple {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      top: -8px;
+      left: -8px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .virtual-cursor.click .cursor-ripple {
+      animation: ripple 0.5s ease-out;
+    }
+    @keyframes ripple {
+      from { transform: scale(0.4); opacity: 1; }
+      to { transform: scale(1.6); opacity: 0; }
+    }
+
+    /* Scene / Chapters Sidebar */
+    .scenes-sidebar {
+      background: #131B2B;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .scenes-sidebar h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .chapter-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 160ms ease;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .chapter-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .chapter-card.active {
+      background: rgba(207, 234, 224, 0.12);
+      border-color: var(--accent);
+    }
+    .ch-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .chapter-card.active .ch-num {
+      background: var(--accent);
+      color: var(--primary);
+    }
+    .ch-info b { display: block; font-size: 13.5px; }
+    .ch-info span { font-size: 11.5px; color: var(--muted); }
+
+    /* Video Player Bottom Controls */
+    .player-controls {
+      background: #131B2B;
+      padding: 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .timeline {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 99px;
+      cursor: pointer;
+      position: relative;
+    }
+    .timeline-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      background: var(--green);
+      border-radius: 99px;
+      width: 0%;
+      transition: width 100ms linear;
+    }
+    .ctrl-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-ctrl {
+      background: rgba(255, 255, 255, 0.1);
+      border: 0;
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 140ms ease;
+    }
+    .btn-ctrl:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-ctrl.primary { background: var(--accent); color: var(--primary); font-weight: 700; }
+    .time-lbl { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    @media (max-width: 900px) {
+      .player-stage { grid-template-columns: 1fr; }
+      .scenes-sidebar { display: none; }
+      .sub-text { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="player-header">
+    <h1>
+      <span class="badge-live">VIDEO DEMO</span>
+      Walkthrough Fitur BangunDO · Integrasi ITB POS
+    </h1>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a href="index.html" class="btn-ctrl" style="text-decoration:none">Buka Web Utama ↗</a>
+    </div>
+  </header>
+
+  <div class="player-stage">
+    <div class="frame-container">
+      <iframe id="demoFrame" src="index.html"></iframe>
+      
+      <!-- Virtual Animated Mouse Cursor -->
+      <div id="virtualCursor" class="virtual-cursor" style="left:50%;top:50%">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path d="M4 3L11 20L14 13L21 10L4 3Z" fill="#131B2B" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <div class="cursor-ripple"></div>
+      </div>
+
+      <div class="video-overlay">
+        <div></div>
+        <div class="subtitles-box" id="subtitlesBox">
+          <div class="sub-role" id="subRole">PENGANTAR SISTEM</div>
+          <div class="sub-text" id="subText">Selamat datang di demo otomatis fitur BangunDO. Menghubungkan ITB POS dengan manajemen Delivery Order terintegrasi.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter List -->
+    <aside class="scenes-sidebar">
+      <h3>Daftar Bab Demo (Fitur)</h3>
+      <div id="chapterList"></div>
+    </aside>
+  </div>
+
+  <footer class="player-controls">
+    <div class="timeline" id="timeline" onclick="seekTimeline(event)">
+      <div class="timeline-fill" id="timeFill"></div>
+    </div>
+    <div class="ctrl-row">
+      <div class="ctrl-group">
+        <button type="button" class="btn-ctrl primary" id="playBtn" onclick="togglePlay()">
+          <span id="playIcon">⏸ Pause</span>
+        </button>
+        <button type="button" class="btn-ctrl" onclick="restartVideo()">↺ Ulangi Demo</button>
+        <button type="button" class="btn-ctrl" id="ttsBtn" onclick="toggleSpeech()">🔊 Suara Narator: ON</button>
+      </div>
+      <div class="time-lbl" id="timeDisplay">00:00 / 01:30</div>
+    </div>
+  </footer>
+
+<script>
+const SCENES = [
+  {
+    time: 0,
+    role: "PENGANTAR & SEGREGATION OF DUTIES",
+    text: "Sistem BangunDO dilengkapi login dengan prinsip Segregation of Duties. Tiap divisi (Kasir, Gudang, Sopir) memiliki hak akses berbeda.",
+    target: { x: 50, y: 45 },
+    action: "cursor"
+  },
+  {
+    time: 6,
+    role: "DIVISI KASIR · LOGIN",
+    text: "Pertama, Kasir login menggunakan akun kasir1 untuk menarik pesanan yang sudah dibayar dari sistem ITB POS.",
+    target: { x: 48, y: 56 },
+    action: "click"
+  },
+  {
+    time: 14,
+    role: "DIVISI KASIR · INTEGRASI ITB POS",
+    text: "Kasir menarik transaksi dari ITB POS atau mengimpor JSON. Perhatikan nomor DO belum terbit sampai diverifikasi gudang.",
+    target: { x: 26, y: 38 },
+    action: "click"
+  },
+  {
+    time: 24,
+    role: "DASHBOARD · CHART & PETA DISTRIBUSI",
+    text: "Dashboard menampilkan statistik sebaran pesanan di area Klaten & sekitarnya, serta grafik tren pengiriman harian.",
+    target: { x: 75, y: 36 },
+    action: "cursor"
+  },
+  {
+    time: 34,
+    role: "DIVISI GUDANG · PENGECEKAN BARANG",
+    text: "Sekarang ganti ke Petugas Gudang (gudang1). Petugas membuka form Checker untuk memeriksa fisik kuantitas barang sesuai SKU.",
+    target: { x: 88, y: 5 },
+    action: "click"
+  },
+  {
+    time: 46,
+    role: "PENERBITAN DELIVERY ORDER (DO)",
+    text: "Bila semua material lolos cek dan tidak ada selisih, Nomor DO resmi berformat dd/mm/yy-001 otomatis diterbitkan!",
+    target: { x: 62, y: 65 },
+    action: "click"
+  },
+  {
+    time: 58,
+    role: "DIVISI SOPIR · PENGIRIMAN ARMADA",
+    text: "Sopir (sopir1) melihat daftar DO yang siap dikirim. Sopir menekan tombol 'Kirim' saat armada mulai berangkat ke tujuan.",
+    target: { x: 28, y: 40 },
+    action: "click"
+  },
+  {
+    time: 70,
+    role: "SERAH TERIMA & TANDA TANGAN DIGITAL",
+    text: "Tiba di lokasi pelanggan, sopir menginput nama penerima dan meminta tanda tangan digital langsung di layar sentuh.",
+    target: { x: 50, y: 60 },
+    action: "click"
+  },
+  {
+    time: 82,
+    role: "SELESAI & LOG AUDIT TRAIL",
+    text: "Status berubah menjadi Terkirim (100%). Seluruh riwayat dan log terekam lengkap dan dapat dicetak sebagai bukti fisik.",
+    target: { x: 20, y: 40 },
+    action: "cursor"
+  }
+];
+
+const TOTAL_DURATION = 90; // seconds
+let currentTime = 0;
+let isPlaying = true;
+let speechEnabled = true;
+let currentSceneIdx = -1;
+let ticker = null;
+
+const $ = id => document.getElementById(id);
+
+function initChapters() {
+  const list = $('chapterList');
+  list.innerHTML = SCENES.map((sc, i) => `
+    <div class="chapter-card ${i === 0 ? 'active' : ''}" id="ch_${i}" onclick="jumpToScene(${i})">
+      <div class="ch-num">${i + 1}</div>
+      <div class="ch-info">
+        <b>${sc.role.split('·')[0]}</b>
+        <span>Detik ${String(sc.time).padStart(2, '0')}:00</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function speakText(text) {
+  if (!speechEnabled || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'id-ID';
+  utter.rate = 1.05;
+  window.speechSynthesis.speak(utter);
+}
+
+function updateScene() {
+  let idx = 0;
+  for (let i = 0; i < SCENES.length; i++) {
+    if (currentTime >= SCENES[i].time) idx = i;
+  }
+
+  if (idx !== currentSceneIdx) {
+    currentSceneIdx = idx;
+    const sc = SCENES[idx];
+    $('subRole').textContent = sc.role;
+    $('subText').textContent = sc.text;
+
+    // Update active chapter in sidebar
+    document.querySelectorAll('.chapter-card').forEach((el, i) => {
+      el.classList.toggle('active', i === idx);
+    });
+
+    // Move virtual cursor
+    const cur = $('virtualCursor');
+    cur.style.left = sc.target.x + '%';
+    cur.style.top = sc.target.y + '%';
+    if (sc.action === 'click') {
+      cur.classList.add('click');
+      setTimeout(() => cur.classList.remove('click'), 400);
+    }
+
+    // Play narration voice
+    speakText(sc.text);
+
+    // Trigger iframe actions if accessible
+    triggerIframeSim(idx);
+  }
+}
+
+function triggerIframeSim(idx) {
+  try {
+    const f = $('demoFrame').contentWindow;
+    if (!f || !f.document) return;
+
+    if (idx === 1 && f.document.getElementById('loginUser')) {
+      f.document.getElementById('loginUser').value = 'kasir1';
+      f.document.getElementById('loginPass').value = '1234';
+      f.submitLogin({ preventDefault: () => {} });
+    } else if (idx === 2 && f.simulatePosPull) {
+      if (!f.state.orders.length) f.simulatePosPull();
+    } else if (idx === 4) {
+      f.logout();
+      f.document.getElementById('loginUser').value = 'gudang1';
+      f.document.getElementById('loginPass').value = '1234';
+      f.submitLogin({ preventDefault: () => {} });
+      if (f.state.orders[0]) f.openWarehouseVerify(f.state.orders[0].posId);
+    } else if (idx === 6) {
+      f.logout();
+      f.document.getElementById('loginUser').value = 'sopir1';
+      f.document.getElementById('loginPass').value = '1234';
+      f.submitLogin({ preventDefault: () => {} });
+    }
+  } catch (e) {
+    // Cross-origin fallback safe
+  }
+}
+
+function tick() {
+  if (!isPlaying) return;
+  currentTime += 0.25;
+  if (currentTime > TOTAL_DURATION) {
+    currentTime = TOTAL_DURATION;
+    togglePlay(false);
+  }
+  renderPlayer();
+  updateScene();
+}
+
+function renderPlayer() {
+  const pct = (currentTime / TOTAL_DURATION) * 100;
+  $('timeFill').style.width = pct + '%';
+  const formatT = sec => {
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  };
+  $('timeDisplay').textContent = `${formatT(currentTime)} / ${formatT(TOTAL_DURATION)}`;
+}
+
+function togglePlay(val) {
+  isPlaying = typeof val === 'boolean' ? val : !isPlaying;
+  $('playIcon').textContent = isPlaying ? '⏸ Pause' : '▶ Putar Video';
+  if (!isPlaying && window.speechSynthesis) window.speechSynthesis.pause();
+  else if (isPlaying && window.speechSynthesis) window.speechSynthesis.resume();
+}
+
+function jumpToScene(idx) {
+  currentTime = SCENES[idx].time;
+  currentSceneIdx = -1;
+  renderPlayer();
+  updateScene();
+}
+
+function seekTimeline(e) {
+  const rect = $('timeline').getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  currentTime = ratio * TOTAL_DURATION;
+  currentSceneIdx = -1;
+  renderPlayer();
+  updateScene();
+}
+
+function restartVideo() {
+  currentTime = 0;
+  currentSceneIdx = -1;
+  isPlaying = true;
+  togglePlay(true);
+  $('demoFrame').src = 'index.html';
+  renderPlayer();
+  updateScene();
+}
+
+function toggleSpeech() {
+  speechEnabled = !speechEnabled;
+  $('ttsBtn').textContent = speechEnabled ? '🔊 Suara Narator: ON' : '🔇 Suara Narator: OFF';
+  if (!speechEnabled && window.speechSynthesis) window.speechSynthesis.cancel();
+  else if (speechEnabled && currentSceneIdx >= 0) speakText(SCENES[currentSceneIdx].text);
+}
+
+initChapters();
+ticker = setInterval(tick, 250);
+renderPlayer();
+updateScene();
+</script>
+</body>
+</html>
