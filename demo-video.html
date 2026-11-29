@@ -1538,121 +1538,264 @@ async function runSceneActions(idx, token) {
   const doc = getDoc();
   const win = getWin();
 
+  // --- Scene 0: Pembukaan & Login Kasir (19.9s) ---
   if (idx === 0) {
-    await hoverElement('#loginForm', 'Segregation of Duties', { zoom: 1.24, hold: 1100 }, token);
-    await typeIntoElement('#loginUser', 'kasir1', 'Ketik · kasir1', { zoom: 1.48, charDelay: 35 }, token);
-    await typeIntoElement('#loginPass', '1234', 'Ketik · Password', { zoom: 1.48, charDelay: 35 }, token);
+    await hoverElement('#loginForm', 'Segregation of Duties', { zoom: 1.24, hold: 1800 }, token);
+    await wait(800, token);
+    await hoverElement('#demoAccountBox', 'Kasir · Gudang · Sopir', { zoom: 1.3, hold: 1600 }, token);
+    await wait(600, token);
+    await typeIntoElement('#loginUser', 'kasir1', 'Ketik · kasir1', { zoom: 1.48, charDelay: 60 }, token);
+    await wait(400, token);
+    await typeIntoElement('#loginPass', '1234', 'Ketik · Password', { zoom: 1.48, charDelay: 60 }, token);
+    await wait(500, token);
     await clickElement('#loginSubmitBtn', 'Klik · Masuk Kasir', { zoom: 1.42 }, token);
+    await wait(600, token);
     resetCamera(false);
   }
+
+  // --- Scene 1: Dashboard & Tarik ITB POS (14.8s) ---
   else if (idx === 1) {
+    await wait(800, token);
+    await hoverElement('#spotCard', 'Dashboard Kasir', { zoom: 1.15, hold: 1200 }, token);
+    await wait(600, token);
     await clickElement('#btnPullPos', 'Klik · Tarik ITB POS #1', { zoom: 1.48 }, token);
-    await wait(650, token);
+    await wait(1200, token);
     await clickElement('#btnPullPos', 'Klik · Tarik ITB POS #2', { zoom: 1.42 }, token);
+    await wait(1000, token);
+    await hoverElement('.do-chip.active', 'Antrean Masuk Otomatis', { zoom: 1.35, hold: 1400 }, token);
     resetCamera(false);
   }
+
+  // --- Scene 2: Impor JSON (14.9s) ---
   else if (idx === 2) {
     await clickElement('#btnImportJson', 'Klik · Impor JSON POS', { zoom: 1.45 }, token);
-    await wait(450, token);
-    await hoverElement('#posJsonInput', 'Payload Webhook ITB POS', { zoom: 1.32, hold: 1100 }, token);
+    await wait(800, token);
+    await hoverElement('#posJsonInput', 'Payload Webhook ITB POS', { zoom: 1.32, hold: 2000 }, token);
+    await wait(500, token);
     await clickElement('#btnSubmitPosJson', 'Klik · Terbitkan Antrean DO', { zoom: 1.45 }, token);
+    await wait(1000, token);
+    await hoverElement('#doStrip', 'Daftar Antrean Terbarui', { zoom: 1.2, hold: 1500 }, token);
     resetCamera(false);
   }
+
+  // --- Scene 3: Spotlight Operasional (24.4s) ---
   else if (idx === 3) {
-    await hoverElement('#spotCard .route-track', 'Spotlight & Progress Truk', { zoom: 1.45, hold: 1600 }, token);
+    await hoverElement('#spotCard', 'Kartu Spotlight DO Aktif', { zoom: 1.3, hold: 2000 }, token);
+    await wait(600, token);
+    const routeTrack = doc.querySelector('.route-track');
+    if (routeTrack) {
+      await hoverElement(routeTrack, 'Progress Pengiriman', { zoom: 1.45, hold: 2000 }, token);
+    }
+    await wait(500, token);
     const chips = doc.querySelectorAll('.do-chip');
-    if (chips[1]) await clickElement(chips[1], 'Pilih DO Cepat', { zoom: 1.36 }, token);
+    if (chips[1]) {
+      await clickElement(chips[1], 'Pilih DO Lain', { zoom: 1.36 }, token);
+      await wait(1200, token);
+    }
+    await hoverElement('#spotCard', 'Status Armada & Progres', { zoom: 1.25, hold: 1800 }, token);
     if (chips[0]) {
-      await wait(400, token);
+      await wait(600, token);
+      await clickElement(chips[0], 'Kembali ke DO Pertama', { zoom: 1.36 }, token);
+      await wait(800, token);
+    }
+    if (chips[2]) {
+      await clickElement(chips[2], 'DO Ketiga', { zoom: 1.36 }, token);
+      await wait(800, token);
+    }
+    if (chips[0]) {
       await clickElement(chips[0], 'Kembali ke DO #1', { zoom: 1.36 }, token);
     }
     resetCamera(false);
   }
+
+  // --- Scene 4: Grafik & Peta Distribusi (12.2s) ---
   else if (idx === 4) {
-    await smoothScrollTo(doc.querySelector('#trendChart'), 'Menggulir ke Grafik & Peta', token);
-    await hoverElement('#trendChart', 'Grafik Tren 7 Hari', { zoom: 1.32, hold: 1300 }, token);
-    await hoverElement('#klatenMap', 'Peta Distribusi Klaten', { zoom: 1.32, hold: 1300 }, token);
-    resetCamera(false);
-  }
-  else if (idx === 5) {
-    await smoothScrollTo(doc.querySelector('#doTableWrap'), 'Menggulir ke Tabel DO', token);
-    const filterSel = doc.querySelector('#statusFilter');
-    if (filterSel) {
-      await clickElement(filterSel, 'Filter Status DO', { zoom: 1.35 }, token);
-      filterSel.value = 'Menunggu Cek Gudang';
-      filterSel.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-    await typeIntoElement('#searchInput', 'Klaten', 'Cari DO / Faktur', { zoom: 1.38, charDelay: 40 }, token);
+    await hoverElement('#chartCard', 'Grafik Tren 7 Hari', { zoom: 1.25, hold: 2200 }, token);
     await wait(500, token);
-    const searchEl = doc.querySelector('#searchInput');
-    if (searchEl) { searchEl.value = ''; searchEl.dispatchEvent(new Event('input', { bubbles: true })); }
-    if (filterSel) { filterSel.value = 'all'; filterSel.dispatchEvent(new Event('change', { bubbles: true })); }
+    await hoverElement('#doChart', 'Volume Harian Pengiriman', { zoom: 1.4, hold: 1800 }, token);
+    await wait(400, token);
+    await hoverElement('#mapCard', 'Peta Distribusi Klaten', { zoom: 1.25, hold: 2000 }, token);
+    const mapPoly = doc.querySelector('.map-poly');
+    if (mapPoly) {
+      await hoverElement(mapPoly, 'Wilayah Pengiriman', { zoom: 1.45, hold: 1200 }, token);
+    }
     resetCamera(false);
   }
+
+  // --- Scene 5: Tabel DO & Filter (22.8s) ---
+  else if (idx === 5) {
+    await hoverElement('#ordersCard', 'Tabel Delivery Orders', { zoom: 1.15, hold: 1500 }, token);
+    const filterBtns = doc.querySelectorAll('button[data-filter]');
+    for (let i = 1; i < Math.min(4, filterBtns.length); i++) {
+      if (token !== runToken) return;
+      await clickElement(filterBtns[i], filterBtns[i].textContent.trim(), { zoom: 1.32 }, token);
+      await wait(900, token);
+    }
+    if (filterBtns[0]) {
+      await clickElement(filterBtns[0], 'Semua Status', { zoom: 1.32 }, token);
+      await wait(600, token);
+    }
+    const searchInput = doc.querySelector('.orders-card input.grow, #ordersCard input.grow, .tools input');
+    if (searchInput) {
+      await clickElement(searchInput, 'Kolom Pencarian Cepat', { zoom: 1.38 }, token);
+      await wait(300, token);
+      searchInput.focus();
+      searchInput.value = '';
+      const searchText = 'Klaten';
+      for (let c = 0; c < searchText.length; c++) {
+        if (token !== runToken) return;
+        searchInput.value += searchText[c];
+        searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+        await wait(80, token);
+      }
+      await wait(1200, token);
+      searchInput.value = '';
+      searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    resetCamera(false);
+  }
+
+  // --- Scene 6: Detail DO & Cetak Terkunci (29.0s) ---
   else if (idx === 6) {
     const detBtn = doc.querySelector('button[data-action="detail"]');
-    await clickElement(detBtn, 'Klik · Detail Antrean DO', { zoom: 1.42 }, token);
-    await wait(1100, token);
-    await hoverElement('#btnPrintDo', 'Cetak DO Terkunci', { zoom: 1.45, hold: 1200 }, token);
-    await clickElement('#detailCloseBtn', 'Tutup Detail', { zoom: 1.3 }, token);
-    resetCamera(false);
-  }
-  else if (idx === 7) {
-    await smoothScrollContainer(win, 0, 'Menggulir ke Header Atas ↕', token);
-    await clickElement('#btnLogout', 'Klik · Keluar Kasir', { zoom: 1.52 }, token);
-    await wait(450, token);
-    await typeIntoElement('#loginUser', 'gudang1', 'Ketik · gudang1', { zoom: 1.46 }, token);
-    await typeIntoElement('#loginPass', '1234', 'Ketik · Password', { zoom: 1.46 }, token);
-    await clickElement('#loginSubmitBtn', 'Masuk · Petugas Gudang', { zoom: 1.42 }, token);
+    await clickElement(detBtn, 'Buka Detail Antrean DO', { zoom: 1.42 }, token);
+    await wait(1500, token);
+    const gridBoxes = doc.querySelectorAll('#dlgBody .box');
+    if (gridBoxes[0]) {
+      await hoverElement(gridBoxes[0], 'Info Pelanggan & Faktur', { zoom: 1.35, hold: 2000 }, token);
+    }
+    if (gridBoxes[1]) {
+      await hoverElement(gridBoxes[1], 'Alamat Tujuan', { zoom: 1.35, hold: 1800 }, token);
+    }
+    const dlgBody = doc.getElementById('dlgBody');
+    if (dlgBody) {
+      await smoothScrollContainer(dlgBody, 200, 'Menggulir ke Daftar Material ↕', token);
+      await wait(1200, token);
+    }
+    const tbl = doc.querySelector('#dlgBody table');
+    if (tbl) {
+      await hoverElement(tbl, 'Daftar Material per SKU', { zoom: 1.3, hold: 2200 }, token);
+    }
+    await wait(600, token);
+    const printBtn = doc.getElementById('btnPrintDo');
+    const printHint = printBtn || doc.querySelector('#dlgBody .muted');
+    if (printHint) {
+      await hoverElement(printHint, 'Cetak DO Terkunci', { zoom: 1.45, hold: 2000 }, token);
+    }
     await wait(500, token);
+    if (dlgBody) {
+      await smoothScrollContainer(dlgBody, dlgBody.scrollHeight, 'Menggulir ke Log Aktivitas ↕', token);
+      await wait(1200, token);
+    }
+    const auditLog = doc.getElementById('detailAuditLog');
+    if (auditLog) {
+      await hoverElement(auditLog, 'Riwayat Aktivitas', { zoom: 1.3, hold: 1800 }, token);
+    }
+    await clickElement('#dlgCloseBtn', 'Tutup Detail', { zoom: 1.3 }, token);
     resetCamera(false);
   }
+
+  // --- Scene 7: Pindah ke Petugas Gudang (7.8s) ---
+  else if (idx === 7) {
+    await clickElement('#btnLogout', 'Klik · Keluar Kasir', { zoom: 1.52 }, token);
+    await wait(400, token);
+    await typeIntoElement('#loginUser', 'gudang1', 'Ketik · gudang1', { zoom: 1.46, charDelay: 45 }, token);
+    await typeIntoElement('#loginPass', '1234', 'Ketik · Password', { zoom: 1.46, charDelay: 45 }, token);
+    await clickElement('#loginSubmitBtn', 'Masuk · Petugas Gudang', { zoom: 1.42 }, token);
+    resetCamera(false);
+  }
+
+  // --- Scene 8: Checker SKU Gudang (9.2s) ---
   else if (idx === 8) {
     const verifyBtn = doc.querySelector('button[data-action="verify"]');
     await clickElement(verifyBtn, 'Klik · Cek Gudang', { zoom: 1.45 }, token);
-    await wait(450, token);
+    await wait(600, token);
     await clickElement('#chk_0', 'Centang · SKU #1', { zoom: 1.56 }, token);
+    await wait(400, token);
     await clickElement('#chk_1', 'Centang · SKU #2', { zoom: 1.56 }, token);
-    await typeIntoElement('#whGeneralNote', 'Barang lengkap, siap di area muat', 'Ketik Catatan Gudang', { zoom: 1.42, charDelay: 38 }, token);
+    await wait(400, token);
+    await typeIntoElement('#whGeneralNote', 'Barang lengkap, siap di area muat', 'Ketik Catatan Gudang', { zoom: 1.42, charDelay: 30 }, token);
   }
+
+  // --- Scene 9: Terbitkan No. DO (15.0s) ---
   else if (idx === 9) {
-    await clickElement('#btnPassWarehouse', 'Terbitkan No. DO Resmi', { zoom: 1.52 }, token);
-    await wait(900, token);
+    await wait(800, token);
+    const chk0 = doc.getElementById('chk_0');
+    if (chk0) await hoverElement(chk0, 'SKU #1 Terverifikasi ✓', { zoom: 1.5, hold: 1200 }, token);
+    const chk1 = doc.getElementById('chk_1');
+    if (chk1) await hoverElement(chk1, 'SKU #2 Terverifikasi ✓', { zoom: 1.5, hold: 1200 }, token);
+    await wait(600, token);
+    await clickElement('#btnPassWarehouse', 'Lolos Cek & Terbitkan DO', { zoom: 1.52 }, token);
+    await wait(1500, token);
+    const doChip = doc.querySelector('.do-chip.active');
+    if (doChip) {
+      await hoverElement(doChip, 'No. DO Resmi Terbit!', { zoom: 1.4, hold: 2000 }, token);
+    }
     resetCamera(false);
   }
+
+  // --- Scene 10: Sopir Kirim Armada (18.2s) ---
   else if (idx === 10) {
     await clickElement('#btnLogout', 'Klik · Ganti ke Sopir', { zoom: 1.5 }, token);
-    await wait(400, token);
-    await typeIntoElement('#loginUser', 'sopir1', 'Ketik · sopir1', { zoom: 1.46 }, token);
-    await typeIntoElement('#loginPass', '1234', 'Ketik · Password', { zoom: 1.46 }, token);
+    await wait(500, token);
+    await typeIntoElement('#loginUser', 'sopir1', 'Ketik · sopir1', { zoom: 1.46, charDelay: 50 }, token);
+    await typeIntoElement('#loginPass', '1234', 'Ketik · Password', { zoom: 1.46, charDelay: 50 }, token);
     await clickElement('#loginSubmitBtn', 'Masuk · Sopir Armada', { zoom: 1.42 }, token);
+    await wait(1000, token);
+    const doChip = doc.querySelector('.do-chip');
+    if (doChip) {
+      await hoverElement(doChip, 'DO Siap Dikirim', { zoom: 1.35, hold: 1800 }, token);
+    }
     await wait(600, token);
     const departBtn = doc.querySelector('button[data-action="depart"]');
-    await clickElement(departBtn, 'Klik · Kirim Armada', { zoom: 1.48 }, token);
-    await wait(500, token);
+    if (departBtn) {
+      await clickElement(departBtn, 'Klik · Kirim Armada', { zoom: 1.48 }, token);
+      await wait(1000, token);
+    }
     resetCamera(false);
   }
+
+  // --- Scene 11: Serah Terima & TTD Digital (23.2s) ---
   else if (idx === 11) {
     const hoBtn = doc.querySelector('button[data-action="handover"]');
     await clickElement(hoBtn, 'Klik · Serah Terima', { zoom: 1.48 }, token);
-    await wait(450, token);
-    await typeIntoElement('#recvName', 'Pak Budi Santoso (Mandor)', 'Ketik Nama Penerima', { zoom: 1.44, charDelay: 42 }, token);
-    await typeIntoElement('#recvNote', 'Material lengkap diterima di proyek', 'Ketik Catatan', { zoom: 1.42, charDelay: 34 }, token);
-    await traceDemoSignature(token);
-    await clickElement('#btnConfirmHandover', 'Konfirmasi Terkirim ✓', { zoom: 1.48 }, token);
+    await wait(800, token);
+    await typeIntoElement('#recvName', 'Pak Budi Santoso (Mandor)', 'Ketik Nama Penerima', { zoom: 1.44, charDelay: 50 }, token);
+    await wait(500, token);
+    await typeIntoElement('#recvNote', 'Material lengkap diterima di proyek', 'Ketik Catatan Serah Terima', { zoom: 1.42, charDelay: 40 }, token);
     await wait(600, token);
+    await traceDemoSignature(token);
+    await wait(800, token);
+    await clickElement('#btnConfirmHandover', 'Konfirmasi Terkirim ✓', { zoom: 1.48 }, token);
+    await wait(1200, token);
     resetCamera(false);
   }
+
+  // --- Scene 12: Bukti DO & Audit Trail (18.9s) ---
   else if (idx === 12) {
     const detBtn = doc.querySelector('button[data-action="detail"]');
     await clickElement(detBtn, 'Buka Bukti DO & Log', { zoom: 1.45 }, token);
-    await wait(550, token);
+    await wait(1200, token);
     const dlgBody = doc.getElementById('dlgBody');
     if (dlgBody) {
-      await smoothScrollContainer(dlgBody, 380, 'Menggulir TTD & Audit Trail ↕', token);
+      await smoothScrollContainer(dlgBody, 300, 'Menggulir ke TTD ↕', token);
+      await wait(800, token);
     }
-    await hoverElement('#detailSigBox', 'Tanda Tangan Tersimpan', { zoom: 1.46, hold: 1400 }, token);
-    await hoverElement('#btnPrintDo', 'Siap Cetak Bukti DO', { zoom: 1.48, hold: 1600 }, token);
+    const sigBox = doc.getElementById('detailSigBox');
+    if (sigBox) {
+      await hoverElement(sigBox, 'Tanda Tangan Tersimpan', { zoom: 1.46, hold: 2000 }, token);
+    }
+    await wait(500, token);
+    await hoverElement('#btnPrintDo', 'Cetak / Unduh Bukti DO', { zoom: 1.48, hold: 2000 }, token);
+    await wait(500, token);
+    if (dlgBody) {
+      await smoothScrollContainer(dlgBody, dlgBody.scrollHeight, 'Menggulir ke Audit Trail ↕', token);
+      await wait(800, token);
+    }
+    const auditLog = doc.getElementById('detailAuditLog');
+    if (auditLog) {
+      await hoverElement(auditLog, 'Riwayat Lengkap Tercatat', { zoom: 1.3, hold: 2200 }, token);
+    }
     resetCamera(false);
   }
 }
