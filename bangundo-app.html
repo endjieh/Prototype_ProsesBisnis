@@ -858,15 +858,15 @@ function nextActionBtn(o, small) {
   const id = esc(o.posId);
   if (['Menunggu Cek Gudang', 'Sedang Dicek Gudang', 'Bermasalah'].includes(o.status)) {
     if (role !== 'gudang') return '<span class="muted" style="font-size:11px">Hanya Gudang</span>';
-    return '<button type="button" data-action="verify" data-id="' + id + '" class="btn' + sm + '" onclick="event.stopPropagation();openWarehouseVerify(\\'' + id + '\\')">Cek Gudang</button>';
+    return '<button type="button" data-action="verify" data-id="' + id + '" class="btn' + sm + '" onclick="event.stopPropagation();openWarehouseVerify(\'' + id + '\')">Cek Gudang</button>';
   }
   if (o.status === 'Siap Dikirim') {
     if (role !== 'sopir') return '<span class="muted" style="font-size:11px">Hanya Sopir</span>';
-    return '<button type="button" data-action="depart" data-id="' + id + '" class="btn' + sm + '" onclick="event.stopPropagation();driverDepart(\\'' + id + '\\')">Kirim</button>';
+    return '<button type="button" data-action="depart" data-id="' + id + '" class="btn' + sm + '" onclick="event.stopPropagation();driverDepart(\'' + id + '\')">Kirim</button>';
   }
   if (o.status === 'Dalam Pengiriman') {
     if (role !== 'sopir') return '<span class="muted" style="font-size:11px">Hanya Sopir</span>';
-    return '<button type="button" data-action="handover" data-id="' + id + '" class="btn success' + sm + '" onclick="event.stopPropagation();openDriverHandover(\\'' + id + '\\')">Serah Terima</button>';
+    return '<button type="button" data-action="handover" data-id="' + id + '" class="btn success' + sm + '" onclick="event.stopPropagation();openDriverHandover(\'' + id + '\')">Serah Terima</button>';
   }
   return '';
 }
@@ -878,8 +878,8 @@ function renderOrderRows(list) {
     const id = esc(o.posId);
     const pct = getOrderPct(o.status);
     const col = TRACK_COLOR[o.status] || '#94a3b8';
-    const actionBtn = nextActionBtn(o, true) + ' <button type="button" data-action="detail" data-id="' + id + '" class="btn secondary sm" onclick="event.stopPropagation();openDetail(\\'' + id + '\\')">Detail</button>';
-    return '<tr class="' + (o.posId === activeId ? 'selected-row' : '') + '" onclick="selectOrder(\\'' + id + '\\')">' +
+    const actionBtn = nextActionBtn(o, true) + ' <button type="button" data-action="detail" data-id="' + id + '" class="btn secondary sm" onclick="event.stopPropagation();openDetail(\'' + id + '\')">Detail</button>';
+    return '<tr class="' + (o.posId === activeId ? 'selected-row' : '') + '" onclick="selectOrder(\'' + id + '\')">' +
       '<td>' + (o.doNumber ? '<b>#' + esc(o.doNumber) + '</b>' : '<span class="muted">Belum terbit</span>') + '</td>' +
       '<td>' + esc(o.customer) + '</td>' +
       '<td class="muted">' + esc(o.posId) + '</td>' +
@@ -902,7 +902,7 @@ function renderCards(list, emptyMsg) {
       '</div>' +
       '<div><b>' + esc(o.customer) + '</b> <span class="muted">(' + esc(o.phone) + ')</span><div class="muted">' + esc(o.address) + '</div></div>' +
       '<div class="item-mini">' + o.items.map(it => '<div><span><span class="sku-tag">' + esc(it.sku) + '</span> ' + esc(it.name) + '</span><b>' + it.actualQty + '/' + it.qty + ' ' + esc(it.unit) + '</b></div>').join('') + '</div>' +
-      '<div class="m-actions">' + nextActionBtn(o, false) + '<button type="button" data-action="detail" data-id="' + id + '" class="btn secondary" onclick="openDetail(\\'' + id + '\\')">Detail &amp; Log</button></div>' +
+      '<div class="m-actions">' + nextActionBtn(o, false) + '<button type="button" data-action="detail" data-id="' + id + '" class="btn secondary" onclick="openDetail(\'' + id + '\')">Detail &amp; Log</button></div>' +
     '</div>';
   }).join('') + '</div>';
 }
@@ -1029,7 +1029,7 @@ function renderKlatenMap() {
     let fill = '#dbe5ec';
     if (c >= highThresh && c > 0) { fill = '#2F4A63'; highVol++; }
     else if (c > 0) { fill = '#5B91A3'; lowVol++; }
-    return '<path class="map-poly" data-area="' + a.id + '" d="' + a.d + '" fill="' + fill + '" onmouseenter="showMapTip(\\'' + esc(a.name) + '\\',' + c + ',' + a.cx + ',' + a.cy + ')" onmouseleave="hideMapTip()" onclick="q=\\'' + esc(a.name) + '\\';renderOrdersBody();notify(\\'Filter: ' + esc(a.name) + '\\')"/>';
+    return '<path class="map-poly" data-area="' + a.id + '" d="' + a.d + '" fill="' + fill + '" onmouseenter="showMapTip(\'' + esc(a.name) + '\',' + c + ',' + a.cx + ',' + a.cy + ')" onmouseleave="hideMapTip()" onclick="q=\'' + esc(a.name) + '\';renderOrdersBody();notify(\'Filter: ' + esc(a.name) + '\')"/>';
   }).join('');
 
   const done = list.filter(o => o.status === 'Terkirim').length;
@@ -1081,7 +1081,7 @@ function render() {
   $('avatarInit').textContent = ROLES[role].init;
   $('userName').textContent = ROLES[role].name;
   $('userRoleLbl').textContent = ROLES[role].label;
-  $('nav').innerHTML = ROLES[role].pages.map(p => '<button type="button" class="' + (p === page ? 'active' : '') + '" onclick="go(\\'' + p + '\\')">' + (NAV_ICONS[p] || '') + '<span>' + p + '</span></button>').join('');
+  $('nav').innerHTML = ROLES[role].pages.map(p => '<button type="button" class="' + (p === page ? 'active' : '') + '" onclick="go(\'' + p + '\')">' + (NAV_ICONS[p] || '') + '<span>' + p + '</span></button>').join('');
   $('sideFoot').innerHTML = role === 'kasir' ? '<button type="button" class="btn secondary sm" style="width:100%" onclick="resetDemo()">Kosongkan Data</button>' : '';
 
   const all = state.orders;
@@ -1094,7 +1094,7 @@ function render() {
       '<div class="glass orders-card">' +
         '<div class="orders-head"><h3>Riwayat &amp; Log Aktivitas DO <span class="count-badge">' + logs.length + '</span></h3></div>' +
         '<table><thead><tr><th>Waktu</th><th>No. DO / POS</th><th>Petugas</th><th>Aksi</th><th>Catatan</th></tr></thead>' +
-        '<tbody>' + (logs.map(l => '<tr onclick="openDetail(\\'' + esc(l.posId) + '\\')"><td class="muted" style="white-space:nowrap">' + esc(l.time) + '</td><td><b>' + esc(l.label) + '</b></td><td><b>' + esc(l.actor) + '</b> <span class="muted">(' + esc(l.role) + ')</span></td><td><b>' + esc(l.action) + '</b></td><td>' + esc(l.note) + '</td></tr>').join('') || '<tr><td colspan="5" class="muted" style="text-align:center;padding:24px">Belum ada log aktivitas.</td></tr>') + '</tbody></table>' +
+        '<tbody>' + (logs.map(l => '<tr onclick="openDetail(\'' + esc(l.posId) + '\')"><td class="muted" style="white-space:nowrap">' + esc(l.time) + '</td><td><b>' + esc(l.label) + '</b></td><td><b>' + esc(l.actor) + '</b> <span class="muted">(' + esc(l.role) + ')</span></td><td><b>' + esc(l.action) + '</b></td><td>' + esc(l.note) + '</td></tr>').join('') || '<tr><td colspan="5" class="muted" style="text-align:center;padding:24px">Belum ada log aktivitas.</td></tr>') + '</tbody></table>' +
       '</div>';
     return;
   }
@@ -1139,7 +1139,7 @@ function render() {
         '</div>' +
         '<div class="spot-actions">' +
           nextActionBtn(spot, false) +
-          '<button type="button" class="btn secondary" onclick="openDetail(\\'' + esc(spot.posId) + '\\')">Detail &amp; Cetak DO</button>' +
+          '<button type="button" class="btn secondary" onclick="openDetail(\'' + esc(spot.posId) + '\')">Detail &amp; Cetak DO</button>' +
           (role === 'kasir' ? '<button type="button" id="btnPullPos" class="btn secondary" onclick="simulatePosPull()">+ Tarik ITB POS</button><button type="button" id="btnImportJson" class="btn secondary" onclick="openPosImportModal()">Impor JSON</button>' : '') +
         '</div>' +
       '</div>') : (
@@ -1187,7 +1187,7 @@ function render() {
       all.map(o => {
         const pct = getOrderPct(o.status);
         const col = TRACK_COLOR[o.status] || '#94a3b8';
-        return '<button type="button" class="do-chip ' + (o.posId === activeId ? 'active' : '') + '" data-chip-id="' + esc(o.posId) + '" onclick="selectOrder(\\'' + esc(o.posId) + '\\')">' +
+        return '<button type="button" class="do-chip ' + (o.posId === activeId ? 'active' : '') + '" data-chip-id="' + esc(o.posId) + '" onclick="selectOrder(\'' + esc(o.posId) + '\')">' +
           '<div class="do-chip-top"><b>' + (o.doNumber ? '#' + esc(o.doNumber) : esc(o.posId)) + '</b><span class="muted">' + pct + '%</span></div>' +
           '<span>' + esc(o.customer) + ' · ' + esc(o.status) + '</span>' +
           '<div class="mini-track"><i style="width:' + pct + '%;background:' + col + '"></i></div>' +
@@ -1200,7 +1200,7 @@ function render() {
         '<h3>Delivery Orders <span class="count-badge">' + all.length + '</span></h3>' +
         '<div class="seg-tabs" role="tablist">' +
           ['', 'Menunggu Cek Gudang', 'Siap Dikirim', 'Dalam Pengiriman', 'Terkirim', 'Bermasalah'].map(st =>
-            '<button type="button" data-filter="' + st + '" class="' + (statusFilter === st ? 'active' : '') + '" onclick="statusFilter=\\'' + st + '\\';render()">' + (st ? st.replace(' Cek Gudang', '') : 'Semua') + '</button>'
+            '<button type="button" data-filter="' + st + '" class="' + (statusFilter === st ? 'active' : '') + '" onclick="statusFilter=\'' + st + '\';render()">' + (st ? st.replace(' Cek Gudang', '') : 'Semua') + '</button>'
           ).join('') +
         '</div>' +
       '</div>' +
@@ -1248,7 +1248,7 @@ function openDetail(id) {
       '<div>' + o.logs.map(l => '<div class="log-item"><b>' + esc(l.action) + '</b> · <span class="muted">' + esc(l.time) + ' · ' + esc(l.actor) + '</span><div class="muted">' + esc(l.note) + '</div></div>').join('') + '</div>' +
     '</div>' +
     '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap" class="no-print">' +
-      (o.doNumber ? '<button type="button" id="btnPrintDo" class="btn" onclick="notify(\\'Siap mencetak Bukti DO #' + esc(o.doNumber) + '\\')">Cetak / Unduh Bukti DO</button>' : '<span class="muted" style="align-self:center">Cetak DO aktif setelah lolos pengecekan gudang.</span>') +
+      (o.doNumber ? '<button type="button" id="btnPrintDo" class="btn" onclick="notify(\'Siap mencetak Bukti DO #' + esc(o.doNumber) + '\')">Cetak / Unduh Bukti DO</button>' : '<span class="muted" style="align-self:center">Cetak DO aktif setelah lolos pengecekan gudang.</span>') +
       nextActionBtn(o, false) +
     '</div>';
   dlg.showModal();
@@ -1281,8 +1281,8 @@ function openWarehouseVerify(id) {
     '<input type="text" id="whGeneralNote" style="width:100%" placeholder="Contoh: Barang siap di area muat">' +
     '<p id="whErr" class="err"></p>' +
     '<div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">' +
-      '<button type="button" class="btn danger" onclick="submitWarehouse(\\'' + esc(o.posId) + '\\', \\'Bermasalah\\')">Tandai Bermasalah</button>' +
-      '<button type="button" id="btnPassWarehouse" class="btn success" onclick="submitWarehouse(\\'' + esc(o.posId) + '\\', \\'Siap Dikirim\\')">Lolos Cek &amp; Terbitkan DO</button>' +
+      '<button type="button" class="btn danger" onclick="submitWarehouse(\'' + esc(o.posId) + '\', \'Bermasalah\')">Tandai Bermasalah</button>' +
+      '<button type="button" id="btnPassWarehouse" class="btn success" onclick="submitWarehouse(\'' + esc(o.posId) + '\', \'Siap Dikirim\')">Lolos Cek &amp; Terbitkan DO</button>' +
     '</div>';
   dlg.showModal();
 }
@@ -1330,7 +1330,7 @@ function openDriverHandover(id) {
     '<p id="drvErr" class="err"></p>' +
     '<div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px">' +
       '<button type="button" class="btn secondary" onclick="dlg.close()">Batal</button>' +
-      '<button type="button" id="btnConfirmHandover" class="btn success" onclick="submitHandover(\\'' + esc(o.posId) + '\\')">Konfirmasi Terkirim</button>' +
+      '<button type="button" id="btnConfirmHandover" class="btn success" onclick="submitHandover(\'' + esc(o.posId) + '\')">Konfirmasi Terkirim</button>' +
     '</div>';
   dlg.showModal();
   initSigPad();
