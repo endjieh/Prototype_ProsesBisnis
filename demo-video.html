@@ -192,40 +192,6 @@
     .div-popup-meta small { display: block; font-size: 10.5px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
     .div-popup-meta b { font-size: 14px; }
 
-    /* Subtitles Card */
-    .video-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 20px;
-      z-index: 25;
-    }
-    .subtitles-box {
-      align-self: center;
-      max-width: 780px;
-      width: 100%;
-      background: rgba(19, 27, 43, 0.92);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(207, 234, 224, 0.35);
-      padding: 14px 22px;
-      border-radius: 16px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
-      text-align: center;
-      transition: all 250ms ease;
-    }
-    .sub-role {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-    .sub-text { font-size: 15px; line-height: 1.48; font-weight: 600; color: #fff; }
-
     /* Sidebar Chapters */
     .scenes-sidebar {
       background: #131B2B;
@@ -352,13 +318,6 @@
         <div class="div-popup-meta">
           <small id="divPopTag">Beralih Divisi · Segregation of Duties</small>
           <b id="divPopName">Rina — Kasir · ITB POS</b>
-        </div>
-      </div>
-
-      <div class="video-overlay">
-        <div class="subtitles-box" id="subtitlesBox">
-          <div class="sub-role" id="subRole">PENGANTAR SISTEM</div>
-          <div class="sub-text" id="subText">Memuat demo fitur...</div>
         </div>
       </div>
     </div>
@@ -564,8 +523,6 @@ function updateScene() {
   if (idx !== currentSceneIdx) {
     currentSceneIdx = idx;
     const sc = SCENES[idx];
-    $('subRole').textContent = sc.role;
-    $('subText').textContent = sc.text;
 
     document.querySelectorAll('.chapter-card').forEach((el, i) => {
       el.classList.toggle('active', i === idx);
