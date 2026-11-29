@@ -1083,14 +1083,14 @@
         id: 6,
         shortTitle: "Detail DO & Cetak Terkunci",
         role: "DASHBOARD · DETAIL ORDER",
-        estSec: 23.4,
+        estSec: 16.5,
         narration: "Kalau kita klik salah satu antrean, jendela detail akan terbuka. Di dalamnya terlihat info lengkap pelanggan, alamat tujuan, daftar material per SKU, hingga perbandingan jumlah order dan jumlah aktual. Karena pesanan ini belum dicek gudang, Nomor DO-nya belum terbit dan tombol cetak bukti DO masih terkunci."
       },
       {
         id: 7,
         shortTitle: "Pindah ke Petugas Gudang",
         role: "GUDANG · LOGIN VERIFIKASI",
-        estSec: 22.4,
+        estSec: 29.3,
         narration: "Sekarang kita pindah peran ke Petugas Gudang. Di tahap ini, gudang bertanggung jawab memastikan semua barang yang mau dikirim benar-benar cocok dengan faktur dari kasir."
       },
       {
@@ -1212,7 +1212,7 @@
     }
 
     // Actual audio cue points (seconds in vo.wav) detected from silence analysis
-    const VO_CUES = [0, 19.9, 34.7, 49.6, 60.9, 74.8, 92.6, 116.0, 138.4, 155.0, 170.0, 188.2, 211.4, 230.3];
+    const VO_CUES = [0, 19.9, 34.7, 49.6, 60.9, 74.8, 92.6, 109.1, 138.4, 155.0, 170.0, 188.2, 211.4, 230.3];
     const VO_DURATION = 230.3;
     function getVoStartSec(idx) { return VO_CUES[idx] || 0; }
     function getVoEndSec(idx) { return VO_CUES[idx + 1] || VO_DURATION; }
@@ -1725,13 +1725,17 @@
         resetCamera(false);
       }
 
-      // --- Scene 7: Pindah ke Petugas Gudang (7.8s) ---
+      // --- Scene 7: Pindah ke Petugas Gudang (29.3s) ---
       else if (idx === 7) {
-        await clickElement('#btnLogout', 'Klik · Keluar Kasir', { zoom: 1.52 }, token);
+        const dlg = doc.getElementById('dlg');
+        if (dlg && dlg.open) dlg.close();
+        await clickElement('#btnLogout', 'Klik · Keluar Kasir', { zoom: 1.52, moveWait: 320 }, token);
         await wait(400, token);
         await typeIntoElement('#loginUser', 'gudang1', 'Ketik · gudang1', { zoom: 1.46, charDelay: 45 }, token);
         await typeIntoElement('#loginPass', '1234', 'Ketik · Password', { zoom: 1.46, charDelay: 45 }, token);
         await clickElement('#loginSubmitBtn', 'Masuk · Petugas Gudang', { zoom: 1.42 }, token);
+        await wait(800, token);
+        await hoverElement('#ordersCard', 'Antrean Khusus Gudang', { zoom: 1.18, hold: 2000 }, token);
         resetCamera(false);
       }
 
