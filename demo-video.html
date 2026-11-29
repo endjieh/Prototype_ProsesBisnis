@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="id">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Video Demo Interaktif · BangunDO &amp; ITB POS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <style>
     /* ==========================================================================
        1. STUDIO PLAYER SHELL & THEME TOKENS
@@ -92,8 +94,17 @@
     }
 
     @keyframes livePulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.3; transform: scale(0.8); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.3;
+        transform: scale(0.8);
+      }
     }
 
     .header-actions {
@@ -165,9 +176,17 @@
       display: block;
     }
 
-    .mac-dots i:nth-child(1) { background: #ff5f57; }
-    .mac-dots i:nth-child(2) { background: #febc2e; }
-    .mac-dots i:nth-child(3) { background: #28c840; }
+    .mac-dots i:nth-child(1) {
+      background: #ff5f57;
+    }
+
+    .mac-dots i:nth-child(2) {
+      background: #febc2e;
+    }
+
+    .mac-dots i:nth-child(3) {
+      background: #28c840;
+    }
 
     .bezel-url {
       background: rgba(255, 255, 255, 0.07);
@@ -306,9 +325,20 @@
     }
 
     @keyframes waveExpand {
-      0% { opacity: 0.95; transform: scale(0.18); }
-      70% { opacity: 0.65; transform: scale(1.35); }
-      100% { opacity: 0; transform: scale(2.15); }
+      0% {
+        opacity: 0.95;
+        transform: scale(0.18);
+      }
+
+      70% {
+        opacity: 0.65;
+        transform: scale(1.35);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(2.15);
+      }
     }
 
     /* Floating Action Popup Badge near Cursor */
@@ -400,8 +430,17 @@
     }
 
     @keyframes wheelBounce {
-      0%, 100% { top: 4px; opacity: 1; }
-      50% { top: 10px; opacity: 0.45; }
+
+      0%,
+      100% {
+        top: 4px;
+        opacity: 1;
+      }
+
+      50% {
+        top: 10px;
+        opacity: 0.45;
+      }
     }
 
     /* ==========================================================================
@@ -515,7 +554,7 @@
       display: none;
     }
 
-    .video-overlay.hidden-sub + .sub-restore-btn {
+    .video-overlay.hidden-sub+.sub-restore-btn {
       display: inline-flex;
     }
 
@@ -840,18 +879,22 @@
       .player-stage {
         grid-template-columns: 1fr;
       }
+
       .scenes-sidebar {
         display: none;
       }
+
       .stage-canvas {
         padding: 8px;
       }
+
       .sub-text {
         font-size: 13px;
       }
     }
   </style>
 </head>
+
 <body>
 
   <!-- ==================== HEADER ==================== -->
@@ -893,7 +936,8 @@
                 <div class="click-wave-2"></div>
                 <div class="click-popup" id="clickPopup">Klik</div>
                 <svg class="cursor-svg" width="28" height="28" viewBox="0 0 24 24" fill="none">
-                  <path d="M4 3L11 20L14 13L21 10L4 3Z" fill="#131B2B" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round"/>
+                  <path d="M4 3L11 20L14 13L21 10L4 3Z" fill="#131B2B" stroke="#ffffff" stroke-width="2.1"
+                    stroke-linejoin="round" />
                 </svg>
               </div>
             </div>
@@ -937,7 +981,8 @@
     <div class="voice-popover" id="voicePopover">
       <div class="vp-head">
         <span>🎙️ Pengaturan Suara Narator</span>
-        <button type="button" class="btn-ctrl" style="padding:3px 8px;font-size:11px" onclick="toggleVoicePopover(false)">Tutup</button>
+        <button type="button" class="btn-ctrl" style="padding:3px 8px;font-size:11px"
+          onclick="toggleVoicePopover(false)">Tutup</button>
       </div>
       <div class="vp-field">
         <label for="voiceSelect">Pilih Suara (Prioritas Cowok Indonesia)</label>
@@ -945,7 +990,8 @@
       </div>
       <div class="vp-row">
         <span>Tuning Suara Cowok (Pitch Hangat)</span>
-        <input type="checkbox" id="malePitchToggle" checked onchange="onVoiceChange()" style="width:16px;height:16px;accent-color:#16a34a;cursor:pointer">
+        <input type="checkbox" id="malePitchToggle" checked onchange="onVoiceChange()"
+          style="width:16px;height:16px;accent-color:#16a34a;cursor:pointer">
       </div>
       <div class="vp-row">
         <span>Kecepatan Bicara</span>
@@ -981,830 +1027,830 @@
   </footer>
 
   <audio id="voAudio" src="vo.wav" preload="auto"></audio>
-<script>
-/* ============================================================================
-   PART 1: USER'S EXACT BANGUNDO WEB APPLICATION (EMBEDDED VIA IFRAME SRCDOC)
-   ============================================================================ */
-// APP_HTML removed: inner app now loaded via iframe src from bangundo-app.html
+  <script>
+    /* ============================================================================
+       PART 1: USER'S EXACT BANGUNDO WEB APPLICATION (EMBEDDED VIA IFRAME SRCDOC)
+       ============================================================================ */
+    // APP_HTML removed: inner app now loaded via iframe src from bangundo-app.html
 
-/* ============================================================================
-   PART 2: 13-SCENE WALKTHROUGH DEFINITION (NATURAL INDONESIAN MALE NARRATOR)
-   ============================================================================ */
-const SCENES = [
-  {
-    id: 0,
-    shortTitle: "Pembukaan & Login Kasir",
-    role: "PEMBUKAAN · SEGREGATION OF DUTIES",
-    estSec: 19.9,
-    narration: "Halo, selamat datang di demo aplikasi BangunDO yang terintegrasi dengan ITB POS. Di halaman awal ini, sistem sudah menerapkan pemisahan peran atau Segregation of Duties—jadi akses untuk Kasir, Petugas Gudang, dan Sopir dipisah dengan jelas supaya alur kerja tetap aman dan terkontrol. Kita mulai dulu dengan masuk sebagai Kasir."
-  },
-  {
-    id: 1,
-    shortTitle: "Dashboard & Tarik ITB POS",
-    role: "KASIR · TARIK DATA ITB POS",
-    estSec: 14.8,
-    narration: "Begitu masuk ke dashboard, tampilannya langsung bersih dan ringkas. Tugas pertama Kasir adalah menarik data transaksi terbaru dari ITB POS. Cukup klik tombol Tarik Data ITB POS, dan pesanan yang sudah dibayar langsung masuk ke antrean tanpa perlu input ulang secara manual."
-  },
-  {
-    id: 2,
-    shortTitle: "Impor JSON / Webhook",
-    role: "KASIR · IMPOR JSON",
-    estSec: 14.9,
-    narration: "Selain tarik data langsung, aplikasi ini juga menyediakan fitur Impor JSON. Ini berguna banget kalau ada data faktur massal atau cadangan dari sistem POS yang ingin dimasukkan sekaligus. Tinggal pilih atau tempel datanya, lalu impor, dan daftar antrean langsung terbarui."
-  },
-  {
-    id: 3,
-    shortTitle: "Spotlight Operasional",
-    role: "DASHBOARD · SPOTLIGHT DO AKTIF",
-    estSec: 11.3,
-    narration: "Di bagian atas dashboard, ada kartu Spotlight yang menampilkan ringkasan operasional pengiriman secara cepat. Dari sini, tim bisa langsung memantau status armada dan progres pesanan aktif dalam sekali lihat."
-  },
-  {
-    id: 4,
-    shortTitle: "Grafik & Peta Distribusi",
-    role: "DASHBOARD · GRAFIK & PETA KLATEN",
-    estSec: 13.9,
-    narration: "Geser sedikit, kita punya visualisasi analitik lengkap. Di sebelah sini ada grafik tren pengiriman selama 7 hari terakhir untuk melihat volume harian, dan di sebelahnya ada Peta Distribusi Klaten yang memetakan sebaran pengiriman ke 10 wilayah sekaligus."
-  },
-  {
-    id: 5,
-    shortTitle: "Tabel DO & Filter",
-    role: "DASHBOARD · TABEL DELIVERY ORDERS",
-    estSec: 21.3,
-    narration: "Lanjut ke bagian bawah, ada tabel utama Delivery Orders. Di sini kita bisa memfilter pesanan berdasarkan status—mulai dari Menunggu Cek Gudang, Siap Dikirim, Dalam Pengiriman, Terkirim, sampai Bermasalah. Ada juga kolom pencarian cepat untuk mencari berdasarkan Nomor DO, Nomor Faktur ITB POS, atau nama pelanggan."
-  },
-  {
-    id: 6,
-    shortTitle: "Detail DO & Cetak Terkunci",
-    role: "DASHBOARD · DETAIL ORDER",
-    estSec: 19.9,
-    narration: "Kalau kita klik salah satu antrean, jendela detail akan terbuka. Di dalamnya terlihat info lengkap pelanggan, alamat tujuan, daftar material per SKU, hingga perbandingan jumlah order dan jumlah aktual. Karena pesanan ini belum dicek gudang, Nomor DO-nya belum terbit dan tombol cetak bukti DO masih terkunci."
-  },
-  {
-    id: 7,
-    shortTitle: "Pindah ke Petugas Gudang",
-    role: "GUDANG · LOGIN VERIFIKASI",
-    estSec: 22.4,
-    narration: "Sekarang kita pindah peran ke Petugas Gudang. Di tahap ini, gudang bertanggung jawab memastikan semua barang yang mau dikirim benar-benar cocok dengan faktur dari kasir."
-  },
-  {
-    id: 8,
-    shortTitle: "Checker SKU Gudang",
-    role: "GUDANG · CHECKER FISIK BARANG",
-    estSec: 16.6,
-    narration: "Saat Petugas Gudang membuka menu Checker, status pesanan otomatis berubah menjadi Sedang Dicek Gudang. Petugas tinggal mencentang setiap SKU, mencocokkan kuantitas aktualnya, dan menulis catatan jika ada selisih. Kalau ada barang kurang atau rusak, tinggal klik Tandai Bermasalah supaya DO ditahan."
-  },
-  {
-    id: 9,
-    shortTitle: "Terbitkan No. DO",
-    role: "GUDANG · PENERBITAN DO OTOMATIS",
-    estSec: 15,
-    narration: "Jika semua item sudah dicentang dan jumlah aktualnya sesuai 100%, kita klik Lolos Cek dan Terbitkan DO. Sistem langsung menerbitkan Nomor Delivery Order secara otomatis sesuai format tanggal dan nomor urut, lalu mengubah statusnya menjadi Siap Dikirim."
-  },
-  {
-    id: 10,
-    shortTitle: "Sopir Kirim Armada",
-    role: "SOPIR · PEMBERANGKATAN",
-    estSec: 18.2,
-    narration: "Berikutnya, giliran Sopir Armada yang masuk ke akunnya. Sopir bisa melihat daftar DO yang sudah berstatus Siap Dikirim. Begitu barang naik ke kendaraan dan armada siap jalan, sopir cukup klik tombol kirim untuk mengubah statusnya menjadi Dalam Pengiriman."
-  },
-  {
-    id: 11,
-    shortTitle: "Serah Terima & TTD Digital",
-    role: "SOPIR · TANDA TANGAN DIGITAL",
-    estSec: 23.2,
-    narration: "Sesampainya di lokasi proyek atau alamat pelanggan, sopir membuka formulir Serah Terima. Di sini sopir mengisi nama penerima, menambahkan catatan serah terima bila perlu, lalu meminta penerima membubuhkan tanda tangan langsung di kanvas tanda tangan digital. Setelah itu, klik Konfirmasi Terkirim."
-  },
-  {
-    id: 12,
-    shortTitle: "Bukti DO & Audit Trail",
-    role: "PENUTUP · BUKTI DO & RIWAYAT",
-    estSec: 18.9,
-    narration: "Selesai! Sekarang status pesanan sudah Terkirim. Jika kita buka lagi detailnya, tanda tangan penerima sudah tersimpan rapi, tombol Cetak atau Unduh Bukti DO siap digunakan lengkap dengan kolom pengesahan Gudang, Pengirim, dan Penerima, serta seluruh riwayat aktivitas tercatat otomatis di Audit Trail dari awal sampai akhir. Terima kasih sudah menyimak demo BangunDO dan ITB POS!"
-  }
-];
+    /* ============================================================================
+       PART 2: 13-SCENE WALKTHROUGH DEFINITION (NATURAL INDONESIAN MALE NARRATOR)
+       ============================================================================ */
+    const SCENES = [
+      {
+        id: 0,
+        shortTitle: "Pembukaan & Login Kasir",
+        role: "PEMBUKAAN · SEGREGATION OF DUTIES",
+        estSec: 19.9,
+        narration: "Halo, selamat datang di demo aplikasi BangunDO yang terintegrasi dengan ITB POS. Di halaman awal ini, sistem sudah menerapkan pemisahan peran atau Segregation of Duties—jadi akses untuk Kasir, Petugas Gudang, dan Sopir dipisah dengan jelas supaya alur kerja tetap aman dan terkontrol. Kita mulai dulu dengan masuk sebagai Kasir."
+      },
+      {
+        id: 1,
+        shortTitle: "Dashboard & Tarik ITB POS",
+        role: "KASIR · TARIK DATA ITB POS",
+        estSec: 14.8,
+        narration: "Begitu masuk ke dashboard, tampilannya langsung bersih dan ringkas. Tugas pertama Kasir adalah menarik data transaksi terbaru dari ITB POS. Cukup klik tombol Tarik Data ITB POS, dan pesanan yang sudah dibayar langsung masuk ke antrean tanpa perlu input ulang secara manual."
+      },
+      {
+        id: 2,
+        shortTitle: "Impor JSON / Webhook",
+        role: "KASIR · IMPOR JSON",
+        estSec: 14.9,
+        narration: "Selain tarik data langsung, aplikasi ini juga menyediakan fitur Impor JSON. Ini berguna banget kalau ada data faktur massal atau cadangan dari sistem POS yang ingin dimasukkan sekaligus. Tinggal pilih atau tempel datanya, lalu impor, dan daftar antrean langsung terbarui."
+      },
+      {
+        id: 3,
+        shortTitle: "Spotlight Operasional",
+        role: "DASHBOARD · SPOTLIGHT DO AKTIF",
+        estSec: 11.3,
+        narration: "Di bagian atas dashboard, ada kartu Spotlight yang menampilkan ringkasan operasional pengiriman secara cepat. Dari sini, tim bisa langsung memantau status armada dan progres pesanan aktif dalam sekali lihat."
+      },
+      {
+        id: 4,
+        shortTitle: "Grafik & Peta Distribusi",
+        role: "DASHBOARD · GRAFIK & PETA KLATEN",
+        estSec: 13.9,
+        narration: "Geser sedikit, kita punya visualisasi analitik lengkap. Di sebelah sini ada grafik tren pengiriman selama 7 hari terakhir untuk melihat volume harian, dan di sebelahnya ada Peta Distribusi Klaten yang memetakan sebaran pengiriman ke 10 wilayah sekaligus."
+      },
+      {
+        id: 5,
+        shortTitle: "Tabel DO & Filter",
+        role: "DASHBOARD · TABEL DELIVERY ORDERS",
+        estSec: 21.3,
+        narration: "Lanjut ke bagian bawah, ada tabel utama Delivery Orders. Di sini kita bisa memfilter pesanan berdasarkan status—mulai dari Menunggu Cek Gudang, Siap Dikirim, Dalam Pengiriman, Terkirim, sampai Bermasalah. Ada juga kolom pencarian cepat untuk mencari berdasarkan Nomor DO, Nomor Faktur ITB POS, atau nama pelanggan."
+      },
+      {
+        id: 6,
+        shortTitle: "Detail DO & Cetak Terkunci",
+        role: "DASHBOARD · DETAIL ORDER",
+        estSec: 19.9,
+        narration: "Kalau kita klik salah satu antrean, jendela detail akan terbuka. Di dalamnya terlihat info lengkap pelanggan, alamat tujuan, daftar material per SKU, hingga perbandingan jumlah order dan jumlah aktual. Karena pesanan ini belum dicek gudang, Nomor DO-nya belum terbit dan tombol cetak bukti DO masih terkunci."
+      },
+      {
+        id: 7,
+        shortTitle: "Pindah ke Petugas Gudang",
+        role: "GUDANG · LOGIN VERIFIKASI",
+        estSec: 22.4,
+        narration: "Sekarang kita pindah peran ke Petugas Gudang. Di tahap ini, gudang bertanggung jawab memastikan semua barang yang mau dikirim benar-benar cocok dengan faktur dari kasir."
+      },
+      {
+        id: 8,
+        shortTitle: "Checker SKU Gudang",
+        role: "GUDANG · CHECKER FISIK BARANG",
+        estSec: 16.6,
+        narration: "Saat Petugas Gudang membuka menu Checker, status pesanan otomatis berubah menjadi Sedang Dicek Gudang. Petugas tinggal mencentang setiap SKU, mencocokkan kuantitas aktualnya, dan menulis catatan jika ada selisih. Kalau ada barang kurang atau rusak, tinggal klik Tandai Bermasalah supaya DO ditahan."
+      },
+      {
+        id: 9,
+        shortTitle: "Terbitkan No. DO",
+        role: "GUDANG · PENERBITAN DO OTOMATIS",
+        estSec: 15,
+        narration: "Jika semua item sudah dicentang dan jumlah aktualnya sesuai 100%, kita klik Lolos Cek dan Terbitkan DO. Sistem langsung menerbitkan Nomor Delivery Order secara otomatis sesuai format tanggal dan nomor urut, lalu mengubah statusnya menjadi Siap Dikirim."
+      },
+      {
+        id: 10,
+        shortTitle: "Sopir Kirim Armada",
+        role: "SOPIR · PEMBERANGKATAN",
+        estSec: 18.2,
+        narration: "Berikutnya, giliran Sopir Armada yang masuk ke akunnya. Sopir bisa melihat daftar DO yang sudah berstatus Siap Dikirim. Begitu barang naik ke kendaraan dan armada siap jalan, sopir cukup klik tombol kirim untuk mengubah statusnya menjadi Dalam Pengiriman."
+      },
+      {
+        id: 11,
+        shortTitle: "Serah Terima & TTD Digital",
+        role: "SOPIR · TANDA TANGAN DIGITAL",
+        estSec: 23.2,
+        narration: "Sesampainya di lokasi proyek atau alamat pelanggan, sopir membuka formulir Serah Terima. Di sini sopir mengisi nama penerima, menambahkan catatan serah terima bila perlu, lalu meminta penerima membubuhkan tanda tangan langsung di kanvas tanda tangan digital. Setelah itu, klik Konfirmasi Terkirim."
+      },
+      {
+        id: 12,
+        shortTitle: "Bukti DO & Audit Trail",
+        role: "PENUTUP · BUKTI DO & RIWAYAT",
+        estSec: 18.9,
+        narration: "Selesai! Sekarang status pesanan sudah Terkirim. Jika kita buka lagi detailnya, tanda tangan penerima sudah tersimpan rapi, tombol Cetak atau Unduh Bukti DO siap digunakan lengkap dengan kolom pengesahan Gudang, Pengirim, dan Penerima, serta seluruh riwayat aktivitas tercatat otomatis di Audit Trail dari awal sampai akhir. Terima kasih sudah menyimak demo BangunDO dan ITB POS!"
+      }
+    ];
 
-/* ============================================================================
-   PART 3: ENGINE STATE, AUDIO CLICK SYNTH, VOICE SELECTION & CAMERA RIG
-   ============================================================================ */
-const $ = id => document.getElementById(id);
-const TOTAL_EST_SEC = SCENES.reduce((s, sc) => s + sc.estSec, 0);
+    /* ============================================================================
+       PART 3: ENGINE STATE, AUDIO CLICK SYNTH, VOICE SELECTION & CAMERA RIG
+       ============================================================================ */
+    const $ = id => document.getElementById(id);
+    const TOTAL_EST_SEC = SCENES.reduce((s, sc) => s + sc.estSec, 0);
 
-let isPlaying = false;
-let autoZoom = true;
-let manualMode = false;
-let speechEnabled = true;
-let speechRate = 1.02;
-let currentSceneIdx = 0;
-let runToken = 0;
-let currentZoom = 1;
-let audioCtx = null;
-let sceneElapsedInterval = null;
-let sceneStartedAt = 0;
-let availableVoices = [];
-let selectedVoiceURI = '';
+    let isPlaying = false;
+    let autoZoom = true;
+    let manualMode = false;
+    let speechEnabled = true;
+    let speechRate = 1.02;
+    let currentSceneIdx = 0;
+    let runToken = 0;
+    let currentZoom = 1;
+    let audioCtx = null;
+    let sceneElapsedInterval = null;
+    let sceneStartedAt = 0;
+    let availableVoices = [];
+    let selectedVoiceURI = '';
 
-/* Subtle UI Click Sound via Web Audio API */
-function playClickSound() {
-  if (!speechEnabled) return;
-  try {
-    if (!audioCtx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) audioCtx = new AC();
+    /* Subtle UI Click Sound via Web Audio API */
+    function playClickSound() {
+      if (!speechEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(190, now + 0.038);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.045);
+      } catch (e) { /* Ignore audio policy errors */ }
     }
-    if (!audioCtx) return;
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(620, now);
-    osc.frequency.exponentialRampToValueAtTime(190, now + 0.038);
-    gain.gain.setValueAtTime(0.08, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + 0.045);
-  } catch (e) { /* Ignore audio policy errors */ }
-}
 
-/* Smart Indonesian Male Voice Selector */
-function populateVoices() {
-  if (!('speechSynthesis' in window)) return;
-  const all = window.speechSynthesis.getVoices() || [];
-  if (!all.length) return;
-  availableVoices = all;
+    /* Smart Indonesian Male Voice Selector */
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const all = window.speechSynthesis.getVoices() || [];
+      if (!all.length) return;
+      availableVoices = all;
 
-  const idVoices = all.filter(v => (v.lang || '').toLowerCase().startsWith('id'));
-  const pool = idVoices.length ? idVoices : all;
+      const idVoices = all.filter(v => (v.lang || '').toLowerCase().startsWith('id'));
+      const pool = idVoices.length ? idVoices : all;
 
-  const scoreVoice = v => {
-    const n = (v.name || '').toLowerCase();
-    const l = (v.lang || '').toLowerCase();
-    let score = 0;
-    if (l.startsWith('id')) score += 100;
-    if (n.includes('ardi') || n.includes('andika') || n.includes('male') || n.includes('laki') || n.includes('pria')) score += 60;
-    if (n.includes('natural') || n.includes('online') || n.includes('google')) score += 20;
-    if (n.includes('gadis') || n.includes('damayanti') || n.includes('female')) score -= 15;
-    return score;
-  };
+      const scoreVoice = v => {
+        const n = (v.name || '').toLowerCase();
+        const l = (v.lang || '').toLowerCase();
+        let score = 0;
+        if (l.startsWith('id')) score += 100;
+        if (n.includes('ardi') || n.includes('andika') || n.includes('male') || n.includes('laki') || n.includes('pria')) score += 60;
+        if (n.includes('natural') || n.includes('online') || n.includes('google')) score += 20;
+        if (n.includes('gadis') || n.includes('damayanti') || n.includes('female')) score -= 15;
+        return score;
+      };
 
-  const sorted = [...pool].sort((a, b) => scoreVoice(b) - scoreVoice(a));
-  if (!selectedVoiceURI && sorted[0]) {
-    selectedVoiceURI = sorted[0].voiceURI;
-  }
+      const sorted = [...pool].sort((a, b) => scoreVoice(b) - scoreVoice(a));
+      if (!selectedVoiceURI && sorted[0]) {
+        selectedVoiceURI = sorted[0].voiceURI;
+      }
 
-  const sel = $('voiceSelect');
-  sel.innerHTML = sorted.map(v =>
-    `<option value="${v.voiceURI}" ${v.voiceURI === selectedVoiceURI ? 'selected' : ''}>${v.name} (${v.lang})</option>`
-  ).join('');
-}
+      const sel = $('voiceSelect');
+      sel.innerHTML = sorted.map(v =>
+        `<option value="${v.voiceURI}" ${v.voiceURI === selectedVoiceURI ? 'selected' : ''}>${v.name} (${v.lang})</option>`
+      ).join('');
+    }
 
-function getChosenVoice() {
-  return availableVoices.find(v => v.voiceURI === selectedVoiceURI) || null;
-}
+    function getChosenVoice() {
+      return availableVoices.find(v => v.voiceURI === selectedVoiceURI) || null;
+    }
 
-// Actual audio cue points (seconds in vo.wav) detected from silence analysis
-const VO_CUES = [0, 19.9, 34.7, 49.6, 60.9, 74.8, 96.1, 116.0, 138.4, 155.0, 170.0, 188.2, 211.4, 230.3];
-const VO_DURATION = 230.3;
-function getVoStartSec(idx) { return VO_CUES[idx] || 0; }
-function getVoEndSec(idx) { return VO_CUES[idx + 1] || VO_DURATION; }
+    // Actual audio cue points (seconds in vo.wav) detected from silence analysis
+    const VO_CUES = [0, 19.9, 34.7, 49.6, 60.9, 74.8, 96.1, 116.0, 138.4, 155.0, 170.0, 188.2, 211.4, 230.3];
+    const VO_DURATION = 230.3;
+    function getVoStartSec(idx) { return VO_CUES[idx] || 0; }
+    function getVoEndSec(idx) { return VO_CUES[idx + 1] || VO_DURATION; }
 
-function speakScene(text, token, idx) {
-  return new Promise(resolve => {
-    const audio = $('voAudio');
-    const sceneDurMs = (SCENES[idx].estSec * (VO_DURATION / TOTAL_EST_SEC) * 1000) / speechRate;
-    if (!audio) { setTimeout(resolve, sceneDurMs); return; }
-    audio.muted = !speechEnabled;
-    audio.playbackRate = speechRate;
+    function speakScene(text, token, idx) {
+      return new Promise(resolve => {
+        const audio = $('voAudio');
+        const sceneDurMs = (SCENES[idx].estSec * (VO_DURATION / TOTAL_EST_SEC) * 1000) / speechRate;
+        if (!audio) { setTimeout(resolve, sceneDurMs); return; }
+        audio.muted = !speechEnabled;
+        audio.playbackRate = speechRate;
 
-    let fallbackTimer = null;
-    if (isPlaying) {
-      audio.play().catch(() => {
-        // Autoplay blocked: fall back to timer so video never stalls
-        fallbackTimer = setTimeout(() => { clearInterval(check); resolve(); }, sceneDurMs);
+        let fallbackTimer = null;
+        if (isPlaying) {
+          audio.play().catch(() => {
+            // Autoplay blocked: fall back to timer so video never stalls
+            fallbackTimer = setTimeout(() => { clearInterval(check); resolve(); }, sceneDurMs);
+          });
+        }
+
+        const targetEnd = getVoEndSec(idx);
+        const check = setInterval(() => {
+          if (token !== runToken) { clearInterval(check); clearTimeout(fallbackTimer); resolve(); return; }
+          if (audio.ended || audio.currentTime >= targetEnd) {
+            clearInterval(check);
+            clearTimeout(fallbackTimer);
+            resolve();
+          }
+        }, 100);
       });
     }
 
-    const targetEnd = getVoEndSec(idx);
-    const check = setInterval(() => {
-      if (token !== runToken) { clearInterval(check); clearTimeout(fallbackTimer); resolve(); return; }
-      if (audio.ended || audio.currentTime >= targetEnd) {
-        clearInterval(check);
-        clearTimeout(fallbackTimer);
-        resolve();
+    /* Camera Zoom & Pan Engine */
+    function setCamera(zoom, focusX, focusY, instant = false) {
+      const rig = $('cameraRig');
+      const vp = $('cameraViewport');
+      const z = autoZoom ? Math.max(1, Math.min(1.85, zoom)) : 1;
+      currentZoom = z;
+
+      const W = vp.clientWidth || 900;
+      const H = vp.clientHeight || 560;
+      const px = typeof focusX === 'number' ? focusX : W / 2;
+      const py = typeof focusY === 'number' ? focusY : H / 2;
+
+      let tx = 0, ty = 0;
+      if (z > 1.001) {
+        tx = W / 2 - px * z;
+        ty = H / 2 - py * z;
+        tx = Math.min(0, Math.max(W - W * z, tx));
+        ty = Math.min(0, Math.max(H - H * z, ty));
       }
-    }, 100);
-  });
-}
 
-/* Camera Zoom & Pan Engine */
-function setCamera(zoom, focusX, focusY, instant = false) {
-  const rig = $('cameraRig');
-  const vp = $('cameraViewport');
-  const z = autoZoom ? Math.max(1, Math.min(1.85, zoom)) : 1;
-  currentZoom = z;
+      rig.classList.toggle('instant', instant);
+      rig.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0px) scale(${z.toFixed(3)})`;
+      $('zoomIndicator').textContent = z.toFixed(2) + '×';
 
-  const W = vp.clientWidth || 900;
-  const H = vp.clientHeight || 560;
-  const px = typeof focusX === 'number' ? focusX : W / 2;
-  const py = typeof focusY === 'number' ? focusY : H / 2;
+      const cScale = 1 / Math.pow(z, 0.55);
+      $('cursorScaleWrap').style.transform = `scale(${cScale.toFixed(3)})`;
+    }
 
-  let tx = 0, ty = 0;
-  if (z > 1.001) {
-    tx = W / 2 - px * z;
-    ty = H / 2 - py * z;
-    tx = Math.min(0, Math.max(W - W * z, tx));
-    ty = Math.min(0, Math.max(H - H * z, ty));
-  }
+    function resetCamera(instant = false) {
+      setCamera(1, null, null, instant);
+    }
 
-  rig.classList.toggle('instant', instant);
-  rig.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0px) scale(${z.toFixed(3)})`;
-  $('zoomIndicator').textContent = z.toFixed(2) + '×';
+    /* Helper Utilities for Async Choreographed Demo */
+    function wait(ms, token) {
+      return new Promise(resolve => {
+        const start = performance.now();
+        function check() {
+          if (token !== runToken) { resolve(false); return; }
+          if (!isPlaying) {
+            setTimeout(check, 120);
+            return;
+          }
+          if (performance.now() - start >= ms) { resolve(true); return; }
+          setTimeout(check, 40);
+        }
+        check();
+      });
+    }
 
-  const cScale = 1 / Math.pow(z, 0.55);
-  $('cursorScaleWrap').style.transform = `scale(${cScale.toFixed(3)})`;
-}
+    function getDoc() {
+      return $('demoFrame').contentDocument;
+    }
 
-function resetCamera(instant = false) {
-  setCamera(1, null, null, instant);
-}
+    function getWin() {
+      return $('demoFrame').contentWindow;
+    }
 
-/* Helper Utilities for Async Choreographed Demo */
-function wait(ms, token) {
-  return new Promise(resolve => {
-    const start = performance.now();
-    function check() {
-      if (token !== runToken) { resolve(false); return; }
-      if (!isPlaying) {
-        setTimeout(check, 120);
+    function showScrollPill(text) {
+      $('scrollPillText').textContent = text || 'Menggulir halaman ↕';
+      $('scrollPill').classList.add('show');
+    }
+
+    function hideScrollPill() {
+      $('scrollPill').classList.remove('show');
+    }
+
+    /* Smooth Eased Scroll Inside Iframe Window or Scrollable Container */
+    async function smoothScrollContainer(container, targetTop, label, token) {
+      if (token !== runToken) return;
+      const isWin = container === getWin();
+      const startTop = isWin ? container.scrollY : container.scrollTop;
+      const delta = targetTop - startTop;
+      if (Math.abs(delta) < 12) return;
+
+      showScrollPill(label || (delta > 0 ? 'Menggulir ke bawah ↕' : 'Menggulir ke atas ↕'));
+      const dur = 680;
+      const startTime = performance.now();
+
+      await new Promise(resolve => {
+        function step(now) {
+          if (token !== runToken) { resolve(); return; }
+          const t = Math.min(1, (now - startTime) / dur);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const val = startTop + delta * eased;
+          if (isWin) container.scrollTo(0, val);
+          else container.scrollTop = val;
+          if (t < 1) requestAnimationFrame(step);
+          else resolve();
+        }
+        requestAnimationFrame(step);
+      });
+
+      await wait(240, token);
+      hideScrollPill();
+    }
+
+    /* Pixel-Precise DOM Element Locator + Auto Scroll + Camera Focus */
+    async function moveToElement(selectorOrEl, opts = {}, token) {
+      if (token !== runToken) return null;
+      const doc = getDoc();
+      const win = getWin();
+      const el = typeof selectorOrEl === 'string' ? doc.querySelector(selectorOrEl) : selectorOrEl;
+      if (!el) return null;
+
+      const inDialog = Boolean(el.closest('dialog'));
+      if (!inDialog) {
+        const r0 = el.getBoundingClientRect();
+        const vh = win.innerHeight || 560;
+        if (r0.top < 36 || r0.bottom > vh - 115) {
+          const desiredY = Math.max(0, win.scrollY + r0.top - vh * 0.34);
+          await smoothScrollContainer(win, desiredY, opts.scrollLabel || 'Menggulir ke area target ↕', token);
+        }
+      } else {
+        const dlgBody = doc.getElementById('dlgBody');
+        if (dlgBody) {
+          const dr = dlgBody.getBoundingClientRect();
+          const er = el.getBoundingClientRect();
+          if (er.top < dr.top + 12 || er.bottom > dr.bottom - 12) {
+            const desiredTop = Math.max(0, dlgBody.scrollTop + (er.top - dr.top) - dr.height * 0.35);
+            await smoothScrollContainer(dlgBody, desiredTop, opts.scrollLabel || 'Menggulir isi dialog ↕', token);
+          }
+        }
+      }
+
+      if (token !== runToken) return null;
+      const rect = el.getBoundingClientRect();
+      const x = rect.left + rect.width * (opts.ox ?? 0.5);
+      const y = rect.top + rect.height * (opts.oy ?? 0.5);
+
+      const cur = $('virtualCursor');
+      cur.classList.remove('tracing');
+      cur.style.left = x.toFixed(1) + 'px';
+      cur.style.top = y.toFixed(1) + 'px';
+
+      if (opts.zoom) {
+        setCamera(opts.zoom, x, y);
+      }
+
+      await wait(opts.moveWait ?? 640, token);
+      return { el, x, y, rect };
+    }
+
+    /* Click Target with Ripple, Highlight Ring, Popup Badge, Sound & Real Click */
+    async function clickElement(selectorOrEl, popupLabel, opts = {}, token) {
+      const hit = await moveToElement(selectorOrEl, opts, token);
+      if (!hit || token !== runToken) return null;
+
+      const cur = $('virtualCursor');
+      $('clickPopup').textContent = popupLabel || 'Klik';
+      cur.classList.remove('clicking', 'show-popup');
+      void cur.offsetWidth;
+      cur.classList.add('clicking', 'show-popup');
+      hit.el.classList.add('demo-hl-ring');
+      playClickSound();
+
+      await wait(160, token);
+      if (token !== runToken) return null;
+
+      if (!opts.skipNativeClick) {
+        if (hit.el.type === 'checkbox') {
+          hit.el.checked = true;
+          hit.el.dispatchEvent(new Event('change', { bubbles: true }));
+        } else {
+          hit.el.click();
+        }
+      }
+
+      await wait(440, token);
+      cur.classList.remove('clicking');
+      hit.el.classList.remove('demo-hl-ring');
+      await wait(320, token);
+      cur.classList.remove('show-popup');
+      return hit;
+    }
+
+    /* Hover Target with Floating Badge & Highlight */
+    async function hoverElement(selectorOrEl, popupLabel, opts = {}, token) {
+      const hit = await moveToElement(selectorOrEl, opts, token);
+      if (!hit || token !== runToken) return null;
+      const cur = $('virtualCursor');
+      $('clickPopup').textContent = popupLabel || 'Sorot';
+      cur.classList.add('show-popup');
+      if (opts.onHover) opts.onHover(hit.el);
+      await wait(opts.hold ?? 1100, token);
+      cur.classList.remove('show-popup');
+      return hit;
+    }
+
+    /* Realistic Character-by-Character Typing */
+    async function typeIntoElement(selector, text, popupLabel, opts = {}, token) {
+      const hit = await clickElement(selector, popupLabel, { ...opts, skipNativeClick: true }, token);
+      if (!hit || token !== runToken) return;
+      hit.el.focus();
+      hit.el.value = '';
+      for (let i = 0; i < text.length; i++) {
+        if (token !== runToken) return;
+        hit.el.value += text[i];
+        hit.el.dispatchEvent(new Event('input', { bubbles: true }));
+        await wait(opts.charDelay ?? 58, token);
+      }
+    }
+
+    /* Animated Cursive Signature Tracing with Virtual Cursor */
+    async function traceDemoSignature(token) {
+      const doc = getDoc();
+      const win = getWin();
+      const canvas = doc.getElementById('sigPad');
+      if (!canvas) return;
+
+      const hit = await moveToElement(canvas, { zoom: 1.48, ox: 0.18, oy: 0.65 }, token);
+      if (!hit || token !== runToken) return;
+
+      const ctx = canvas.getContext('2d');
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#131B2B';
+      win.__demoApi.setSigHasStroke(true);
+
+      const pts = [
+        [0.16, 0.66], [0.21, 0.30], [0.25, 0.72], [0.29, 0.42],
+        [0.34, 0.68], [0.40, 0.48], [0.46, 0.66], [0.53, 0.36],
+        [0.57, 0.68], [0.64, 0.52], [0.72, 0.56], [0.82, 0.46]
+      ];
+
+      const rect = canvas.getBoundingClientRect();
+      const cur = $('virtualCursor');
+      $('clickPopup').textContent = 'Menandatangani Layar ✍️';
+      cur.classList.add('show-popup', 'tracing');
+
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0] * canvas.width, pts[0][1] * canvas.height);
+
+      for (let i = 1; i < pts.length; i++) {
+        if (token !== runToken) break;
+        const [nx, ny] = pts[i];
+        ctx.lineTo(nx * canvas.width, ny * canvas.height);
+        ctx.stroke();
+
+        cur.style.left = (rect.left + nx * rect.width).toFixed(1) + 'px';
+        cur.style.top = (rect.top + ny * rect.height).toFixed(1) + 'px';
+        await wait(78, token);
+      }
+
+      cur.classList.remove('tracing', 'show-popup');
+    }
+
+    /* ============================================================================
+       PART 4: DETERMINISTIC BASELINE STATE RECONSTRUCTION FOR ANY CHAPTER JUMP
+       ============================================================================ */
+    function prepareBaselineForScene(idx) {
+      const win = getWin();
+      if (!win || !win.__demoApi) return;
+      const api = win.__demoApi;
+      api.resetAll();
+      hideScrollPill();
+
+      if (idx === 0) {
         return;
       }
-      if (performance.now() - start >= ms) { resolve(true); return; }
-      setTimeout(check, 40);
+
+      api.quickLogin('kasir1');
+      if (idx === 1) return;
+
+      win.simulatePosPull();
+      win.simulatePosPull();
+      if (idx === 2) return;
+
+      win.ingestPosOrder({
+        posId: 'POS-ITB-261129-099',
+        customer: 'CV Mandiri Konstruksi',
+        phone: '0812-3344-5566',
+        address: 'Jl. Veteran No. 18, Delanggu, Klaten',
+        paymentStatus: 'Lunas',
+        items: [
+          { sku: 'BES-010', name: 'Besi Beton Ø10mm', unit: 'Batang', qty: 30 },
+          { sku: 'SMN-040', name: 'Semen 40 kg', unit: 'Sak', qty: 20 }
+        ]
+      });
+      const st = api.getState();
+      const klatenOrder = st.orders.find(o => o.customer.includes('Bangun Jaya')) || st.orders[0];
+      if (klatenOrder) win.selectOrder(klatenOrder.posId);
+      win.render();
+      if (idx <= 7) return;
+
+      win.logout();
+      api.quickLogin('gudang1');
+      if (idx === 8) return;
+
+      const targetOrder = api.getState().orders.find(o => o.customer.includes('Bangun Jaya')) || api.getState().orders[0];
+      if (idx === 9) {
+        win.openWarehouseVerify(targetOrder.posId);
+        const doc = getDoc();
+        targetOrder.items.forEach((_, i) => {
+          const cb = doc.getElementById('chk_' + i);
+          if (cb) cb.checked = true;
+        });
+        const note = doc.getElementById('whGeneralNote');
+        if (note) note.value = 'Barang lengkap, siap di area muat';
+        return;
+      }
+
+      win.openWarehouseVerify(targetOrder.posId);
+      const doc = getDoc();
+      targetOrder.items.forEach((_, i) => {
+        const cb = doc.getElementById('chk_' + i);
+        if (cb) cb.checked = true;
+      });
+      const note = doc.getElementById('whGeneralNote');
+      if (note) note.value = 'Barang lengkap, siap di area muat';
+      win.submitWarehouse(targetOrder.posId, 'Siap Dikirim');
+      if (idx === 10) return;
+
+      win.logout();
+      api.quickLogin('sopir1');
+      win.driverDepart(targetOrder.posId);
+      if (idx === 11) return;
+
+      targetOrder.receiverName = 'Pak Budi Santoso (Mandor)';
+      targetOrder.driverNote = 'Material lengkap diterima di proyek';
+      targetOrder.signatureData = api.drawDemoSignatureDirect();
+      targetOrder.status = 'Terkirim';
+      targetOrder.logs.unshift({
+        time: 'Baru saja',
+        actor: 'Dedi (Armada B 9281)',
+        role: 'Sopir',
+        action: 'Terkirim',
+        note: 'Diterima oleh Pak Budi Santoso (Mandor) · Material lengkap diterima di proyek'
+      });
+      win.render();
     }
-    check();
-  });
-}
 
-function getDoc() {
-  return $('demoFrame').contentDocument;
-}
+    /* ============================================================================
+       PART 5: CHOREOGRAPHED ACTIONS FOR EACH OF THE 13 SCENES
+       ============================================================================ */
+    async function runSceneActions(idx, token) {
+      const doc = getDoc();
+      const win = getWin();
 
-function getWin() {
-  return $('demoFrame').contentWindow;
-}
+      // --- Scene 0: Pembukaan & Login Kasir (19.9s) ---
+      if (idx === 0) {
+        await hoverElement('#loginWall .brand', 'BangunDO · ITB POS', { zoom: 1.22, hold: 2400 }, token);
+        await wait(1000, token);
+        await hoverElement('#loginForm', 'Segregation of Duties', { zoom: 1.24, hold: 2600 }, token);
+        await wait(1200, token);
+        await hoverElement('#demoAccountBox', 'Akun Kasir · Gudang · Sopir', { zoom: 1.34, hold: 3200 }, token);
+        await wait(1400, token);
+        // Baru mulai login di akhir adegan saat VO bilang "Kita mulai dulu dengan masuk sebagai Kasir"
+        await typeIntoElement('#loginUser', 'kasir1', 'Ketik · kasir1', { zoom: 1.48, charDelay: 60 }, token);
+        await typeIntoElement('#loginPass', '1234', 'Ketik · Password', { zoom: 1.48, charDelay: 60 }, token);
+        await clickElement('#loginSubmitBtn', 'Klik · Masuk Kasir', { zoom: 1.42 }, token);
+        resetCamera(false);
+      }
 
-function showScrollPill(text) {
-  $('scrollPillText').textContent = text || 'Menggulir halaman ↕';
-  $('scrollPill').classList.add('show');
-}
+      // --- Scene 1: Dashboard & Tarik ITB POS (14.8s) ---
+      else if (idx === 1) {
+        await wait(800, token);
+        await hoverElement('#spotCard', 'Dashboard Kasir', { zoom: 1.15, hold: 1200 }, token);
+        await wait(600, token);
+        await clickElement('#btnPullPos', 'Klik · Tarik ITB POS #1', { zoom: 1.48 }, token);
+        await wait(1200, token);
+        await clickElement('#btnPullPos', 'Klik · Tarik ITB POS #2', { zoom: 1.42 }, token);
+        await wait(1000, token);
+        await hoverElement('.do-chip.active', 'Antrean Masuk Otomatis', { zoom: 1.35, hold: 1400 }, token);
+        resetCamera(false);
+      }
 
-function hideScrollPill() {
-  $('scrollPill').classList.remove('show');
-}
+      // --- Scene 2: Impor JSON (14.9s) ---
+      else if (idx === 2) {
+        await clickElement('#btnImportJson', 'Klik · Impor JSON POS', { zoom: 1.45 }, token);
+        await wait(800, token);
+        await hoverElement('#posJsonInput', 'Payload Webhook ITB POS', { zoom: 1.32, hold: 2000 }, token);
+        await wait(500, token);
+        await clickElement('#btnSubmitPosJson', 'Klik · Terbitkan Antrean DO', { zoom: 1.45 }, token);
+        await wait(1000, token);
+        await hoverElement('#doStrip', 'Daftar Antrean Terbarui', { zoom: 1.2, hold: 1500 }, token);
+        resetCamera(false);
+      }
 
-/* Smooth Eased Scroll Inside Iframe Window or Scrollable Container */
-async function smoothScrollContainer(container, targetTop, label, token) {
-  if (token !== runToken) return;
-  const isWin = container === getWin();
-  const startTop = isWin ? container.scrollY : container.scrollTop;
-  const delta = targetTop - startTop;
-  if (Math.abs(delta) < 12) return;
+      // --- Scene 3: Spotlight Operasional (11.3s) ---
+      else if (idx === 3) {
+        await hoverElement('#spotCard', 'Kartu Spotlight DO Aktif', { zoom: 1.3, hold: 1800 }, token);
+        const routeTrack = doc.querySelector('.route-track');
+        if (routeTrack) {
+          await hoverElement(routeTrack, 'Progress Pengiriman', { zoom: 1.45, hold: 1800 }, token);
+        }
+        const chips = doc.querySelectorAll('.do-chip');
+        if (chips[1]) {
+          await clickElement(chips[1], 'Pilih DO Lain', { zoom: 1.36 }, token);
+          await wait(700, token);
+        }
+        if (chips[0]) {
+          await clickElement(chips[0], 'Kembali ke DO #1', { zoom: 1.36 }, token);
+        }
+        resetCamera(false);
+      }
 
-  showScrollPill(label || (delta > 0 ? 'Menggulir ke bawah ↕' : 'Menggulir ke atas ↕'));
-  const dur = 680;
-  const startTime = performance.now();
+      // --- Scene 4: Grafik & Peta Distribusi (12.2s) ---
+      else if (idx === 4) {
+        await hoverElement('#chartCard', 'Grafik Tren 7 Hari', { zoom: 1.25, hold: 2200 }, token);
+        await wait(500, token);
+        await hoverElement('#doChart', 'Volume Harian Pengiriman', { zoom: 1.4, hold: 1800 }, token);
+        await wait(400, token);
+        await hoverElement('#mapCard', 'Peta Distribusi Klaten', { zoom: 1.25, hold: 2000 }, token);
+        const mapPoly = doc.querySelector('.map-poly');
+        if (mapPoly) {
+          await hoverElement(mapPoly, 'Wilayah Pengiriman', { zoom: 1.45, hold: 1200 }, token);
+        }
+        resetCamera(false);
+      }
 
-  await new Promise(resolve => {
-    function step(now) {
-      if (token !== runToken) { resolve(); return; }
-      const t = Math.min(1, (now - startTime) / dur);
-      const eased = 1 - Math.pow(1 - t, 3);
-      const val = startTop + delta * eased;
-      if (isWin) container.scrollTo(0, val);
-      else container.scrollTop = val;
-      if (t < 1) requestAnimationFrame(step);
-      else resolve();
-    }
-    requestAnimationFrame(step);
-  });
+      // --- Scene 5: Tabel DO & Filter (22.8s) ---
+      else if (idx === 5) {
+        await hoverElement('#ordersCard', 'Tabel Delivery Orders', { zoom: 1.15, hold: 1500 }, token);
+        const filterBtns = doc.querySelectorAll('button[data-filter]');
+        for (let i = 1; i < Math.min(4, filterBtns.length); i++) {
+          if (token !== runToken) return;
+          await clickElement(filterBtns[i], filterBtns[i].textContent.trim(), { zoom: 1.32 }, token);
+          await wait(900, token);
+        }
+        if (filterBtns[0]) {
+          await clickElement(filterBtns[0], 'Semua Status', { zoom: 1.32 }, token);
+          await wait(600, token);
+        }
+        const searchInput = doc.querySelector('.orders-card input.grow, #ordersCard input.grow, .tools input');
+        if (searchInput) {
+          await clickElement(searchInput, 'Kolom Pencarian Cepat', { zoom: 1.38 }, token);
+          await wait(300, token);
+          searchInput.focus();
+          searchInput.value = '';
+          const searchText = 'Klaten';
+          for (let c = 0; c < searchText.length; c++) {
+            if (token !== runToken) return;
+            searchInput.value += searchText[c];
+            searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+            await wait(80, token);
+          }
+          await wait(1200, token);
+          searchInput.value = '';
+          searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        resetCamera(false);
+      }
 
-  await wait(240, token);
-  hideScrollPill();
-}
+      // --- Scene 6: Detail DO & Cetak Terkunci (29.0s) ---
+      else if (idx === 6) {
+        const detBtn = doc.querySelector('button[data-action="detail"]');
+        await clickElement(detBtn, 'Buka Detail Antrean DO', { zoom: 1.42 }, token);
+        await wait(1500, token);
+        const gridBoxes = doc.querySelectorAll('#dlgBody .box');
+        if (gridBoxes[0]) {
+          await hoverElement(gridBoxes[0], 'Info Pelanggan & Faktur', { zoom: 1.35, hold: 2000 }, token);
+        }
+        if (gridBoxes[1]) {
+          await hoverElement(gridBoxes[1], 'Alamat Tujuan', { zoom: 1.35, hold: 1800 }, token);
+        }
+        const dlgBody = doc.getElementById('dlgBody');
+        if (dlgBody) {
+          await smoothScrollContainer(dlgBody, 200, 'Menggulir ke Daftar Material ↕', token);
+          await wait(1200, token);
+        }
+        const tbl = doc.querySelector('#dlgBody table');
+        if (tbl) {
+          await hoverElement(tbl, 'Daftar Material per SKU', { zoom: 1.3, hold: 2200 }, token);
+        }
+        await wait(600, token);
+        const printBtn = doc.getElementById('btnPrintDo');
+        const printHint = printBtn || doc.querySelector('#dlgBody .muted');
+        if (printHint) {
+          await hoverElement(printHint, 'Cetak DO Terkunci', { zoom: 1.45, hold: 2000 }, token);
+        }
+        await wait(500, token);
+        if (dlgBody) {
+          await smoothScrollContainer(dlgBody, dlgBody.scrollHeight, 'Menggulir ke Log Aktivitas ↕', token);
+          await wait(1200, token);
+        }
+        const auditLog = doc.getElementById('detailAuditLog');
+        if (auditLog) {
+          await hoverElement(auditLog, 'Riwayat Aktivitas', { zoom: 1.3, hold: 1800 }, token);
+        }
+        await clickElement('#dlgCloseBtn', 'Tutup Detail', { zoom: 1.3 }, token);
+        resetCamera(false);
+      }
 
-/* Pixel-Precise DOM Element Locator + Auto Scroll + Camera Focus */
-async function moveToElement(selectorOrEl, opts = {}, token) {
-  if (token !== runToken) return null;
-  const doc = getDoc();
-  const win = getWin();
-  const el = typeof selectorOrEl === 'string' ? doc.querySelector(selectorOrEl) : selectorOrEl;
-  if (!el) return null;
+      // --- Scene 7: Pindah ke Petugas Gudang (7.8s) ---
+      else if (idx === 7) {
+        await clickElement('#btnLogout', 'Klik · Keluar Kasir', { zoom: 1.52 }, token);
+        await wait(400, token);
+        await typeIntoElement('#loginUser', 'gudang1', 'Ketik · gudang1', { zoom: 1.46, charDelay: 45 }, token);
+        await typeIntoElement('#loginPass', '1234', 'Ketik · Password', { zoom: 1.46, charDelay: 45 }, token);
+        await clickElement('#loginSubmitBtn', 'Masuk · Petugas Gudang', { zoom: 1.42 }, token);
+        resetCamera(false);
+      }
 
-  const inDialog = Boolean(el.closest('dialog'));
-  if (!inDialog) {
-    const r0 = el.getBoundingClientRect();
-    const vh = win.innerHeight || 560;
-    if (r0.top < 36 || r0.bottom > vh - 115) {
-      const desiredY = Math.max(0, win.scrollY + r0.top - vh * 0.34);
-      await smoothScrollContainer(win, desiredY, opts.scrollLabel || 'Menggulir ke area target ↕', token);
-    }
-  } else {
-    const dlgBody = doc.getElementById('dlgBody');
-    if (dlgBody) {
-      const dr = dlgBody.getBoundingClientRect();
-      const er = el.getBoundingClientRect();
-      if (er.top < dr.top + 12 || er.bottom > dr.bottom - 12) {
-        const desiredTop = Math.max(0, dlgBody.scrollTop + (er.top - dr.top) - dr.height * 0.35);
-        await smoothScrollContainer(dlgBody, desiredTop, opts.scrollLabel || 'Menggulir isi dialog ↕', token);
+      // --- Scene 8: Checker SKU Gudang (9.2s) ---
+      else if (idx === 8) {
+        const verifyBtn = doc.querySelector('button[data-action="verify"]');
+        await clickElement(verifyBtn, 'Klik · Cek Gudang', { zoom: 1.45 }, token);
+        await wait(600, token);
+        await clickElement('#chk_0', 'Centang · SKU #1', { zoom: 1.56 }, token);
+        await wait(400, token);
+        await clickElement('#chk_1', 'Centang · SKU #2', { zoom: 1.56 }, token);
+        await wait(400, token);
+        await typeIntoElement('#whGeneralNote', 'Barang lengkap, siap di area muat', 'Ketik Catatan Gudang', { zoom: 1.42, charDelay: 30 }, token);
+      }
+
+      // --- Scene 9: Terbitkan No. DO (15.0s) ---
+      else if (idx === 9) {
+        await wait(800, token);
+        const chk0 = doc.getElementById('chk_0');
+        if (chk0) await hoverElement(chk0, 'SKU #1 Terverifikasi ✓', { zoom: 1.5, hold: 1200 }, token);
+        const chk1 = doc.getElementById('chk_1');
+        if (chk1) await hoverElement(chk1, 'SKU #2 Terverifikasi ✓', { zoom: 1.5, hold: 1200 }, token);
+        await wait(600, token);
+        await clickElement('#btnPassWarehouse', 'Lolos Cek & Terbitkan DO', { zoom: 1.52 }, token);
+        await wait(1500, token);
+        const doChip = doc.querySelector('.do-chip.active');
+        if (doChip) {
+          await hoverElement(doChip, 'No. DO Resmi Terbit!', { zoom: 1.4, hold: 2000 }, token);
+        }
+        resetCamera(false);
+      }
+
+      // --- Scene 10: Sopir Kirim Armada (18.2s) ---
+      else if (idx === 10) {
+        await clickElement('#btnLogout', 'Klik · Ganti ke Sopir', { zoom: 1.5 }, token);
+        await wait(500, token);
+        await typeIntoElement('#loginUser', 'sopir1', 'Ketik · sopir1', { zoom: 1.46, charDelay: 50 }, token);
+        await typeIntoElement('#loginPass', '1234', 'Ketik · Password', { zoom: 1.46, charDelay: 50 }, token);
+        await clickElement('#loginSubmitBtn', 'Masuk · Sopir Armada', { zoom: 1.42 }, token);
+        await wait(1000, token);
+        const doChip = doc.querySelector('.do-chip');
+        if (doChip) {
+          await hoverElement(doChip, 'DO Siap Dikirim', { zoom: 1.35, hold: 1800 }, token);
+        }
+        await wait(600, token);
+        const departBtn = doc.querySelector('button[data-action="depart"]');
+        if (departBtn) {
+          await clickElement(departBtn, 'Klik · Kirim Armada', { zoom: 1.48 }, token);
+          await wait(1000, token);
+        }
+        resetCamera(false);
+      }
+
+      // --- Scene 11: Serah Terima & TTD Digital (23.2s) ---
+      else if (idx === 11) {
+        const hoBtn = doc.querySelector('button[data-action="handover"]');
+        await clickElement(hoBtn, 'Klik · Serah Terima', { zoom: 1.48 }, token);
+        await wait(800, token);
+        await typeIntoElement('#recvName', 'Pak Budi Santoso (Mandor)', 'Ketik Nama Penerima', { zoom: 1.44, charDelay: 50 }, token);
+        await wait(500, token);
+        await typeIntoElement('#recvNote', 'Material lengkap diterima di proyek', 'Ketik Catatan Serah Terima', { zoom: 1.42, charDelay: 40 }, token);
+        await wait(600, token);
+        await traceDemoSignature(token);
+        await wait(800, token);
+        await clickElement('#btnConfirmHandover', 'Konfirmasi Terkirim ✓', { zoom: 1.48 }, token);
+        await wait(1200, token);
+        resetCamera(false);
+      }
+
+      // --- Scene 12: Bukti DO & Audit Trail (18.9s) ---
+      else if (idx === 12) {
+        const detBtn = doc.querySelector('button[data-action="detail"]');
+        await clickElement(detBtn, 'Buka Bukti DO & Log', { zoom: 1.45 }, token);
+        await wait(1200, token);
+        const dlgBody = doc.getElementById('dlgBody');
+        if (dlgBody) {
+          await smoothScrollContainer(dlgBody, 300, 'Menggulir ke TTD ↕', token);
+          await wait(800, token);
+        }
+        const sigBox = doc.getElementById('detailSigBox');
+        if (sigBox) {
+          await hoverElement(sigBox, 'Tanda Tangan Tersimpan', { zoom: 1.46, hold: 2000 }, token);
+        }
+        await wait(500, token);
+        await hoverElement('#btnPrintDo', 'Cetak / Unduh Bukti DO', { zoom: 1.48, hold: 2000 }, token);
+        await wait(500, token);
+        if (dlgBody) {
+          await smoothScrollContainer(dlgBody, dlgBody.scrollHeight, 'Menggulir ke Audit Trail ↕', token);
+          await wait(800, token);
+        }
+        const auditLog = doc.getElementById('detailAuditLog');
+        if (auditLog) {
+          await hoverElement(auditLog, 'Riwayat Lengkap Tercatat', { zoom: 1.3, hold: 2200 }, token);
+        }
+        resetCamera(false);
       }
     }
-  }
 
-  if (token !== runToken) return null;
-  const rect = el.getBoundingClientRect();
-  const x = rect.left + rect.width * (opts.ox ?? 0.5);
-  const y = rect.top + rect.height * (opts.oy ?? 0.5);
-
-  const cur = $('virtualCursor');
-  cur.classList.remove('tracing');
-  cur.style.left = x.toFixed(1) + 'px';
-  cur.style.top = y.toFixed(1) + 'px';
-
-  if (opts.zoom) {
-    setCamera(opts.zoom, x, y);
-  }
-
-  await wait(opts.moveWait ?? 640, token);
-  return { el, x, y, rect };
-}
-
-/* Click Target with Ripple, Highlight Ring, Popup Badge, Sound & Real Click */
-async function clickElement(selectorOrEl, popupLabel, opts = {}, token) {
-  const hit = await moveToElement(selectorOrEl, opts, token);
-  if (!hit || token !== runToken) return null;
-
-  const cur = $('virtualCursor');
-  $('clickPopup').textContent = popupLabel || 'Klik';
-  cur.classList.remove('clicking', 'show-popup');
-  void cur.offsetWidth;
-  cur.classList.add('clicking', 'show-popup');
-  hit.el.classList.add('demo-hl-ring');
-  playClickSound();
-
-  await wait(160, token);
-  if (token !== runToken) return null;
-
-  if (!opts.skipNativeClick) {
-    if (hit.el.type === 'checkbox') {
-      hit.el.checked = true;
-      hit.el.dispatchEvent(new Event('change', { bubbles: true }));
-    } else {
-      hit.el.click();
+    /* ============================================================================
+       PART 6: PLAYBACK CONTROLLER, CHAPTERS & TIMELINE UI
+       ============================================================================ */
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
-  }
 
-  await wait(440, token);
-  cur.classList.remove('clicking');
-  hit.el.classList.remove('demo-hl-ring');
-  await wait(320, token);
-  cur.classList.remove('show-popup');
-  return hit;
-}
-
-/* Hover Target with Floating Badge & Highlight */
-async function hoverElement(selectorOrEl, popupLabel, opts = {}, token) {
-  const hit = await moveToElement(selectorOrEl, opts, token);
-  if (!hit || token !== runToken) return null;
-  const cur = $('virtualCursor');
-  $('clickPopup').textContent = popupLabel || 'Sorot';
-  cur.classList.add('show-popup');
-  if (opts.onHover) opts.onHover(hit.el);
-  await wait(opts.hold ?? 1100, token);
-  cur.classList.remove('show-popup');
-  return hit;
-}
-
-/* Realistic Character-by-Character Typing */
-async function typeIntoElement(selector, text, popupLabel, opts = {}, token) {
-  const hit = await clickElement(selector, popupLabel, { ...opts, skipNativeClick: true }, token);
-  if (!hit || token !== runToken) return;
-  hit.el.focus();
-  hit.el.value = '';
-  for (let i = 0; i < text.length; i++) {
-    if (token !== runToken) return;
-    hit.el.value += text[i];
-    hit.el.dispatchEvent(new Event('input', { bubbles: true }));
-    await wait(opts.charDelay ?? 58, token);
-  }
-}
-
-/* Animated Cursive Signature Tracing with Virtual Cursor */
-async function traceDemoSignature(token) {
-  const doc = getDoc();
-  const win = getWin();
-  const canvas = doc.getElementById('sigPad');
-  if (!canvas) return;
-
-  const hit = await moveToElement(canvas, { zoom: 1.48, ox: 0.18, oy: 0.65 }, token);
-  if (!hit || token !== runToken) return;
-
-  const ctx = canvas.getContext('2d');
-  ctx.lineWidth = 2.6;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  ctx.strokeStyle = '#131B2B';
-  win.__demoApi.setSigHasStroke(true);
-
-  const pts = [
-    [0.16, 0.66], [0.21, 0.30], [0.25, 0.72], [0.29, 0.42],
-    [0.34, 0.68], [0.40, 0.48], [0.46, 0.66], [0.53, 0.36],
-    [0.57, 0.68], [0.64, 0.52], [0.72, 0.56], [0.82, 0.46]
-  ];
-
-  const rect = canvas.getBoundingClientRect();
-  const cur = $('virtualCursor');
-  $('clickPopup').textContent = 'Menandatangani Layar ✍️';
-  cur.classList.add('show-popup', 'tracing');
-
-  ctx.beginPath();
-  ctx.moveTo(pts[0][0] * canvas.width, pts[0][1] * canvas.height);
-
-  for (let i = 1; i < pts.length; i++) {
-    if (token !== runToken) break;
-    const [nx, ny] = pts[i];
-    ctx.lineTo(nx * canvas.width, ny * canvas.height);
-    ctx.stroke();
-
-    cur.style.left = (rect.left + nx * rect.width).toFixed(1) + 'px';
-    cur.style.top = (rect.top + ny * rect.height).toFixed(1) + 'px';
-    await wait(78, token);
-  }
-
-  cur.classList.remove('tracing', 'show-popup');
-}
-
-/* ============================================================================
-   PART 4: DETERMINISTIC BASELINE STATE RECONSTRUCTION FOR ANY CHAPTER JUMP
-   ============================================================================ */
-function prepareBaselineForScene(idx) {
-  const win = getWin();
-  if (!win || !win.__demoApi) return;
-  const api = win.__demoApi;
-  api.resetAll();
-  hideScrollPill();
-
-  if (idx === 0) {
-    return;
-  }
-
-  api.quickLogin('kasir1');
-  if (idx === 1) return;
-
-  win.simulatePosPull();
-  win.simulatePosPull();
-  if (idx === 2) return;
-
-  win.ingestPosOrder({
-    posId: 'POS-ITB-261129-099',
-    customer: 'CV Mandiri Konstruksi',
-    phone: '0812-3344-5566',
-    address: 'Jl. Veteran No. 18, Delanggu, Klaten',
-    paymentStatus: 'Lunas',
-    items: [
-      { sku: 'BES-010', name: 'Besi Beton Ø10mm', unit: 'Batang', qty: 30 },
-      { sku: 'SMN-040', name: 'Semen 40 kg', unit: 'Sak', qty: 20 }
-    ]
-  });
-  const st = api.getState();
-  const klatenOrder = st.orders.find(o => o.customer.includes('Bangun Jaya')) || st.orders[0];
-  if (klatenOrder) win.selectOrder(klatenOrder.posId);
-  win.render();
-  if (idx <= 7) return;
-
-  win.logout();
-  api.quickLogin('gudang1');
-  if (idx === 8) return;
-
-  const targetOrder = api.getState().orders.find(o => o.customer.includes('Bangun Jaya')) || api.getState().orders[0];
-  if (idx === 9) {
-    win.openWarehouseVerify(targetOrder.posId);
-    const doc = getDoc();
-    targetOrder.items.forEach((_, i) => {
-      const cb = doc.getElementById('chk_' + i);
-      if (cb) cb.checked = true;
-    });
-    const note = doc.getElementById('whGeneralNote');
-    if (note) note.value = 'Barang lengkap, siap di area muat';
-    return;
-  }
-
-  win.openWarehouseVerify(targetOrder.posId);
-  const doc = getDoc();
-  targetOrder.items.forEach((_, i) => {
-    const cb = doc.getElementById('chk_' + i);
-    if (cb) cb.checked = true;
-  });
-  const note = doc.getElementById('whGeneralNote');
-  if (note) note.value = 'Barang lengkap, siap di area muat';
-  win.submitWarehouse(targetOrder.posId, 'Siap Dikirim');
-  if (idx === 10) return;
-
-  win.logout();
-  api.quickLogin('sopir1');
-  win.driverDepart(targetOrder.posId);
-  if (idx === 11) return;
-
-  targetOrder.receiverName = 'Pak Budi Santoso (Mandor)';
-  targetOrder.driverNote = 'Material lengkap diterima di proyek';
-  targetOrder.signatureData = api.drawDemoSignatureDirect();
-  targetOrder.status = 'Terkirim';
-  targetOrder.logs.unshift({
-    time: 'Baru saja',
-    actor: 'Dedi (Armada B 9281)',
-    role: 'Sopir',
-    action: 'Terkirim',
-    note: 'Diterima oleh Pak Budi Santoso (Mandor) · Material lengkap diterima di proyek'
-  });
-  win.render();
-}
-
-/* ============================================================================
-   PART 5: CHOREOGRAPHED ACTIONS FOR EACH OF THE 13 SCENES
-   ============================================================================ */
-async function runSceneActions(idx, token) {
-  const doc = getDoc();
-  const win = getWin();
-
-  // --- Scene 0: Pembukaan & Login Kasir (19.9s) ---
-  if (idx === 0) {
-    await hoverElement('#loginWall .brand', 'BangunDO · ITB POS', { zoom: 1.22, hold: 2400 }, token);
-    await wait(1000, token);
-    await hoverElement('#loginForm', 'Segregation of Duties', { zoom: 1.24, hold: 2600 }, token);
-    await wait(1200, token);
-    await hoverElement('#demoAccountBox', 'Akun Kasir · Gudang · Sopir', { zoom: 1.34, hold: 3200 }, token);
-    await wait(1400, token);
-    // Baru mulai login di akhir adegan saat VO bilang "Kita mulai dulu dengan masuk sebagai Kasir"
-    await typeIntoElement('#loginUser', 'kasir1', 'Ketik · kasir1', { zoom: 1.48, charDelay: 60 }, token);
-    await typeIntoElement('#loginPass', '1234', 'Ketik · Password', { zoom: 1.48, charDelay: 60 }, token);
-    await clickElement('#loginSubmitBtn', 'Klik · Masuk Kasir', { zoom: 1.42 }, token);
-    resetCamera(false);
-  }
-
-  // --- Scene 1: Dashboard & Tarik ITB POS (14.8s) ---
-  else if (idx === 1) {
-    await wait(800, token);
-    await hoverElement('#spotCard', 'Dashboard Kasir', { zoom: 1.15, hold: 1200 }, token);
-    await wait(600, token);
-    await clickElement('#btnPullPos', 'Klik · Tarik ITB POS #1', { zoom: 1.48 }, token);
-    await wait(1200, token);
-    await clickElement('#btnPullPos', 'Klik · Tarik ITB POS #2', { zoom: 1.42 }, token);
-    await wait(1000, token);
-    await hoverElement('.do-chip.active', 'Antrean Masuk Otomatis', { zoom: 1.35, hold: 1400 }, token);
-    resetCamera(false);
-  }
-
-  // --- Scene 2: Impor JSON (14.9s) ---
-  else if (idx === 2) {
-    await clickElement('#btnImportJson', 'Klik · Impor JSON POS', { zoom: 1.45 }, token);
-    await wait(800, token);
-    await hoverElement('#posJsonInput', 'Payload Webhook ITB POS', { zoom: 1.32, hold: 2000 }, token);
-    await wait(500, token);
-    await clickElement('#btnSubmitPosJson', 'Klik · Terbitkan Antrean DO', { zoom: 1.45 }, token);
-    await wait(1000, token);
-    await hoverElement('#doStrip', 'Daftar Antrean Terbarui', { zoom: 1.2, hold: 1500 }, token);
-    resetCamera(false);
-  }
-
-  // --- Scene 3: Spotlight Operasional (11.3s) ---
-  else if (idx === 3) {
-    await hoverElement('#spotCard', 'Kartu Spotlight DO Aktif', { zoom: 1.3, hold: 1800 }, token);
-    const routeTrack = doc.querySelector('.route-track');
-    if (routeTrack) {
-      await hoverElement(routeTrack, 'Progress Pengiriman', { zoom: 1.45, hold: 1800 }, token);
+    function getSceneStartSec(idx) {
+      let sum = 0;
+      for (let i = 0; i < idx; i++) sum += SCENES[i].estSec;
+      return sum;
     }
-    const chips = doc.querySelectorAll('.do-chip');
-    if (chips[1]) {
-      await clickElement(chips[1], 'Pilih DO Lain', { zoom: 1.36 }, token);
-      await wait(700, token);
-    }
-    if (chips[0]) {
-      await clickElement(chips[0], 'Kembali ke DO #1', { zoom: 1.36 }, token);
-    }
-    resetCamera(false);
-  }
 
-  // --- Scene 4: Grafik & Peta Distribusi (12.2s) ---
-  else if (idx === 4) {
-    await hoverElement('#chartCard', 'Grafik Tren 7 Hari', { zoom: 1.25, hold: 2200 }, token);
-    await wait(500, token);
-    await hoverElement('#doChart', 'Volume Harian Pengiriman', { zoom: 1.4, hold: 1800 }, token);
-    await wait(400, token);
-    await hoverElement('#mapCard', 'Peta Distribusi Klaten', { zoom: 1.25, hold: 2000 }, token);
-    const mapPoly = doc.querySelector('.map-poly');
-    if (mapPoly) {
-      await hoverElement(mapPoly, 'Wilayah Pengiriman', { zoom: 1.45, hold: 1200 }, token);
-    }
-    resetCamera(false);
-  }
-
-  // --- Scene 5: Tabel DO & Filter (22.8s) ---
-  else if (idx === 5) {
-    await hoverElement('#ordersCard', 'Tabel Delivery Orders', { zoom: 1.15, hold: 1500 }, token);
-    const filterBtns = doc.querySelectorAll('button[data-filter]');
-    for (let i = 1; i < Math.min(4, filterBtns.length); i++) {
-      if (token !== runToken) return;
-      await clickElement(filterBtns[i], filterBtns[i].textContent.trim(), { zoom: 1.32 }, token);
-      await wait(900, token);
-    }
-    if (filterBtns[0]) {
-      await clickElement(filterBtns[0], 'Semua Status', { zoom: 1.32 }, token);
-      await wait(600, token);
-    }
-    const searchInput = doc.querySelector('.orders-card input.grow, #ordersCard input.grow, .tools input');
-    if (searchInput) {
-      await clickElement(searchInput, 'Kolom Pencarian Cepat', { zoom: 1.38 }, token);
-      await wait(300, token);
-      searchInput.focus();
-      searchInput.value = '';
-      const searchText = 'Klaten';
-      for (let c = 0; c < searchText.length; c++) {
-        if (token !== runToken) return;
-        searchInput.value += searchText[c];
-        searchInput.dispatchEvent(new Event('input', { bubbles: true }));
-        await wait(80, token);
-      }
-      await wait(1200, token);
-      searchInput.value = '';
-      searchInput.dispatchEvent(new Event('input', { bubbles: true }));
-    }
-    resetCamera(false);
-  }
-
-  // --- Scene 6: Detail DO & Cetak Terkunci (29.0s) ---
-  else if (idx === 6) {
-    const detBtn = doc.querySelector('button[data-action="detail"]');
-    await clickElement(detBtn, 'Buka Detail Antrean DO', { zoom: 1.42 }, token);
-    await wait(1500, token);
-    const gridBoxes = doc.querySelectorAll('#dlgBody .box');
-    if (gridBoxes[0]) {
-      await hoverElement(gridBoxes[0], 'Info Pelanggan & Faktur', { zoom: 1.35, hold: 2000 }, token);
-    }
-    if (gridBoxes[1]) {
-      await hoverElement(gridBoxes[1], 'Alamat Tujuan', { zoom: 1.35, hold: 1800 }, token);
-    }
-    const dlgBody = doc.getElementById('dlgBody');
-    if (dlgBody) {
-      await smoothScrollContainer(dlgBody, 200, 'Menggulir ke Daftar Material ↕', token);
-      await wait(1200, token);
-    }
-    const tbl = doc.querySelector('#dlgBody table');
-    if (tbl) {
-      await hoverElement(tbl, 'Daftar Material per SKU', { zoom: 1.3, hold: 2200 }, token);
-    }
-    await wait(600, token);
-    const printBtn = doc.getElementById('btnPrintDo');
-    const printHint = printBtn || doc.querySelector('#dlgBody .muted');
-    if (printHint) {
-      await hoverElement(printHint, 'Cetak DO Terkunci', { zoom: 1.45, hold: 2000 }, token);
-    }
-    await wait(500, token);
-    if (dlgBody) {
-      await smoothScrollContainer(dlgBody, dlgBody.scrollHeight, 'Menggulir ke Log Aktivitas ↕', token);
-      await wait(1200, token);
-    }
-    const auditLog = doc.getElementById('detailAuditLog');
-    if (auditLog) {
-      await hoverElement(auditLog, 'Riwayat Aktivitas', { zoom: 1.3, hold: 1800 }, token);
-    }
-    await clickElement('#dlgCloseBtn', 'Tutup Detail', { zoom: 1.3 }, token);
-    resetCamera(false);
-  }
-
-  // --- Scene 7: Pindah ke Petugas Gudang (7.8s) ---
-  else if (idx === 7) {
-    await clickElement('#btnLogout', 'Klik · Keluar Kasir', { zoom: 1.52 }, token);
-    await wait(400, token);
-    await typeIntoElement('#loginUser', 'gudang1', 'Ketik · gudang1', { zoom: 1.46, charDelay: 45 }, token);
-    await typeIntoElement('#loginPass', '1234', 'Ketik · Password', { zoom: 1.46, charDelay: 45 }, token);
-    await clickElement('#loginSubmitBtn', 'Masuk · Petugas Gudang', { zoom: 1.42 }, token);
-    resetCamera(false);
-  }
-
-  // --- Scene 8: Checker SKU Gudang (9.2s) ---
-  else if (idx === 8) {
-    const verifyBtn = doc.querySelector('button[data-action="verify"]');
-    await clickElement(verifyBtn, 'Klik · Cek Gudang', { zoom: 1.45 }, token);
-    await wait(600, token);
-    await clickElement('#chk_0', 'Centang · SKU #1', { zoom: 1.56 }, token);
-    await wait(400, token);
-    await clickElement('#chk_1', 'Centang · SKU #2', { zoom: 1.56 }, token);
-    await wait(400, token);
-    await typeIntoElement('#whGeneralNote', 'Barang lengkap, siap di area muat', 'Ketik Catatan Gudang', { zoom: 1.42, charDelay: 30 }, token);
-  }
-
-  // --- Scene 9: Terbitkan No. DO (15.0s) ---
-  else if (idx === 9) {
-    await wait(800, token);
-    const chk0 = doc.getElementById('chk_0');
-    if (chk0) await hoverElement(chk0, 'SKU #1 Terverifikasi ✓', { zoom: 1.5, hold: 1200 }, token);
-    const chk1 = doc.getElementById('chk_1');
-    if (chk1) await hoverElement(chk1, 'SKU #2 Terverifikasi ✓', { zoom: 1.5, hold: 1200 }, token);
-    await wait(600, token);
-    await clickElement('#btnPassWarehouse', 'Lolos Cek & Terbitkan DO', { zoom: 1.52 }, token);
-    await wait(1500, token);
-    const doChip = doc.querySelector('.do-chip.active');
-    if (doChip) {
-      await hoverElement(doChip, 'No. DO Resmi Terbit!', { zoom: 1.4, hold: 2000 }, token);
-    }
-    resetCamera(false);
-  }
-
-  // --- Scene 10: Sopir Kirim Armada (18.2s) ---
-  else if (idx === 10) {
-    await clickElement('#btnLogout', 'Klik · Ganti ke Sopir', { zoom: 1.5 }, token);
-    await wait(500, token);
-    await typeIntoElement('#loginUser', 'sopir1', 'Ketik · sopir1', { zoom: 1.46, charDelay: 50 }, token);
-    await typeIntoElement('#loginPass', '1234', 'Ketik · Password', { zoom: 1.46, charDelay: 50 }, token);
-    await clickElement('#loginSubmitBtn', 'Masuk · Sopir Armada', { zoom: 1.42 }, token);
-    await wait(1000, token);
-    const doChip = doc.querySelector('.do-chip');
-    if (doChip) {
-      await hoverElement(doChip, 'DO Siap Dikirim', { zoom: 1.35, hold: 1800 }, token);
-    }
-    await wait(600, token);
-    const departBtn = doc.querySelector('button[data-action="depart"]');
-    if (departBtn) {
-      await clickElement(departBtn, 'Klik · Kirim Armada', { zoom: 1.48 }, token);
-      await wait(1000, token);
-    }
-    resetCamera(false);
-  }
-
-  // --- Scene 11: Serah Terima & TTD Digital (23.2s) ---
-  else if (idx === 11) {
-    const hoBtn = doc.querySelector('button[data-action="handover"]');
-    await clickElement(hoBtn, 'Klik · Serah Terima', { zoom: 1.48 }, token);
-    await wait(800, token);
-    await typeIntoElement('#recvName', 'Pak Budi Santoso (Mandor)', 'Ketik Nama Penerima', { zoom: 1.44, charDelay: 50 }, token);
-    await wait(500, token);
-    await typeIntoElement('#recvNote', 'Material lengkap diterima di proyek', 'Ketik Catatan Serah Terima', { zoom: 1.42, charDelay: 40 }, token);
-    await wait(600, token);
-    await traceDemoSignature(token);
-    await wait(800, token);
-    await clickElement('#btnConfirmHandover', 'Konfirmasi Terkirim ✓', { zoom: 1.48 }, token);
-    await wait(1200, token);
-    resetCamera(false);
-  }
-
-  // --- Scene 12: Bukti DO & Audit Trail (18.9s) ---
-  else if (idx === 12) {
-    const detBtn = doc.querySelector('button[data-action="detail"]');
-    await clickElement(detBtn, 'Buka Bukti DO & Log', { zoom: 1.45 }, token);
-    await wait(1200, token);
-    const dlgBody = doc.getElementById('dlgBody');
-    if (dlgBody) {
-      await smoothScrollContainer(dlgBody, 300, 'Menggulir ke TTD ↕', token);
-      await wait(800, token);
-    }
-    const sigBox = doc.getElementById('detailSigBox');
-    if (sigBox) {
-      await hoverElement(sigBox, 'Tanda Tangan Tersimpan', { zoom: 1.46, hold: 2000 }, token);
-    }
-    await wait(500, token);
-    await hoverElement('#btnPrintDo', 'Cetak / Unduh Bukti DO', { zoom: 1.48, hold: 2000 }, token);
-    await wait(500, token);
-    if (dlgBody) {
-      await smoothScrollContainer(dlgBody, dlgBody.scrollHeight, 'Menggulir ke Audit Trail ↕', token);
-      await wait(800, token);
-    }
-    const auditLog = doc.getElementById('detailAuditLog');
-    if (auditLog) {
-      await hoverElement(auditLog, 'Riwayat Lengkap Tercatat', { zoom: 1.3, hold: 2200 }, token);
-    }
-    resetCamera(false);
-  }
-}
-
-/* ============================================================================
-   PART 6: PLAYBACK CONTROLLER, CHAPTERS & TIMELINE UI
-   ============================================================================ */
-function formatTime(sec) {
-  const m = Math.floor(sec / 60);
-  const s = Math.floor(sec % 60);
-  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-}
-
-function getSceneStartSec(idx) {
-  let sum = 0;
-  for (let i = 0; i < idx; i++) sum += SCENES[i].estSec;
-  return sum;
-}
-
-function buildSidebarAndTimeline() {
-  $('chapterList').innerHTML = SCENES.map((sc, i) => `
+    function buildSidebarAndTimeline() {
+      $('chapterList').innerHTML = SCENES.map((sc, i) => `
     <div class="chapter-card ${i === 0 ? 'active' : ''}" id="ch_${i}" onclick="jumpToScene(${i})">
       <div class="ch-row">
         <div class="ch-num">${i + 1}</div>
@@ -1817,231 +1863,232 @@ function buildSidebarAndTimeline() {
     </div>
   `).join('');
 
-  $('timelineTicks').innerHTML = SCENES.map((_, i) => {
-    const pct = (getSceneStartSec(i) / TOTAL_EST_SEC) * 100;
-    return `<div class="timeline-tick" style="left:${pct}%"></div>`;
-  }).join('');
-}
-
-function updateChapterUI(idx, scenePct = 0) {
-  $('sidebarProgress').textContent = `${idx + 1} / ${SCENES.length}`;
-  SCENES.forEach((_, i) => {
-    const card = $('ch_' + i);
-    const fill = $('chFill_' + i);
-    if (!card || !fill) return;
-    card.classList.toggle('active', i === idx);
-    card.classList.toggle('done', i < idx);
-    if (i < idx) fill.style.width = '100%';
-    else if (i === idx) fill.style.width = Math.min(100, Math.round(scenePct * 100)) + '%';
-    else fill.style.width = '0%';
-  });
-
-  const activeCard = $('ch_' + idx);
-  if (activeCard && activeCard.scrollIntoView) {
-    activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
-  const elapsed = getSceneStartSec(idx) + SCENES[idx].estSec * Math.min(1, scenePct);
-  $('timeFill').style.width = Math.min(100, (elapsed / TOTAL_EST_SEC) * 100) + '%';
-  $('timeDisplay').textContent = `${formatTime(elapsed)} / ${formatTime(TOTAL_EST_SEC)}`;
-}
-
-function setSubtitle(idx) {
-  const sc = SCENES[idx];
-  $('subStepBadge').textContent = `${String(idx + 1).padStart(2, '0')} / ${SCENES.length}`;
-  $('subRole').textContent = sc.role;
-  const txt = $('subText');
-  txt.classList.add('fading');
-  setTimeout(() => {
-    txt.textContent = sc.narration;
-    txt.classList.remove('fading');
-  }, 130);
-}
-
-async function playScene(idx, reconstructBaseline = false) {
-  if (idx < 0 || idx >= SCENES.length) return;
-  const token = ++runToken;
-  currentSceneIdx = idx;
-  clearInterval(sceneElapsedInterval);
-
-  if (reconstructBaseline) {
-    resetCamera(true);
-    prepareBaselineForScene(idx);
-    const audio = $('voAudio');
-    if (audio) audio.currentTime = getVoStartSec(idx);
-    await wait(200, token);
-  }
-
-  if (token !== runToken) return;
-  setSubtitle(idx);
-  sceneStartedAt = performance.now();
-  updateChapterUI(idx, 0);
-
-  sceneElapsedInterval = setInterval(() => {
-    if (!isPlaying || token !== runToken) return;
-    const sec = (performance.now() - sceneStartedAt) / 1000;
-    updateChapterUI(idx, Math.min(0.98, sec / SCENES[idx].estSec));
-  }, 180);
-
-  const speechPromise = speakScene(SCENES[idx].narration, token, idx);
-  runSceneActions(idx, token); // run concurrently; aborted via runToken when speechPromise resolves
-
-  await speechPromise;
-  if (token !== runToken) return;
-
-  clearInterval(sceneElapsedInterval);
-  updateChapterUI(idx, 1);
-
-  if (isPlaying && idx + 1 < SCENES.length) {
-    await wait(380, token);
-    if (token === runToken && isPlaying) {
-      playScene(idx + 1, false);
+      $('timelineTicks').innerHTML = SCENES.map((_, i) => {
+        const pct = (getSceneStartSec(i) / TOTAL_EST_SEC) * 100;
+        return `<div class="timeline-tick" style="left:${pct}%"></div>`;
+      }).join('');
     }
-  } else if (idx === SCENES.length - 1) {
-    isPlaying = false;
-    $('playIcon').textContent = '↺ Putar Ulang';
-  }
-}
 
-/* ============================================================================
-   PART 7: USER CONTROLS (PLAY/PAUSE, JUMP, ZOOM, MANUAL MODE, VOICE)
-   ============================================================================ */
-function togglePlay() {
-  if (manualMode) toggleManualMode(false);
-  if (currentSceneIdx === SCENES.length - 1 && !isPlaying) {
-    restartVideo();
-    return;
-  }
-  isPlaying = !isPlaying;
-  $('playIcon').textContent = isPlaying ? '⏸ Pause' : '▶ Putar';
+    function updateChapterUI(idx, scenePct = 0) {
+      $('sidebarProgress').textContent = `${idx + 1} / ${SCENES.length}`;
+      SCENES.forEach((_, i) => {
+        const card = $('ch_' + i);
+        const fill = $('chFill_' + i);
+        if (!card || !fill) return;
+        card.classList.toggle('active', i === idx);
+        card.classList.toggle('done', i < idx);
+        if (i < idx) fill.style.width = '100%';
+        else if (i === idx) fill.style.width = Math.min(100, Math.round(scenePct * 100)) + '%';
+        else fill.style.width = '0%';
+      });
 
-  const audio = $('voAudio');
-  if (audio) {
-    if (isPlaying) audio.play().catch(() => {});
-    else audio.pause();
-  }
-}
+      const activeCard = $('ch_' + idx);
+      if (activeCard && activeCard.scrollIntoView) {
+        activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
 
-function jumpToScene(idx) {
-  if (manualMode) toggleManualMode(false);
-  isPlaying = true;
-  $('playIcon').textContent = '⏸ Pause';
-  playScene(idx, true);
-}
+      const elapsed = getSceneStartSec(idx) + SCENES[idx].estSec * Math.min(1, scenePct);
+      $('timeFill').style.width = Math.min(100, (elapsed / TOTAL_EST_SEC) * 100) + '%';
+      $('timeDisplay').textContent = `${formatTime(elapsed)} / ${formatTime(TOTAL_EST_SEC)}`;
+    }
 
-function prevScene() {
-  jumpToScene(Math.max(0, currentSceneIdx - 1));
-}
+    function setSubtitle(idx) {
+      const sc = SCENES[idx];
+      $('subStepBadge').textContent = `${String(idx + 1).padStart(2, '0')} / ${SCENES.length}`;
+      $('subRole').textContent = sc.role;
+      const txt = $('subText');
+      txt.classList.add('fading');
+      setTimeout(() => {
+        txt.textContent = sc.narration;
+        txt.classList.remove('fading');
+      }, 130);
+    }
 
-function nextScene() {
-  jumpToScene(Math.min(SCENES.length - 1, currentSceneIdx + 1));
-}
+    async function playScene(idx, reconstructBaseline = false) {
+      if (idx < 0 || idx >= SCENES.length) return;
+      const token = ++runToken;
+      currentSceneIdx = idx;
+      clearInterval(sceneElapsedInterval);
 
-function restartVideo() {
-  jumpToScene(0);
-}
+      if (reconstructBaseline) {
+        resetCamera(true);
+        prepareBaselineForScene(idx);
+        const audio = $('voAudio');
+        if (audio) audio.currentTime = getVoStartSec(idx);
+        await wait(200, token);
+      }
 
-function seekTimeline(e) {
-  const rect = $('timeline').getBoundingClientRect();
-  const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-  const targetSec = ratio * TOTAL_EST_SEC;
-  let targetIdx = 0;
-  for (let i = 0; i < SCENES.length; i++) {
-    if (targetSec >= getSceneStartSec(i)) targetIdx = i;
-  }
-  jumpToScene(targetIdx);
-}
+      if (token !== runToken) return;
+      setSubtitle(idx);
+      sceneStartedAt = performance.now();
+      updateChapterUI(idx, 0);
 
-function toggleAutoZoom() {
-  autoZoom = !autoZoom;
-  const btn = $('zoomToggleBtn');
-  btn.textContent = autoZoom ? '🔍 Auto Zoom: ON' : '🔍 Auto Zoom: OFF';
-  btn.classList.toggle('active-green', autoZoom);
-  if (!autoZoom) resetCamera(false);
-}
+      sceneElapsedInterval = setInterval(() => {
+        if (!isPlaying || token !== runToken) return;
+        const sec = (performance.now() - sceneStartedAt) / 1000;
+        updateChapterUI(idx, Math.min(0.98, sec / SCENES[idx].estSec));
+      }, 180);
 
-function toggleManualMode(forceVal) {
-  manualMode = typeof forceVal === 'boolean' ? forceVal : !manualMode;
-  const btn = $('manualToggleBtn');
-  const vp = $('cameraViewport');
+      const speechPromise = speakScene(SCENES[idx].narration, token, idx);
+      runSceneActions(idx, token); // run concurrently; aborted via runToken when speechPromise resolves
 
-  if (manualMode) {
-    runToken++;
-    isPlaying = false;
-    clearInterval(sceneElapsedInterval);
-    const audio = $('voAudio');
-    if (audio) audio.pause();
-    resetCamera(false);
-    vp.classList.add('manual-mode');
-    btn.classList.add('active-green');
-    btn.textContent = '▶ Kembali ke Video';
-    $('playIcon').textContent = '▶ Putar';
-  } else {
-    vp.classList.remove('manual-mode');
-    btn.classList.remove('active-green');
-    btn.textContent = '🖱️ Mode Interaktif';
-  }
-}
+      await speechPromise;
+      if (token !== runToken) return;
 
-function toggleSpeech() {
-  speechEnabled = !speechEnabled;
-  const btn = $('ttsBtn');
-  btn.textContent = speechEnabled ? '🔊 Narator: ON' : '🔇 Narator: OFF';
-  btn.classList.toggle('active-green', speechEnabled);
-  const audio = $('voAudio');
-  if (audio) audio.muted = !speechEnabled;
-}
+      clearInterval(sceneElapsedInterval);
+      updateChapterUI(idx, 1);
 
-function toggleVoicePopover(forceVal) {
-  const pop = $('voicePopover');
-  const open = typeof forceVal === 'boolean' ? forceVal : !pop.classList.contains('open');
-  pop.classList.toggle('open', open);
-}
+      if (isPlaying && idx + 1 < SCENES.length) {
+        await wait(380, token);
+        if (token === runToken && isPlaying) {
+          playScene(idx + 1, false);
+        }
+      } else if (idx === SCENES.length - 1) {
+        isPlaying = false;
+        $('playIcon').textContent = '↺ Putar Ulang';
+      }
+    }
 
-function onVoiceChange() {
-  selectedVoiceURI = $('voiceSelect').value;
-  if (speechEnabled && isPlaying) {
-    speakScene(SCENES[currentSceneIdx].narration, runToken);
-  }
-}
+    /* ============================================================================
+       PART 7: USER CONTROLS (PLAY/PAUSE, JUMP, ZOOM, MANUAL MODE, VOICE)
+       ============================================================================ */
+    function togglePlay() {
+      if (manualMode) toggleManualMode(false);
+      if (currentSceneIdx === SCENES.length - 1 && !isPlaying) {
+        restartVideo();
+        return;
+      }
+      isPlaying = !isPlaying;
+      $('playIcon').textContent = isPlaying ? '⏸ Pause' : '▶ Putar';
 
-function setSpeechRate(rate) {
-  speechRate = rate;
-  const audio = $('voAudio');
-  if (audio) audio.playbackRate = rate;
-  document.querySelectorAll('#speedPills .speed-pill').forEach(btn => {
-    const val = parseFloat(btn.textContent);
-    btn.classList.toggle('active', Math.abs(val - rate) < 0.08);
-  });
-}
+      const audio = $('voAudio');
+      if (audio) {
+        if (isPlaying) audio.play().catch(() => { });
+        else audio.pause();
+      }
+    }
 
-function toggleSubtitles(show) {
-  $('videoOverlay').classList.toggle('hidden-sub', !show);
-}
+    function jumpToScene(idx) {
+      if (manualMode) toggleManualMode(false);
+      isPlaying = true;
+      $('playIcon').textContent = '⏸ Pause';
+      playScene(idx, true);
+    }
 
-/* ============================================================================
-   PART 8: INITIALIZATION
-   ============================================================================ */
-window.onload = function () {
-  buildSidebarAndTimeline();
-  populateVoices();
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.onvoiceschanged = populateVoices;
-  }
+    function prevScene() {
+      jumpToScene(Math.max(0, currentSceneIdx - 1));
+    }
 
-  const frame = $('demoFrame');
-  frame.onload = function () {
-    frame.onload = null;
-    isPlaying = true;
-    $('playIcon').textContent = '⏸ Pause';
-    playScene(0, true);
-  };
-  frame.src = 'bangundo-app.html';
+    function nextScene() {
+      jumpToScene(Math.min(SCENES.length - 1, currentSceneIdx + 1));
+    }
 
-  window.addEventListener('resize', () => {
-    if (currentZoom <= 1.01) resetCamera(true);
-  });
-};
-</script>
+    function restartVideo() {
+      jumpToScene(0);
+    }
+
+    function seekTimeline(e) {
+      const rect = $('timeline').getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const targetSec = ratio * TOTAL_EST_SEC;
+      let targetIdx = 0;
+      for (let i = 0; i < SCENES.length; i++) {
+        if (targetSec >= getSceneStartSec(i)) targetIdx = i;
+      }
+      jumpToScene(targetIdx);
+    }
+
+    function toggleAutoZoom() {
+      autoZoom = !autoZoom;
+      const btn = $('zoomToggleBtn');
+      btn.textContent = autoZoom ? '🔍 Auto Zoom: ON' : '🔍 Auto Zoom: OFF';
+      btn.classList.toggle('active-green', autoZoom);
+      if (!autoZoom) resetCamera(false);
+    }
+
+    function toggleManualMode(forceVal) {
+      manualMode = typeof forceVal === 'boolean' ? forceVal : !manualMode;
+      const btn = $('manualToggleBtn');
+      const vp = $('cameraViewport');
+
+      if (manualMode) {
+        runToken++;
+        isPlaying = false;
+        clearInterval(sceneElapsedInterval);
+        const audio = $('voAudio');
+        if (audio) audio.pause();
+        resetCamera(false);
+        vp.classList.add('manual-mode');
+        btn.classList.add('active-green');
+        btn.textContent = '▶ Kembali ke Video';
+        $('playIcon').textContent = '▶ Putar';
+      } else {
+        vp.classList.remove('manual-mode');
+        btn.classList.remove('active-green');
+        btn.textContent = '🖱️ Mode Interaktif';
+      }
+    }
+
+    function toggleSpeech() {
+      speechEnabled = !speechEnabled;
+      const btn = $('ttsBtn');
+      btn.textContent = speechEnabled ? '🔊 Narator: ON' : '🔇 Narator: OFF';
+      btn.classList.toggle('active-green', speechEnabled);
+      const audio = $('voAudio');
+      if (audio) audio.muted = !speechEnabled;
+    }
+
+    function toggleVoicePopover(forceVal) {
+      const pop = $('voicePopover');
+      const open = typeof forceVal === 'boolean' ? forceVal : !pop.classList.contains('open');
+      pop.classList.toggle('open', open);
+    }
+
+    function onVoiceChange() {
+      selectedVoiceURI = $('voiceSelect').value;
+      if (speechEnabled && isPlaying) {
+        speakScene(SCENES[currentSceneIdx].narration, runToken);
+      }
+    }
+
+    function setSpeechRate(rate) {
+      speechRate = rate;
+      const audio = $('voAudio');
+      if (audio) audio.playbackRate = rate;
+      document.querySelectorAll('#speedPills .speed-pill').forEach(btn => {
+        const val = parseFloat(btn.textContent);
+        btn.classList.toggle('active', Math.abs(val - rate) < 0.08);
+      });
+    }
+
+    function toggleSubtitles(show) {
+      $('videoOverlay').classList.toggle('hidden-sub', !show);
+    }
+
+    /* ============================================================================
+       PART 8: INITIALIZATION
+       ============================================================================ */
+    window.onload = function () {
+      buildSidebarAndTimeline();
+      populateVoices();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+      }
+
+      const frame = $('demoFrame');
+      frame.onload = function () {
+        frame.onload = null;
+        isPlaying = true;
+        $('playIcon').textContent = '⏸ Pause';
+        playScene(0, true);
+      };
+      frame.src = 'bangundo-app.html';
+
+      window.addEventListener('resize', () => {
+        if (currentZoom <= 1.01) resetCamera(true);
+      });
+    };
+  </script>
 </body>
+
 </html>
