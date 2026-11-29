@@ -995,91 +995,91 @@ const SCENES = [
     id: 0,
     shortTitle: "Pembukaan & Login SoD",
     role: "PEMBUKAAN · SEGREGATION OF DUTIES",
-    estSec: 10,
+    estSec: 7.8,
     narration: "Halo! Selamat datang di BangunDO, sistem Delivery Order digital untuk Toko Bangunan Sejahtera yang terintegrasi langsung dengan ITB POS. Di halaman login ini, kita sudah menerapkan prinsip Segregation of Duties—jadi Kasir, Gudang, dan Sopir punya akun serta hak aksesnya masing-masing."
   },
   {
     id: 1,
     shortTitle: "Login Kasir (kasir1)",
     role: "KASIR · LOGIN ITB POS",
-    estSec: 9,
+    estSec: 7.1,
     narration: "Yuk kita mulai dari sisi Kasir dulu. Kita masukkan username kasir satu, lalu password-nya, kemudian klik tombol Masuk untuk membuka dashboard Kasir."
   },
   {
     id: 2,
     shortTitle: "Tarik Transaksi ITB POS",
     role: "KASIR · TARIK DATA ITB POS",
-    estSec: 12,
+    estSec: 9.4,
     narration: "Nah, di sini Kasir tinggal klik tombol Tarik Transaksi ITB POS buat mengambil faktur pembayaran pelanggan secara instan. Kita coba tarik dua faktur sekaligus—untuk proyek di Klaten dan Surakarta. Perhatikan ya, nomor DO-nya masih kosong karena harus dicek fisik dulu oleh tim Gudang."
   },
   {
     id: 3,
     shortTitle: "Impor JSON / Webhook POS",
     role: "KASIR · IMPOR JSON WEBHOOK",
-    estSec: 11,
+    estSec: 8.6,
     narration: "Selain tarik otomatis, BangunDO juga punya fitur Impor JSON untuk integrasi webhook dari mesin kasir. Begitu payload transaksi ditempel dan kita klik Terbitkan DO, pesanan langsung masuk ke antrean."
   },
   {
     id: 4,
     shortTitle: "Spotlight & Progress Truk",
     role: "DASHBOARD · SPOTLIGHT DO AKTIF",
-    estSec: 11,
+    estSec: 8.6,
     narration: "Di bagian kiri dashboard, ada kartu Spotlight DO Aktif lengkap dengan progress bar berikon truk yang bergerak sesuai tahapan pengiriman. Kita juga bisa berpindah antar pesanan dengan cepat lewat strip DO di bawahnya."
   },
   {
     id: 5,
     shortTitle: "Grafik 7 Hari & Peta Klaten",
     role: "DASHBOARD · GRAFIK & PETA KLATEN",
-    estSec: 12,
+    estSec: 9.4,
     narration: "Kerennya lagi, semua data transaksi langsung memperbarui grafik tren tujuh hari dan Peta Distribusi Klaten serta sekitarnya. Coba arahkan kursor ke wilayah Klaten atau Surakarta—langsung muncul jumlah pengirimannya secara real-time!"
   },
   {
     id: 6,
     shortTitle: "Tabel DO, Filter & Detail",
     role: "DASHBOARD · TABEL & DETAIL ORDER",
-    estSec: 13,
+    estSec: 10.2,
     narration: "Sekarang kita gulir sedikit ke bawah ke daftar Delivery Orders. Kita bisa filter berdasarkan status, lalu klik Detail untuk melihat rincian material SKU dan riwayat aktivitas awal sebelum kita lanjut ke divisi Gudang."
   },
   {
     id: 7,
     shortTitle: "Ganti Akun Petugas Gudang",
     role: "GUDANG · LOGIN VERIFIKASI",
-    estSec: 10,
+    estSec: 7.8,
     narration: "Karena Kasir tidak boleh memverifikasi stok sendiri, kita klik Keluar dulu lalu masuk memakai akun Petugas Gudang—gudang satu. Begitu login, Pak Budi langsung disambut halaman khusus Antrean Gudang."
   },
   {
     id: 8,
     shortTitle: "Verifikasi Checker SKU",
     role: "GUDANG · CHECKER FISIK BARANG",
-    estSec: 13,
+    estSec: 10.2,
     narration: "Kita buka tombol Cek Gudang pada pesanan Klaten. Di sini petugas wajib mencentang fisik tiap SKU satu per satu—mulai dari Besi Beton sampai Semen Gresik—lalu menambahkan catatan gudang. Kalau ada selisih jumlah, sistem otomatis menahan DO agar tidak bocor."
   },
   {
     id: 9,
     shortTitle: "Terbitkan No. DO Resmi",
     role: "GUDANG · PENERBITAN DO OTOMATIS",
-    estSec: 9,
+    estSec: 7.1,
     narration: "Setelah semua fisik barang dipastikan cocok seratus persen, kita klik Lolos Cek dan Terbitkan DO. Nomor DO resmi berformat tanggal otomatis terbit, dan statusnya berubah menjadi Siap Dikirim!"
   },
   {
     id: 10,
     shortTitle: "Login Sopir & Berangkat",
     role: "SOPIR · PEMBERANGKATAN ARMADA",
-    estSec: 11,
+    estSec: 8.6,
     narration: "Lanjut ke tahap pengiriman! Kita keluar lalu masuk sebagai Sopir Armada—sopir satu. Di halaman Tugas Sopir, Pak Dedi cukup menekan tombol Kirim saat armada mulai berangkat membawa material menuju lokasi proyek."
   },
   {
     id: 11,
     shortTitle: "Serah Terima & TTD Digital",
     role: "SOPIR · TANDA TANGAN DIGITAL",
-    estSec: 14,
+    estSec: 11,
     narration: "Begitu truk sampai di lokasi, sopir klik Serah Terima, lalu mengisi nama penerima beserta catatan kondisi barang. Mandor proyek tinggal membubuhkan tanda tangan digital langsung di layar, kemudian klik Konfirmasi Terkirim."
   },
   {
     id: 12,
     shortTitle: "Bukti DO & Audit Trail",
     role: "PENUTUP · BUKTI DO & RIWAYAT LENGKAP",
-    estSec: 12,
+    estSec: 9.4,
     narration: "Selesai! Kita buka Detail dan Log untuk melihat hasilnya. Status sudah Terkirim dengan tanda tangan digital tersimpan rapi, tombol Cetak Bukti DO siap digunakan, dan seluruh jejak Kasir, Gudang, hingga Sopir tercatat transparan. Terima kasih sudah menyimak demo BangunDO!"
   }
 ];
@@ -1541,83 +1541,62 @@ async function runSceneActions(idx, token) {
   const win = getWin();
 
   if (idx === 0) {
-    resetCamera(false);
-    await wait(500, token);
-    await hoverElement('#loginForm', 'Segregation of Duties', { zoom: 1.24, hold: 1800 }, token);
-    await hoverElement('#demoAccountBox', '3 Akun Divisi Berbeda', { zoom: 1.48, hold: 2000 }, token);
+    await hoverElement('#loginForm', 'Segregation of Duties', { zoom: 1.24, hold: 1100 }, token);
+    await typeIntoElement('#loginUser', 'kasir1', 'Ketik · kasir1', { zoom: 1.48, charDelay: 35 }, token);
+    await typeIntoElement('#loginPass', '1234', 'Ketik · Password', { zoom: 1.48, charDelay: 35 }, token);
+    await clickElement('#loginSubmitBtn', 'Klik · Masuk Kasir', { zoom: 1.42 }, token);
     resetCamera(false);
   }
   else if (idx === 1) {
-    await typeIntoElement('#loginUser', 'kasir1', 'Ketik · kasir1', { zoom: 1.48 }, token);
-    await typeIntoElement('#loginPass', '1234', 'Ketik · Password', { zoom: 1.48 }, token);
-    await clickElement('#loginSubmitBtn', 'Klik · Masuk Kasir', { zoom: 1.42 }, token);
-    await wait(500, token);
+    await clickElement('#btnPullPos', 'Klik · Tarik ITB POS #1', { zoom: 1.48 }, token);
+    await wait(650, token);
+    await clickElement('#btnPullPos', 'Klik · Tarik ITB POS #2', { zoom: 1.42 }, token);
     resetCamera(false);
   }
   else if (idx === 2) {
-    await clickElement('#btnPullPos', 'Klik · Tarik ITB POS #1', { zoom: 1.48 }, token);
-    await wait(900, token);
-    await clickElement('#btnPullPos', 'Klik · Tarik ITB POS #2', { zoom: 1.42 }, token);
-    await wait(600, token);
-    await hoverElement('#spotCard .spot-id', 'No. DO Belum Terbit', { zoom: 1.5, hold: 1500 }, token);
+    await clickElement('#btnImportJson', 'Klik · Impor JSON POS', { zoom: 1.45 }, token);
+    await wait(450, token);
+    await hoverElement('#posJsonInput', 'Payload Webhook ITB POS', { zoom: 1.32, hold: 1100 }, token);
+    await clickElement('#btnSubmitPosJson', 'Klik · Terbitkan Antrean DO', { zoom: 1.45 }, token);
     resetCamera(false);
   }
   else if (idx === 3) {
-    await clickElement('#btnImportJson', 'Klik · Impor JSON POS', { zoom: 1.45 }, token);
-    await wait(600, token);
-    await hoverElement('#posJsonInput', 'Payload Webhook ITB POS', { zoom: 1.32, hold: 1400 }, token);
-    await clickElement('#btnSubmitPosJson', 'Klik · Terbitkan Antrean DO', { zoom: 1.45 }, token);
-    await wait(500, token);
+    await hoverElement('#spotCard .route-track', 'Spotlight & Progress Truk', { zoom: 1.45, hold: 1600 }, token);
+    const chips = doc.querySelectorAll('.do-chip');
+    if (chips[1]) await clickElement(chips[1], 'Pilih DO Cepat', { zoom: 1.36 }, token);
+    if (chips[0]) {
+      await wait(400, token);
+      await clickElement(chips[0], 'Kembali ke DO #1', { zoom: 1.36 }, token);
+    }
     resetCamera(false);
   }
   else if (idx === 4) {
-    await hoverElement('#spotCard .route-track', 'Progress Bar & Truk', { zoom: 1.45, hold: 1600 }, token);
-    const chips = doc.querySelectorAll('.do-chip');
-    if (chips[1]) {
-      await clickElement(chips[1], 'Pilih DO Cepat', { zoom: 1.36 }, token);
-    }
-    if (chips[0]) {
-      await wait(450, token);
-      await clickElement(chips[0], 'Kembali ke DO Utama', { zoom: 1.36 }, token);
-    }
+    await smoothScrollTo(doc.querySelector('#trendChart'), 'Menggulir ke Grafik & Peta', token);
+    await hoverElement('#trendChart', 'Grafik Tren 7 Hari', { zoom: 1.32, hold: 1300 }, token);
+    await hoverElement('#klatenMap', 'Peta Distribusi Klaten', { zoom: 1.32, hold: 1300 }, token);
     resetCamera(false);
   }
   else if (idx === 5) {
-    await hoverElement('#chartDot_6', 'Grafik Tren 7 Hari', {
-      zoom: 1.52,
-      hold: 1500,
-      onHover: el => win.showChartTip({ target: el }, 6)
-    }, token);
-    win.hideChartTip();
-
-    await hoverElement('path.map-poly[data-area="klaten"]', 'Wilayah Klaten', {
-      zoom: 1.62,
-      hold: 1600,
-      onHover: () => win.showMapTip('Klaten', 2, 157, 113)
-    }, token);
-
-    await hoverElement('path.map-poly[data-area="surakarta"]', 'Wilayah Surakarta', {
-      zoom: 1.62,
-      hold: 1500,
-      onHover: () => win.showMapTip('Surakarta (Solo)', 1, 188, 91)
-    }, token);
-    win.hideMapTip();
+    await smoothScrollTo(doc.querySelector('#doTableWrap'), 'Menggulir ke Tabel DO', token);
+    const filterSel = doc.querySelector('#statusFilter');
+    if (filterSel) {
+      await clickElement(filterSel, 'Filter Status DO', { zoom: 1.35 }, token);
+      filterSel.value = 'Menunggu Cek Gudang';
+      filterSel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    await typeIntoElement('#searchInput', 'Klaten', 'Cari DO / Faktur', { zoom: 1.38, charDelay: 40 }, token);
+    await wait(500, token);
+    const searchEl = doc.querySelector('#searchInput');
+    if (searchEl) { searchEl.value = ''; searchEl.dispatchEvent(new Event('input', { bubbles: true })); }
+    if (filterSel) { filterSel.value = 'all'; filterSel.dispatchEvent(new Event('change', { bubbles: true })); }
     resetCamera(false);
   }
   else if (idx === 6) {
-    await smoothScrollContainer(win, 460, 'Menggulir ke Tabel Delivery Orders ↕', token);
-    await clickElement('button[data-filter="Menunggu Cek Gudang"]', 'Filter · Menunggu', { zoom: 1.42 }, token);
-    await wait(650, token);
-    await clickElement('button[data-filter=""]', 'Filter · Semua DO', { zoom: 1.38 }, token);
-    await wait(400, token);
-    await clickElement('#ordersBody button[data-action="detail"]', 'Klik · Detail Order', { zoom: 1.45 }, token);
-    await wait(600, token);
-    const dlgBody = doc.getElementById('dlgBody');
-    if (dlgBody) {
-      await smoothScrollContainer(dlgBody, 220, 'Menggulir Rincian SKU & Log ↕', token);
-      await wait(900, token);
-    }
-    await clickElement('#dlgCloseBtn', 'Tutup Detail', { zoom: 1.35 }, token);
+    const detBtn = doc.querySelector('button[data-action="detail"]');
+    await clickElement(detBtn, 'Klik · Detail Antrean DO', { zoom: 1.42 }, token);
+    await wait(1100, token);
+    await hoverElement('#btnPrintDo', 'Cetak DO Terkunci', { zoom: 1.45, hold: 1200 }, token);
+    await clickElement('#detailCloseBtn', 'Tutup Detail', { zoom: 1.3 }, token);
     resetCamera(false);
   }
   else if (idx === 7) {
