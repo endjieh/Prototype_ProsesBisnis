@@ -1776,10 +1776,9 @@ async function playScene(idx, reconstructBaseline = false) {
   }, 180);
 
   const speechPromise = speakScene(SCENES[idx].narration, token, idx);
-  const actionPromise = runSceneActions(idx, token);
-  const minHoldPromise = wait(1200, token);
+  runSceneActions(idx, token); // run concurrently; aborted via runToken when speechPromise resolves
 
-  await Promise.all([speechPromise, actionPromise, minHoldPromise]);
+  await speechPromise;
   if (token !== runToken) return;
 
   clearInterval(sceneElapsedInterval);
