@@ -980,6 +980,7 @@
     </div>
   </footer>
 
+  <audio id="voAudio" src="vo.wav" preload="auto"></audio>
 <script>
 /* ============================================================================
    PART 1: USER'S EXACT BANGUNDO WEB APPLICATION (EMBEDDED VIA IFRAME SRCDOC)
@@ -1164,46 +1165,30 @@ function getChosenVoice() {
   return availableVoices.find(v => v.voiceURI === selectedVoiceURI) || null;
 }
 
-function speakScene(text, token) {
+const VO_DURATION = 115.2;
+function getVoStartSec(idx) {
+  return getSceneStartSec(idx) * (VO_DURATION / TOTAL_EST_SEC);
+}
+function getVoEndSec(idx) {
+  return (getSceneStartSec(idx) + SCENES[idx].estSec) * (VO_DURATION / TOTAL_EST_SEC);
+}
+
+function speakScene(text, token, idx) {
   return new Promise(resolve => {
-    if (!speechEnabled || !('speechSynthesis' in window)) {
-      resolve();
-      return;
-    }
-    try {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'id-ID';
-      utter.rate = speechRate;
+    const audio = $('voAudio');
+    if (!audio) { resolve(); return; }
+    audio.muted = !speechEnabled;
+    audio.playbackRate = speechRate;
+    if (isPlaying) audio.play().catch(() => {});
 
-      const v = getChosenVoice();
-      if (v) utter.voice = v;
-
-      const maleTuning = $('malePitchToggle').checked;
-      const vName = (v ? v.name : '').toLowerCase();
-      const isNativeMale = vName.includes('ardi') || vName.includes('andika') || vName.includes('male');
-      utter.pitch = maleTuning ? (isNativeMale ? 0.96 : 0.85) : 1.0;
-
-      let settled = false;
-      const done = () => {
-        if (!settled) {
-          settled = true;
-          clearTimeout(fallbackTimer);
-          resolve();
-        }
-      };
-
-      utter.onend = done;
-      utter.onerror = done;
-
-      const estMs = Math.max(4500, Math.round((text.length / 13.5) * 1000 / speechRate) + 1800);
-      const fallbackTimer = setTimeout(done, estMs);
-
-      if (token !== runToken) { done(); return; }
-      window.speechSynthesis.speak(utter);
-    } catch (e) {
-      resolve();
-    }
+    const targetEnd = getVoEndSec(idx);
+    const check = setInterval(() => {
+      if (token !== runToken) { clearInterval(check); resolve(); return; }
+      if (audio.ended || audio.currentTime >= targetEnd) {
+        clearInterval(check);
+        resolve();
+      }
+    }, 100);
   });
 }
 
@@ -1765,6 +1750,8 @@ async function playScene(idx, reconstructBaseline = false) {
   if (reconstructBaseline) {
     resetCamera(true);
     prepareBaselineForScene(idx);
+    const audio = $('voAudio');
+    if (audio) audio.currentTime = getVoStartSec(idx);
     await wait(200, token);
   }
 
@@ -1779,9 +1766,9 @@ async function playScene(idx, reconstructBaseline = false) {
     updateChapterUI(idx, Math.min(0.98, sec / SCENES[idx].estSec));
   }, 180);
 
-  const speechPromise = speakScene(SCENES[idx].narration, token);
+  const speechPromise = speakScene(SCENES[idx].narration, token, idx);
   const actionPromise = runSceneActions(idx, token);
-  const minHoldPromise = wait(speechEnabled ? 2200 : SCENES[idx].estSec * 720, token);
+  const minHoldPromise = wait(1200, token);
 
   await Promise.all([speechPromise, actionPromise, minHoldPromise]);
   if (token !== runToken) return;
@@ -1812,15 +1799,15 @@ function togglePlay() {
   isPlaying = !isPlaying;
   $('playIcon').textContent = isPlaying ? '⏸ Pause' : '▶ Putar';
 
-  if ('speechSynthesis' in window) {
-    if (!isPlaying) window.speechSynthesis.pause();
-    else window.speechSynthesis.resume();
+  const audio = $('voAudio');
+  if (audio) {
+    if (isPlaying) audio.play().catch(() => {});
+    else audio.pause();
   }
 }
 
 function jumpToScene(idx) {
   if (manualMode) toggleManualMode(false);
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   isPlaying = true;
   $('playIcon').textContent = '⏸ Pause';
   playScene(idx, true);
@@ -1866,7 +1853,8 @@ function toggleManualMode(forceVal) {
     runToken++;
     isPlaying = false;
     clearInterval(sceneElapsedInterval);
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    const audio = $('voAudio');
+    if (audio) audio.pause();
     resetCamera(false);
     vp.classList.add('manual-mode');
     btn.classList.add('active-green');
@@ -1884,9 +1872,8 @@ function toggleSpeech() {
   const btn = $('ttsBtn');
   btn.textContent = speechEnabled ? '🔊 Narator: ON' : '🔇 Narator: OFF';
   btn.classList.toggle('active-green', speechEnabled);
-  if (!speechEnabled && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
+  const audio = $('voAudio');
+  if (audio) audio.muted = !speechEnabled;
 }
 
 function toggleVoicePopover(forceVal) {
@@ -1904,6 +1891,8 @@ function onVoiceChange() {
 
 function setSpeechRate(rate) {
   speechRate = rate;
+  const audio = $('voAudio');
+  if (audio) audio.playbackRate = rate;
   document.querySelectorAll('#speedPills .speed-pill').forEach(btn => {
     const val = parseFloat(btn.textContent);
     btn.classList.toggle('active', Math.abs(val - rate) < 0.08);
