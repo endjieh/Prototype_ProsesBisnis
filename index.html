@@ -901,12 +901,16 @@ function filteredOrders(overrideStatuses) {
 }
 
 const MOCK_POS_POOL = [
-  { customer: 'PT Bangun Jaya Abadi', phone: '0811-7720-551', address: 'Jl. Pemuda No. 88, Klaten Tengah, Klaten', paymentStatus: 'Lunas', items: [{ sku: 'BES-012', name: 'Besi Beton Ulir Ø12mm', unit: 'Batang', qty: 50 }, { sku: 'SMN-050', name: 'Semen Gresik 50 kg', unit: 'Sak', qty: 40 }] },
-  { customer: 'Bpk. Ahmad Fauzi', phone: '0821-4490-1203', address: 'Jl. Slamet Riyadi No. 112, Surakarta (Solo)', paymentStatus: 'Lunas', items: [{ sku: 'KRM-6060', name: 'Granit Lantai 60x60 Cream', unit: 'Dus', qty: 24 }, { sku: 'NAT-001', name: 'Semen Nat Keramik 1 kg', unit: 'Bks', qty: 10 }] },
-  { customer: 'Toko Mitra Renovasi', phone: '0878-5512-8801', address: 'Jl. Kaliurang Km 7, Sleman, DIY', paymentStatus: 'Tempo 7 Hari', items: [{ sku: 'TRK-012', name: 'Triplek 12mm Full', unit: 'Lembar', qty: 18 }, { sku: 'CAT-025', name: 'Cat Tembok 25 kg Putih', unit: 'Pail', qty: 4 }] },
-  { customer: 'CV Karya Mandiri', phone: '0813-9012-4411', address: 'Jl. Malioboro No. 45, Kota Yogyakarta, DIY', paymentStatus: 'Lunas', items: [{ sku: 'SMN-050', name: 'Semen Gresik 50 kg', unit: 'Sak', qty: 60 }, { sku: 'PAS-001', name: 'Pasir Merapi 1 Truk', unit: 'Rit', qty: 2 }] },
-  { customer: 'Ibu Siti Aminah', phone: '0856-4123-7789', address: 'Jl. Pandanaran No. 15, Boyolali', paymentStatus: 'Lunas', items: [{ sku: 'GYP-009', name: 'Gypsum Board 9mm', unit: 'Lembar', qty: 30 }] },
-  { customer: 'Proyek Perumahan Griya', phone: '0812-2788-9900', address: 'Jl. Jenderal Sudirman No. 21, Sukoharjo', paymentStatus: 'Tempo 14 Hari', items: [{ sku: 'BES-010', name: 'Besi Beton Ø10mm', unit: 'Batang', qty: 80 }] }
+  { customer: 'CV Bangun Jaya Klaten', phone: '0812-8899-1122', address: 'Jl. Pemuda No. 45, Klaten', paymentStatus: 'Lunas', items: [{ sku: 'BES-010', name: 'Besi Beton Ø10mm', unit: 'Batang', qty: 40 }, { sku: 'SMN-040', name: 'Semen Gresik 40 kg', unit: 'Sak', qty: 30 }] },
+  { customer: 'Toko Jaya Abadi Solo', phone: '0813-4455-7788', address: 'Jl. Slamet Riyadi No. 112, Surakarta', paymentStatus: 'Lunas', items: [{ sku: 'KRM-400', name: 'Keramik 40x40 Putih', unit: 'Dus', qty: 50 }, { sku: 'CAT-020', name: 'Cat Tembok 20 kg', unit: 'Pail', qty: 8 }] },
+  { customer: 'Proyek Merapi Boyolali', phone: '0815-2233-4455', address: 'Jl. Pandanaran No. 78, Boyolali', paymentStatus: 'Lunas', items: [{ sku: 'PAS-001', name: 'Pasir Merapi', unit: 'Kubik', qty: 10 }, { sku: 'SMN-040', name: 'Semen Gresik 40 kg', unit: 'Sak', qty: 45 }] },
+  { customer: 'PT Lawu Konstruksi', phone: '0817-6655-4433', address: 'Jl. Lawu No. 210, Karanganyar', paymentStatus: 'Lunas', items: [{ sku: 'BJR-075', name: 'Baja Ringan C75', unit: 'Batang', qty: 70 }, { sku: 'ATB-001', name: 'Atap Spandek 0.35mm', unit: 'Lembar', qty: 35 }] },
+  { customer: 'CV Makmur Sukoharjo', phone: '0818-9900-1122', address: 'Jl. Jend. Sudirman No. 34, Sukoharjo', paymentStatus: 'Lunas', items: [{ sku: 'BAT-001', name: 'Bata Ringan Hebel', unit: 'Kubik', qty: 12 }, { sku: 'SMN-040', name: 'Semen Mortar 40 kg', unit: 'Sak', qty: 25 }] },
+  { customer: 'UD Sembada Sleman', phone: '0819-3344-5566', address: 'Jl. Magelang Km 9, Sleman', paymentStatus: 'Lunas', items: [{ sku: 'BES-012', name: 'Besi Beton Ø12mm', unit: 'Batang', qty: 35 }, { sku: 'KWT-001', name: 'Kawat Bendrat', unit: 'Kg', qty: 20 }] },
+  { customer: 'Karya Taman Jogja', phone: '0811-2244-6688', address: 'Jl. Kaliurang Km 5, Yogyakarta', paymentStatus: 'Lunas', items: [{ sku: 'KRM-400', name: 'Keramik Granit 60x60', unit: 'Dus', qty: 40 }, { sku: 'CAT-020', name: 'Cat Eksterior 20 kg', unit: 'Pail', qty: 6 }] },
+  { customer: 'TB Sinar Bantul', phone: '0821-7788-9900', address: 'Jl. Parangtritis Km 7, Bantul', paymentStatus: 'Lunas', items: [{ sku: 'PIP-004', name: 'Pipa PVC 4 Inch', unit: 'Batang', qty: 25 }, { sku: 'SMN-040', name: 'Semen 40 kg', unit: 'Sak', qty: 40 }] },
+  { customer: 'Proyek Handayani', phone: '0822-5566-7788', address: 'Jl. Baron No. 19, Wonosari, Gunungkidul', paymentStatus: 'Lunas', items: [{ sku: 'BJR-075', name: 'Baja Ringan C75', unit: 'Batang', qty: 50 }, { sku: 'BES-010', name: 'Besi Beton Ø10mm', unit: 'Batang', qty: 25 }] },
+  { customer: 'CV Gapura Wonogiri', phone: '0852-1122-3344', address: 'Jl. Ahmad Yani No. 55, Wonogiri', paymentStatus: 'Lunas', items: [{ sku: 'BAT-001', name: 'Bata Ringan Hebel', unit: 'Kubik', qty: 15 }, { sku: 'SMN-040', name: 'Semen Gresik 40 kg', unit: 'Sak', qty: 50 }] }
 ];
 
 function ingestPosOrder(posPayload) {
