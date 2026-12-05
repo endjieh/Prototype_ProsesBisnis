@@ -1406,7 +1406,10 @@ function openDetail(id) {
           </tr>`).join('')}
       </tbody>
     </table>
-    ${o.signatureData ? `<div style="margin-top:12px"><b>Tanda Tangan Penerima</b><br><img src="${o.signatureData}" alt="Tanda tangan" style="max-height:86px;border:1px solid var(--line);border-radius:10px;margin-top:6px"></div>` : ''}
+    ${(o.signatureData || o.photoData) ? `<div style="margin-top:12px;display:flex;gap:16px;flex-wrap:wrap">
+      ${o.signatureData ? `<div><b>Tanda Tangan Penerima</b><br><img src="${o.signatureData}" alt="Tanda tangan" style="max-height:86px;border:1px solid var(--line);border-radius:10px;margin-top:6px"></div>` : ''}
+      ${o.photoData ? `<div><b>Foto Bukti Serah Terima</b><br><img src="${o.photoData}" alt="Foto serah terima" style="max-height:86px;border:1px solid var(--line);border-radius:10px;margin-top:6px"></div>` : ''}
+    </div>` : ''}
     <div class="print-only">
       <div><div>Disiapkan Gudang</div><div class="print-sign">Petugas Gudang</div></div>
       <div><div>Pengirim</div><div class="print-sign">Sopir Armada</div></div>
@@ -1491,6 +1494,7 @@ function driverDepart(id) {
 function openDriverHandover(id) {
   const o = findOrder(id);
   if (!o) return;
+  handoverPhotoData = '';
   $('dlgTitle').textContent = `Serah Terima — #${o.doNumber}`;
   $('dlgBody').innerHTML = `
     <div class="box" style="margin-bottom:12px"><b>${esc(o.customer)}</b> (${esc(o.phone)})<div class="muted">${esc(o.address)}</div></div>
@@ -1498,6 +1502,9 @@ function openDriverHandover(id) {
     <input id="recvName" style="width:100%;margin-bottom:10px" placeholder="Contoh: Pak Budi (Mandor)">
     <label for="recvNote" style="display:block;margin-bottom:5px;font-weight:600;font-size:12.5px">Catatan Serah Terima</label>
     <input id="recvNote" style="width:100%;margin-bottom:10px" placeholder="Contoh: Barang lengkap di lokasi">
+    <label for="recvPhoto" style="display:block;margin-bottom:5px;font-weight:600;font-size:12.5px">Foto Bukti Serah Terima *</label>
+    <input id="recvPhoto" type="file" accept="image/*" capture="environment" onchange="onHandoverPhotoChange(this)" style="width:100%;margin-bottom:8px">
+    <img id="recvPhotoPreview" alt="Preview foto serah terima" style="display:none;max-height:110px;border-radius:10px;border:1px solid var(--line);margin-bottom:10px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><b>Tanda Tangan Penerima</b><button type="button" class="btn secondary sm" onclick="clearSig()">Hapus TTD</button></div>
     <canvas id="sigPad" class="sig-pad" width="520" height="125"></canvas>
     <p id="drvErr" class="err"></p>
@@ -1524,12 +1531,28 @@ function initSigPad() {
 }
 function clearSig() { $('sigPad').getContext('2d').clearRect(0, 0, 520, 125); sigHasStroke = false; }
 
+let handoverPhotoData = '';
+function onHandoverPhotoChange(input) {
+  const file = input.files && input.files[0];
+  if (!file) { handoverPhotoData = ''; return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    handoverPhotoData = reader.result;
+    const prev = $('recvPhotoPreview');
+    if (prev) { prev.src = handoverPhotoData; prev.style.display = 'block'; }
+    if ($('drvErr')) $('drvErr').textContent = '';
+  };
+  reader.readAsDataURL(file);
+}
+
 function submitHandover(id) {
   const o = findOrder(id);
   if (!o) return;
   const name = $('recvName').value.trim();
   if (!name) { $('drvErr').textContent = 'Nama penerima wajib diisi.'; return; }
+  if (!handoverPhotoData) { $('drvErr').textContent = 'Foto bukti serah terima wajib diunggah.'; return; }
   o.receiverName = name; o.driverNote = $('recvNote').value.trim();
+  o.photoData = handoverPhotoData;
   o.signatureData = sigHasStroke ? $('sigPad').toDataURL('image/png') : '';
   o.status = 'Terkirim';
   addLog(o, 'Terkirim', `Diterima oleh ${name}${o.driverNote ? ' · ' + o.driverNote : ''}`);
