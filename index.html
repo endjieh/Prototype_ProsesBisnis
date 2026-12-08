@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="id">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BangunDO · Integrasi ITB POS — Toko Bangunan Sejahtera</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --bg-grad: #f5f6f8;
@@ -26,7 +28,11 @@
       --r: 12px;
     }
 
-    * { box-sizing: border-box; font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -36,12 +42,29 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    :focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition: none !important; }
+    :focus-visible {
+      outline: 2px solid var(--secondary);
+      outline-offset: 2px;
     }
 
-    .shell { display: grid; grid-template-columns: 176px 1fr; gap: 18px; width: 100%; padding: 18px 24px 36px; align-items: start; }
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 176px 1fr;
+      gap: 18px;
+      width: 100%;
+      padding: 18px 24px 36px;
+      align-items: start;
+    }
+
     .sidebar {
       position: sticky;
       top: 20px;
@@ -50,6 +73,7 @@
       flex-direction: column;
       gap: 14px;
     }
+
     .brand {
       display: flex;
       align-items: center;
@@ -59,6 +83,7 @@
       letter-spacing: -0.02em;
       padding: 2px 4px;
     }
+
     .brand-mark {
       width: 34px;
       height: 34px;
@@ -70,7 +95,12 @@
       flex-shrink: 0;
     }
 
-    .side-nav { display: flex; flex-direction: column; gap: 4px; }
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
     .side-nav button {
       display: flex;
       align-items: center;
@@ -89,15 +119,26 @@
       min-height: 38px;
       transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
     }
-    .side-nav button:hover { background: rgba(207, 234, 224, 0.45); color: var(--ink); }
+
+    .side-nav button:hover {
+      background: rgba(207, 234, 224, 0.45);
+      color: var(--ink);
+    }
+
     .side-nav button.active {
       background: #CFEAE0;
       color: #131B2B;
       box-shadow: var(--shadow-sm);
     }
-    .side-foot { padding-top: 8px; }
 
-    .main-col { min-width: 0; }
+    .side-foot {
+      padding-top: 8px;
+    }
+
+    .main-col {
+      min-width: 0;
+    }
+
     .topbar {
       display: flex;
       align-items: center;
@@ -106,10 +147,23 @@
       flex-wrap: wrap;
       margin-bottom: 16px;
     }
-    .top-title { font-size: 13px; color: var(--muted); font-weight: 500; }
-    .top-title b { color: var(--ink); }
 
-    .top-right { display: flex; align-items: center; gap: 10px; }
+    .top-title {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .top-title b {
+      color: var(--ink);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .user-pill {
       display: flex;
       align-items: center;
@@ -120,6 +174,7 @@
       border-radius: 999px;
       box-shadow: var(--shadow-sm);
     }
+
     .avatar {
       width: 32px;
       height: 32px;
@@ -131,8 +186,16 @@
       display: grid;
       place-items: center;
     }
-    .user-meta { line-height: 1.25; }
-    .user-meta b { display: block; font-size: 12.5px; }
+
+    .user-meta {
+      line-height: 1.25;
+    }
+
+    .user-meta b {
+      display: block;
+      font-size: 12.5px;
+    }
+
     .user-meta select {
       border: 0;
       background: transparent;
@@ -169,11 +232,32 @@
       justify-content: space-between;
       gap: 14px;
     }
-    .spot-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-    .spot-id { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-    .spot-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 
-    .route-wrap { padding-top: 34px; }
+    .spot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .spot-id {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spot-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .route-wrap {
+      padding-top: 34px;
+    }
+
     .route-track {
       position: relative;
       height: 6px;
@@ -181,12 +265,14 @@
       border-radius: 99px;
       margin: 8px 0 6px;
     }
+
     .route-fill {
       position: absolute;
       inset: 0 auto 0 0;
       border-radius: 99px;
       transition: width 300ms ease, background 200ms ease;
     }
+
     .route-truck {
       position: absolute;
       bottom: 4px;
@@ -197,6 +283,7 @@
       filter: drop-shadow(0 3px 6px rgba(17, 24, 39, 0.16));
       pointer-events: none;
     }
+
     .mini-track {
       height: 5px;
       background: #e5e7eb;
@@ -205,7 +292,13 @@
       margin-top: 5px;
       min-width: 90px;
     }
-    .mini-track > i { display: block; height: 100%; border-radius: 99px; }
+
+    .mini-track>i {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+    }
+
     .route-meta {
       display: flex;
       justify-content: space-between;
@@ -215,7 +308,10 @@
       color: var(--muted);
       margin-bottom: 10px;
     }
-    .route-meta b { color: var(--ink); }
+
+    .route-meta b {
+      color: var(--ink);
+    }
 
     .spot-info {
       display: grid;
@@ -227,9 +323,22 @@
       padding: 12px 14px;
       font-size: 12.5px;
     }
-    .spot-info span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
 
-    .spot-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .spot-info span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .spot-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
 
     /* Right: 3 Telemetry Cards with Large Visible Icons */
     .telemetry {
@@ -237,6 +346,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
+
     .lime-card {
       background: linear-gradient(155deg, #CFEAE0 0%, #b8e2d4 100%);
       border: 1px solid rgba(255, 255, 255, 0.85);
@@ -249,6 +359,7 @@
       justify-content: space-between;
       gap: 12px;
     }
+
     .tele-card {
       padding: 18px;
       display: flex;
@@ -256,6 +367,7 @@
       justify-content: space-between;
       gap: 12px;
     }
+
     .tele-wide {
       grid-column: span 2;
       padding: 16px 18px;
@@ -263,17 +375,34 @@
       flex-direction: column;
       gap: 10px;
     }
+
     .tele-wide-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
+
     /* Interactive chart */
-    .chart-wrap { position: relative; width: 100%; }
-    .chart-wrap svg { display: block; width: 100%; }
-    .chart-dot { transition: r 120ms ease; cursor: pointer; }
-    .chart-dot:hover { r: 6; }
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .chart-wrap svg {
+      display: block;
+      width: 100%;
+    }
+
+    .chart-dot {
+      transition: r 120ms ease;
+      cursor: pointer;
+    }
+
+    .chart-dot:hover {
+      r: 6;
+    }
+
     .chart-tip {
       position: absolute;
       pointer-events: none;
@@ -289,18 +418,71 @@
       transition: opacity 120ms ease, transform 120ms ease;
       z-index: 5;
     }
-    .chart-tip.show { opacity: 1; transform: translateY(0); }
-    .chart-line { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawLine 1s ease forwards; }
-    @keyframes drawLine { to { stroke-dashoffset: 0; } }
-    @keyframes fadeArea { from { opacity: 0; } to { opacity: 1; } }
-    .chart-area { animation: fadeArea 1s ease forwards; }
+
+    .chart-tip.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chart-line {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawLine 1s ease forwards;
+    }
+
+    @keyframes drawLine {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes fadeArea {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .chart-area {
+      animation: fadeArea 1s ease forwards;
+    }
 
     /* Interactive Klaten Distribution Map */
-    .map-card { padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
-    .map-svg-wrap { position: relative; width: 100%; }
-    .map-svg-wrap svg { display: block; width: 100%; height: 150px; }
-    .map-poly { cursor: pointer; stroke: #fff; stroke-width: 2; stroke-linejoin: round; transition: opacity 140ms ease, filter 140ms ease; }
-    .map-poly:hover { opacity: 0.85; filter: brightness(0.96); }
+    .map-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .map-svg-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .map-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: 150px;
+    }
+
+    .map-poly {
+      cursor: pointer;
+      stroke: #fff;
+      stroke-width: 2;
+      stroke-linejoin: round;
+      transition: opacity 140ms ease, filter 140ms ease;
+    }
+
+    .map-poly:hover {
+      opacity: 0.85;
+      filter: brightness(0.96);
+    }
+
     .map-tip {
       position: absolute;
       pointer-events: none;
@@ -317,6 +499,7 @@
       z-index: 6;
       box-shadow: 0 8px 20px rgba(17, 24, 39, 0.18);
     }
+
     .map-tip::after {
       content: '';
       position: absolute;
@@ -326,7 +509,11 @@
       border: 5px solid transparent;
       border-top-color: #111827;
     }
-    .map-tip.show { opacity: 1; }
+
+    .map-tip.show {
+      opacity: 1;
+    }
+
     .map-foot {
       display: flex;
       justify-content: space-between;
@@ -336,12 +523,48 @@
       margin-top: 10px;
       padding-top: 10px;
     }
-    .map-stats { display: flex; gap: 28px; flex-wrap: wrap; }
-    .map-stat-lbl { font-size: 11.5px; color: var(--muted); font-weight: 500; }
-    .map-stat-val { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
-    .map-legend { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
-    .map-legend span { display: inline-flex; align-items: center; gap: 6px; }
-    .map-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    .map-stats {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .map-stat-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .map-stat-val {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .map-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .map-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
     .big-ico {
       width: 48px;
       height: 48px;
@@ -350,13 +573,40 @@
       place-items: center;
       flex-shrink: 0;
     }
-    .ico-lime { background: rgba(19, 27, 43, 0.08); color: #131B2B; }
-    .ico-amber { background: rgba(91, 145, 163, 0.16); color: #2F4A63; }
-    .ico-purple { background: rgba(47, 74, 99, 0.14); color: #131B2B; }
 
-    .tele-val { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
-    .tele-lbl { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
-    .lime-card .tele-lbl { color: rgba(19, 27, 43, 0.7); }
+    .ico-lime {
+      background: rgba(19, 27, 43, 0.08);
+      color: #131B2B;
+    }
+
+    .ico-amber {
+      background: rgba(91, 145, 163, 0.16);
+      color: #2F4A63;
+    }
+
+    .ico-purple {
+      background: rgba(47, 74, 99, 0.14);
+      color: #131B2B;
+    }
+
+    .tele-val {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tele-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .lime-card .tele-lbl {
+      color: rgba(19, 27, 43, 0.7);
+    }
 
     /* Horizontal DO Quick Strip (clean, no icon clutter) */
     .do-strip {
@@ -367,6 +617,7 @@
       margin-bottom: 4px;
       scrollbar-width: thin;
     }
+
     .do-chip {
       flex: 0 0 210px;
       background: rgba(255, 255, 255, 0.6);
@@ -377,19 +628,46 @@
       text-align: left;
       transition: background 140ms ease, transform 140ms ease, box-shadow 140ms ease;
     }
-    .do-chip:hover { background: rgba(255, 255, 255, 0.92); }
+
+    .do-chip:hover {
+      background: rgba(255, 255, 255, 0.92);
+    }
+
     .do-chip.active {
       background: #ffffff;
       box-shadow: 0 6px 20px rgba(19, 27, 43, 0.08);
       border-color: #5B91A3;
       transform: translateY(-2px);
     }
-    .do-chip-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
-    .do-chip b { font-size: 13px; font-variant-numeric: tabular-nums; }
-    .do-chip span { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .do-chip-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .do-chip b {
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .do-chip span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     /* Orders Panel */
-    .orders-card { padding: 20px; overflow-x: auto; }
+    .orders-card {
+      padding: 20px;
+      overflow-x: auto;
+    }
+
     .orders-head {
       display: flex;
       justify-content: space-between;
@@ -398,7 +676,13 @@
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
-    .orders-head h3 { margin: 0; font-size: 16px; font-weight: 700; }
+
+    .orders-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
     .count-badge {
       background: #CFEAE0;
       color: #131B2B;
@@ -408,7 +692,13 @@
       font-weight: 700;
       margin-left: 6px;
     }
-    .seg-tabs { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+
+    .seg-tabs {
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
     .seg-tabs button {
       border: 0;
       background: transparent;
@@ -420,14 +710,37 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .seg-tabs button:hover { color: var(--ink); background: rgba(207, 234, 224, 0.4); }
-    .seg-tabs button.active { background: #CFEAE0; color: #131B2B; font-weight: 700; box-shadow: 0 1px 4px rgba(19, 27, 43, 0.08); }
 
-    .tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
-    input, select, textarea, button {
+    .seg-tabs button:hover {
+      color: var(--ink);
+      background: rgba(207, 234, 224, 0.4);
+    }
+
+    .seg-tabs button.active {
+      background: #CFEAE0;
+      color: #131B2B;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(19, 27, 43, 0.08);
+    }
+
+    .tools {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
       font-family: inherit;
     }
-    input, select, textarea {
+
+    input,
+    select,
+    textarea {
       font: inherit;
       padding: 9px 13px;
       border: 1px solid var(--line);
@@ -436,7 +749,11 @@
       color: var(--ink);
       min-height: 40px;
     }
-    input.grow { flex: 1; min-width: 220px; }
+
+    input.grow {
+      flex: 1;
+      min-width: 220px;
+    }
 
     .btn {
       display: inline-flex;
@@ -455,23 +772,89 @@
       cursor: pointer;
       transition: opacity 120ms ease, transform 80ms ease;
     }
-    .btn:hover { opacity: 0.9; }
-    .btn:active { transform: translateY(1px); }
-    .btn.secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
-    .btn.secondary:hover { background: #f9fafb; }
-    .btn.success { background: #2F4A63; color: #CFEAE0; border: 1px solid #5B91A3; }
-    .btn.accent { background: #CFEAE0; color: #131B2B; font-weight: 700; border: 1px solid #b2ded0; }
-    .btn.accent:hover { background: #bfe5d8; }
-    .btn.danger { background: #b91c1c; }
-    .btn.sm { padding: 6px 11px; font-size: 12px; min-height: 32px; border-radius: 8px; }
 
-    table { border-collapse: collapse; width: 100%; }
-    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #f1f3f6; vertical-align: middle; }
-    th { font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-    tbody tr { cursor: pointer; transition: background 100ms ease; }
-    tbody tr:hover { background: rgba(207, 234, 224, 0.35); }
-    tbody tr.selected-row { background: rgba(207, 234, 224, 0.55); }
-    tbody tr:last-child td { border-bottom: 0; }
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn.secondary {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .btn.secondary:hover {
+      background: #f9fafb;
+    }
+
+    .btn.success {
+      background: #2F4A63;
+      color: #CFEAE0;
+      border: 1px solid #5B91A3;
+    }
+
+    .btn.accent {
+      background: #CFEAE0;
+      color: #131B2B;
+      font-weight: 700;
+      border: 1px solid #b2ded0;
+    }
+
+    .btn.accent:hover {
+      background: #bfe5d8;
+    }
+
+    .btn.danger {
+      background: #b91c1c;
+    }
+
+    .btn.sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      min-height: 32px;
+      border-radius: 8px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid #f1f3f6;
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background 100ms ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(207, 234, 224, 0.35);
+    }
+
+    tbody tr.selected-row {
+      background: rgba(207, 234, 224, 0.55);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
 
     .pill {
       display: inline-flex;
@@ -482,12 +865,36 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    .st-wait { background: #e5ebf0; color: #2F4A63; }
-    .st-check { background: rgba(91, 145, 163, 0.2); color: #131B2B; }
-    .st-ready { background: #CFEAE0; color: #131B2B; }
-    .st-ship { background: rgba(47, 74, 99, 0.18); color: #131B2B; }
-    .st-done { background: #2F4A63; color: #ffffff; }
-    .st-issue { background: #fee2e2; color: #991b1b; }
+
+    .st-wait {
+      background: #e5ebf0;
+      color: #2F4A63;
+    }
+
+    .st-check {
+      background: rgba(91, 145, 163, 0.2);
+      color: #131B2B;
+    }
+
+    .st-ready {
+      background: #CFEAE0;
+      color: #131B2B;
+    }
+
+    .st-ship {
+      background: rgba(47, 74, 99, 0.18);
+      color: #131B2B;
+    }
+
+    .st-done {
+      background: #2F4A63;
+      color: #ffffff;
+    }
+
+    .st-issue {
+      background: #fee2e2;
+      color: #991b1b;
+    }
 
     .sku-tag {
       display: inline-block;
@@ -499,16 +906,56 @@
       font-weight: 600;
       color: var(--ink-2);
     }
-    .muted { font-size: 12px; color: var(--muted); }
+
+    .muted {
+      font-size: 12px;
+      color: var(--muted);
+    }
 
     /* Role Manifest Cards (Gudang / Sopir / Mobile) */
-    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
-    .m-card { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
-    .item-mini { background: rgba(249, 250, 251, 0.9); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; }
-    .item-mini div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dashed var(--line); }
-    .item-mini div:last-child { border-bottom: 0; }
-    .m-actions { display: flex; gap: 8px; margin-top: auto; }
-    .m-actions .btn { flex: 1; min-height: 44px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+
+    .m-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item-mini {
+      background: rgba(249, 250, 251, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+
+    .item-mini div {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .item-mini div:last-child {
+      border-bottom: 0;
+    }
+
+    .m-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .m-actions .btn {
+      flex: 1;
+      min-height: 44px;
+    }
 
     /* Dialog */
     dialog {
@@ -522,17 +969,79 @@
       background: #fff;
       color: var(--ink);
     }
-    dialog::backdrop { background: rgba(17, 24, 39, 0.45); backdrop-filter: blur(3px); }
-    .dlg-head { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--line); background: #f9fafb; }
-    .dlg-head h3 { margin: 0; font-size: 16px; font-weight: 700; }
-    .dlg-body { padding: 18px 20px; overflow-y: auto; max-height: calc(90vh - 60px); }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .box { background: #f9fafb; border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: 12.5px; }
-    .box div + div { margin-top: 3px; }
-    .log-item { border-left: 2px solid #d1d5db; padding: 2px 0 10px 12px; margin-left: 4px; font-size: 12.5px; }
-    .sig-pad { border: 1.5px dashed #9ca3af; border-radius: 10px; background: #fff; touch-action: none; width: 100%; height: 125px; cursor: crosshair; }
-    .warn-row { background: #fffbeb; }
-    .err { color: #b91c1c; font-size: 12.5px; font-weight: 600; margin: 8px 0 0; }
+
+    dialog::backdrop {
+      background: rgba(17, 24, 39, 0.45);
+      backdrop-filter: blur(3px);
+    }
+
+    .dlg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      background: #f9fafb;
+    }
+
+    .dlg-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .dlg-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      max-height: calc(90vh - 60px);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .box {
+      background: #f9fafb;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+    }
+
+    .box div+div {
+      margin-top: 3px;
+    }
+
+    .log-item {
+      border-left: 2px solid #d1d5db;
+      padding: 2px 0 10px 12px;
+      margin-left: 4px;
+      font-size: 12.5px;
+    }
+
+    .sig-pad {
+      border: 1.5px dashed #9ca3af;
+      border-radius: 10px;
+      background: #fff;
+      touch-action: none;
+      width: 100%;
+      height: 125px;
+      cursor: crosshair;
+    }
+
+    .warn-row {
+      background: #fffbeb;
+    }
+
+    .err {
+      color: #b91c1c;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin: 8px 0 0;
+    }
 
     .toast {
       position: fixed;
@@ -550,7 +1059,11 @@
       transition: opacity 150ms ease, transform 150ms ease;
       z-index: 50;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     /* Login Split Card Layout (Aligned with App Palette) */
     .sr-only {
@@ -564,6 +1077,7 @@
       white-space: nowrap;
       border: 0;
     }
+
     .login-wall {
       position: fixed;
       inset: 0;
@@ -574,11 +1088,15 @@
       z-index: 100;
       overflow-y: auto;
     }
-    .login-wall.hidden { display: none; }
+
+    .login-wall.hidden {
+      display: none;
+    }
+
     .login-shell {
+      position: relative;
       width: min(920px, 100%);
-      background: var(--card);
-      border: 1px solid var(--card-border);
+      background: transparent;
       border-radius: 24px;
       box-shadow: 0 20px 48px rgba(19, 27, 43, 0.08);
       display: grid;
@@ -587,8 +1105,29 @@
       overflow: visible;
       animation: cardEnter 260ms ease-out;
     }
+
+    .login-ring-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 49.02%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .login-ring-back {
+      z-index: 1;
+    }
+
+    .login-ring-front {
+      z-index: 3;
+    }
+
     .login-aside {
       position: relative;
+      z-index: 2;
       overflow: visible;
       border-radius: 24px 0 0 24px;
       background:
@@ -603,10 +1142,12 @@
       justify-content: space-between;
       min-height: 520px;
     }
+
     .login-aside-copy {
       position: relative;
       z-index: 2;
     }
+
     .login-aside h2 {
       margin: 0 0 10px;
       font-size: 24px;
@@ -615,6 +1156,7 @@
       letter-spacing: -0.02em;
       color: #ffffff;
     }
+
     .login-aside p {
       margin: 0;
       font-size: 13px;
@@ -622,31 +1164,66 @@
       color: #cbd5e1;
       max-width: 280px;
     }
+
     .login-aside-stage {
       position: relative;
-      margin: 6px -16px -14px -78px;
-      width: calc(100% + 94px);
+      margin: 0 0 42px -24px;
+      width: calc(100% + 28px);
       pointer-events: none;
       user-select: none;
     }
-    .login-road-svg {
+
+    .login-3d-img {
       display: block;
       width: 100%;
       height: auto;
-      overflow: visible;
+      max-height: 275px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 22px rgba(11, 18, 32, 0.28));
     }
+
+    @keyframes scFloat {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
     @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
+
     .login-card {
+      position: relative;
+      z-index: 4;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-left: 0;
+      border-radius: 0 24px 24px 0;
       padding: 38px 40px 34px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 14px;
     }
-    .login-head { margin-bottom: 4px; }
+
+    .login-head {
+      margin-bottom: 4px;
+    }
+
     .login-head h1 {
       margin: 0 0 4px;
       font-size: 25px;
@@ -654,7 +1231,13 @@
       letter-spacing: -0.02em;
       color: var(--ink);
     }
-    .login-head p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .login-head p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
     .login-label {
       display: block;
       font-size: 12px;
@@ -662,6 +1245,7 @@
       color: var(--ink);
       margin-bottom: 6px;
     }
+
     .login-field {
       width: 100%;
       min-height: 46px;
@@ -674,18 +1258,27 @@
       color: var(--ink);
       transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
     }
-    .login-field::placeholder { color: #94a3b8; }
+
+    .login-field::placeholder {
+      color: #94a3b8;
+    }
+
     .login-field:focus {
       outline: none;
       background: #ffffff;
       border-color: var(--secondary);
       box-shadow: 0 0 0 3px rgba(47, 74, 99, 0.14);
     }
+
     .login-pass-wrap {
       position: relative;
       display: block;
     }
-    .login-pass-wrap .login-field { padding-right: 44px; }
+
+    .login-pass-wrap .login-field {
+      padding-right: 44px;
+    }
+
     .login-pass-eye {
       position: absolute;
       right: 6px;
@@ -701,7 +1294,11 @@
       cursor: pointer;
       border-radius: 8px;
     }
-    .login-pass-eye:hover { color: var(--ink); }
+
+    .login-pass-eye:hover {
+      color: var(--ink);
+    }
+
     .login-btn-primary {
       width: 100%;
       min-height: 46px;
@@ -715,8 +1312,15 @@
       cursor: pointer;
       transition: background 150ms ease, transform 120ms ease;
     }
-    .login-btn-primary:hover { background: var(--secondary); }
-    .login-btn-primary:active { transform: scale(0.99); }
+
+    .login-btn-primary:hover {
+      background: var(--secondary);
+    }
+
+    .login-btn-primary:active {
+      transform: scale(0.99);
+    }
+
     .login-divider {
       display: flex;
       align-items: center;
@@ -725,6 +1329,7 @@
       color: var(--muted);
       margin-top: 2px;
     }
+
     .login-divider::before,
     .login-divider::after {
       content: "";
@@ -732,7 +1337,13 @@
       height: 1px;
       background: var(--line);
     }
-    .quick-accounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    .quick-accounts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
     .quick-acc-btn {
       border: 1px solid var(--line);
       background: #ffffff;
@@ -745,19 +1356,74 @@
       color: var(--ink);
       transition: border-color 140ms ease, background 140ms ease;
     }
-    .quick-acc-btn:hover { background: #f0f6f8; border-color: var(--tertiary); }
-    .quick-acc-btn b { display: block; font-size: 12px; font-weight: 600; }
-    .quick-acc-btn span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .quick-acc-btn:hover {
+      background: #f0f6f8;
+      border-color: var(--tertiary);
+    }
+
+    .quick-acc-btn b {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .quick-acc-btn span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     @media (max-width: 820px) {
-      .login-shell { grid-template-columns: 1fr; border-radius: 20px; overflow: hidden; }
-      .login-aside { min-height: auto; border-radius: 0; padding: 26px 24px 14px; }
-      .login-aside-stage { margin: 8px 0 -4px; width: 100%; }
-      .login-card { padding: 26px 22px 24px; }
+      .login-shell {
+        grid-template-columns: 1fr;
+        border-radius: 20px;
+        overflow: hidden;
+        background: var(--card);
+        border: 1px solid var(--card-border);
+      }
+
+      .login-ring-svg {
+        display: none;
+      }
+
+      .login-aside {
+        min-height: auto;
+        border-radius: 0;
+        padding: 26px 24px 12px;
+      }
+
+      .login-aside-stage {
+        margin: 4px 0 -8px;
+        width: 100%;
+      }
+
+      .login-3d-img {
+        max-height: 230px;
+      }
+
+      .login-card {
+        border: 0;
+        border-radius: 0;
+        padding: 26px 22px 24px;
+      }
     }
+
     @media (prefers-reduced-motion: reduce) {
-      .login-shell { animation: none; }
+
+      .login-shell,
+      .login-3d-img {
+        animation: none;
+      }
     }
-    .role-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    .role-pick {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
     .role-opt {
       border: 1px solid var(--line);
       background: rgba(255, 255, 255, 0.8);
@@ -771,7 +1437,14 @@
       color: var(--muted);
       transition: all 140ms ease;
     }
-    .role-opt.active { background: #CFEAE0; color: #131B2B; border-color: #5B91A3; font-weight: 700; }
+
+    .role-opt.active {
+      background: #CFEAE0;
+      color: #131B2B;
+      border-color: #5B91A3;
+      font-weight: 700;
+    }
+
     .role-banner {
       padding: 12px 16px;
       border-radius: 14px;
@@ -782,13 +1455,34 @@
       gap: 10px;
       font-size: 13px;
     }
-    .banner-gudang { background: var(--amber-soft); color: var(--amber-ink); border: 1px solid #fde68a; }
-    .banner-sopir { background: var(--purple-soft); color: #5b21b6; border: 1px solid #ddd6fe; }
 
-    .mobile-only { display: none; }
-    .print-only { display: none; }
+    .banner-gudang {
+      background: var(--amber-soft);
+      color: var(--amber-ink);
+      border: 1px solid #fde68a;
+    }
+
+    .banner-sopir {
+      background: var(--purple-soft);
+      color: #5b21b6;
+      border: 1px solid #ddd6fe;
+    }
+
+    .mobile-only {
+      display: none;
+    }
+
+    .print-only {
+      display: none;
+    }
+
     @media (max-width: 960px) {
-      .shell { grid-template-columns: 1fr; padding: 12px 14px 32px; gap: 14px; }
+      .shell {
+        grid-template-columns: 1fr;
+        padding: 12px 14px 32px;
+        gap: 14px;
+      }
+
       .sidebar {
         position: static;
         min-height: 0;
@@ -799,65 +1493,254 @@
         padding: 4px 0 8px;
         border-bottom: 1px solid var(--line);
       }
-      .side-nav { flex-direction: row; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
-      .side-nav button { width: auto; white-space: nowrap; min-height: 38px; padding: 8px 14px; }
-      .side-foot { border-top: 0; padding-top: 0; }
-      .overview { grid-template-columns: 1fr; gap: 14px; }
+
+      .side-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+      }
+
+      .side-nav button {
+        width: auto;
+        white-space: nowrap;
+        min-height: 38px;
+        padding: 8px 14px;
+      }
+
+      .side-foot {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .overview {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
     }
+
     @media (max-width: 720px) {
-      body { font-size: 13px; }
-      .shell { padding: 10px 10px 24px; }
-      .brand span { font-size: 15px; }
-      .topbar { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 12px; }
-      .top-title { font-size: 12px; }
-      .top-right { justify-content: flex-end; }
-      .user-pill { width: 100%; justify-content: space-between; }
-      
-      .spot-card { padding: 16px 14px; }
-      .spot-id { font-size: 19px; }
-      .spot-actions .btn { flex: 1 1 calc(50% - 6px); min-height: 42px; font-size: 12.5px; }
-      
-      .telemetry { grid-template-columns: 1fr; gap: 10px; }
-      .tele-wide { grid-column: auto; }
-      .lime-card, .tele-card, .map-card { padding: 14px; }
-      .map-svg-wrap svg { height: 160px; }
-      
-      .orders-card { padding: 14px; }
-      .orders-head { flex-direction: column; align-items: flex-start; gap: 8px; }
-      .seg-tabs { width: 100%; overflow-x: auto; padding-bottom: 4px; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
-      .seg-tabs button { flex: 0 0 auto; white-space: nowrap; padding: 6px 10px; font-size: 11.5px; }
-      
-      .do-strip { padding-bottom: 8px; }
-      .do-chip { flex: 0 0 185px; padding: 8px 12px; }
-      
-      .cards { grid-template-columns: 1fr; }
-      .m-card { padding: 14px; }
-      
-      .spot-info, .grid-2 { grid-template-columns: 1fr; }
-      .desktop-only { display: none; }
-      .mobile-only { display: block; }
-      
-      dialog { width: 95vw; border-radius: 14px; }
-      .dlg-head { padding: 12px 14px; }
-      .dlg-body { padding: 14px; }
-      .sig-pad { height: 110px; }
+      body {
+        font-size: 13px;
+      }
+
+      .shell {
+        padding: 10px 10px 24px;
+      }
+
+      .brand span {
+        font-size: 15px;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .top-title {
+        font-size: 12px;
+      }
+
+      .top-right {
+        justify-content: flex-end;
+      }
+
+      .user-pill {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .spot-card {
+        padding: 16px 14px;
+      }
+
+      .spot-id {
+        font-size: 19px;
+      }
+
+      .spot-actions .btn {
+        flex: 1 1 calc(50% - 6px);
+        min-height: 42px;
+        font-size: 12.5px;
+      }
+
+      .telemetry {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .tele-wide {
+        grid-column: auto;
+      }
+
+      .lime-card,
+      .tele-card,
+      .map-card {
+        padding: 14px;
+      }
+
+      .map-svg-wrap svg {
+        height: 160px;
+      }
+
+      .orders-card {
+        padding: 14px;
+      }
+
+      .orders-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .seg-tabs {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .seg-tabs button {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 6px 10px;
+        font-size: 11.5px;
+      }
+
+      .do-strip {
+        padding-bottom: 8px;
+      }
+
+      .do-chip {
+        flex: 0 0 185px;
+        padding: 8px 12px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .m-card {
+        padding: 14px;
+      }
+
+      .spot-info,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .desktop-only {
+        display: none;
+      }
+
+      .mobile-only {
+        display: block;
+      }
+
+      dialog {
+        width: 95vw;
+        border-radius: 14px;
+      }
+
+      .dlg-head {
+        padding: 12px 14px;
+      }
+
+      .dlg-body {
+        padding: 14px;
+      }
+
+      .sig-pad {
+        height: 110px;
+      }
     }
+
     @media print {
-      .sidebar, .topbar, .overview, .do-strip, .tools, .no-print, .toast { display: none !important; }
-      .print-only { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; text-align: center; font-size: 12px; }
-      .print-sign { border-top: 1px solid #111827; margin-top: 46px; padding-top: 6px; }
-      body { background: #fff; }
-      .shell { display: block; padding: 0; }
-      dialog { position: static; border: 0; box-shadow: none; width: 100%; max-height: none; }
-      .dlg-body { max-height: none; overflow: visible; padding: 0; }
+
+      .sidebar,
+      .topbar,
+      .overview,
+      .do-strip,
+      .tools,
+      .no-print,
+      .toast {
+        display: none !important;
+      }
+
+      .print-only {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 28px;
+        text-align: center;
+        font-size: 12px;
+      }
+
+      .print-sign {
+        border-top: 1px solid #111827;
+        margin-top: 46px;
+        padding-top: 6px;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .shell {
+        display: block;
+        padding: 0;
+      }
+
+      dialog {
+        position: static;
+        border: 0;
+        box-shadow: none;
+        width: 100%;
+        max-height: none;
+      }
+
+      .dlg-body {
+        max-height: none;
+        overflow: visible;
+        padding: 0;
+      }
     }
+
     /* Parallax, Pinned Section & Horizontal Scroll */
-    .overview, .telemetry { will-change: transform; transition: transform 80ms linear; }
-    .orders-head { position: sticky; top: 12px; z-index: 15; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); }
-    .do-strip { scroll-snap-type: x mandatory; scroll-behavior: smooth; overflow-x: auto; scrollbar-width: thin; }
-    .do-chip { scroll-snap-align: start; flex: 0 0 auto; }
+    .overview,
+    .telemetry {
+      will-change: transform;
+      transition: transform 80ms linear;
+    }
+
+    .orders-head {
+      position: sticky;
+      top: 12px;
+      z-index: 15;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+
+    .do-strip {
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .do-chip {
+      scroll-snap-align: start;
+      flex: 0 0 auto;
+    }
   </style>
 </head>
+
 <body>
   <div class="shell">
     <aside class="sidebar">
@@ -869,9 +1752,12 @@
 
     <div class="main-col">
       <header class="topbar">
-        <div class="top-title" style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)"><span style="width:7px;height:7px;border-radius:50%;background:#16a34a;display:inline-block"></span><span style="color:var(--ink);font-weight:600">Operasional DO</span><span>· Sinkronisasi ITB POS</span></div>
+        <div class="top-title" style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)"><span
+            style="width:7px;height:7px;border-radius:50%;background:#16a34a;display:inline-block"></span><span
+            style="color:var(--ink);font-weight:600">Operasional DO</span><span>· Sinkronisasi ITB POS</span></div>
         <div class="top-right">
-          <a href="demo-video.html" class="btn secondary sm" style="text-decoration:none;border-radius:999px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px">
+          <a href="demo-video.html" class="btn secondary sm"
+            style="text-decoration:none;border-radius:999px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px">
             <span style="color:#ef4444">●</span> Tonton Video Demo
           </a>
           <div class="user-pill">
@@ -880,7 +1766,8 @@
               <b id="userName">Rina</b>
               <span id="userRoleLbl" class="muted" style="font-size:11.5px;font-weight:600">Kasir · ITB POS</span>
             </div>
-            <button type="button" class="btn secondary sm" style="min-height:28px;padding:3px 10px;border-radius:999px" onclick="logout()">Keluar</button>
+            <button type="button" class="btn secondary sm" style="min-height:28px;padding:3px 10px;border-radius:999px"
+              onclick="logout()">Keluar</button>
           </div>
         </div>
       </header>
@@ -899,85 +1786,66 @@
 
   <div id="loginWall" class="login-wall">
     <div class="login-shell">
+      <!-- Back arc of 3D black asphalt ring (passes behind left panel) -->
+      <svg class="login-ring-svg login-ring-back" viewBox="0 0 440 520" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+        <defs>
+          <path id="ringBackArc" d="M -68 352 C -76 292, 42 222, 200 205 C 345 190, 465 212, 472 268" />
+        </defs>
+        <use href="#ringBackArc" transform="translate(0, 7)" stroke="#090e17" stroke-width="44" stroke-linecap="round" />
+        <use href="#ringBackArc" stroke="#475569" stroke-width="44" stroke-linecap="round" />
+        <use href="#ringBackArc" stroke="#181e29" stroke-width="38" stroke-linecap="round" />
+        <use href="#ringBackArc" stroke="#e2e8f0" stroke-width="2.2" stroke-dasharray="11 11" stroke-linecap="round" opacity="0.75" />
+      </svg>
+
       <div class="login-aside">
         <div class="login-aside-copy">
           <h2>Kontrol Penuh Pengiriman Material</h2>
           <p>Sinkronisasi faktur ITB POS, verifikasi gudang, hingga bukti serah terima armada dalam satu alur.</p>
         </div>
         <div class="login-aside-stage" aria-hidden="true">
-          <svg class="login-road-svg" viewBox="-20 10 490 310" fill="none">
-            <defs>
-              <path id="asphaltRoadPath" d="M 155 54 L 365 54 C 436 54, 436 146, 365 148 L 235 154 C 156 158, 138 194, 128 228 C 116 268, 66 284, 28 256 C -10 228, -2 138, 48 92 C 78 64, 114 54, 155 54 Z" />
-              <filter id="roadShadow" x="-20%" y="-20%" width="140%" height="150%">
-                <feDropShadow dx="0" dy="12" stdDeviation="8" flood-color="#070c16" flood-opacity="0.34" />
-              </filter>
-            </defs>
-
-            <!-- Mini 3D Warehouse Hub inside upper loop -->
-            <g transform="translate(215, 76)">
-              <rect x="6" y="18" width="68" height="34" rx="4" fill="#243b55" stroke="#5B91A3" stroke-width="1.5" />
-              <path d="M2 20 L40 2 L78 20 Z" fill="#CFEAE0" />
-              <rect x="24" y="30" width="32" height="22" rx="2" fill="#131B2B" />
-              <line x1="24" y1="38" x2="56" y2="38" stroke="#5B91A3" stroke-width="1.5" />
-              <line x1="24" y1="45" x2="56" y2="45" stroke="#5B91A3" stroke-width="1.5" />
-            </g>
-
-            <!-- Mini 3D Material Pallet Stack at bottom-right -->
-            <g transform="translate(210, 214)">
-              <rect x="0" y="34" width="64" height="9" rx="2" fill="#b48354" />
-              <rect x="6" y="43" width="10" height="5" rx="1" fill="#8c6138" />
-              <rect x="27" y="43" width="10" height="5" rx="1" fill="#8c6138" />
-              <rect x="48" y="43" width="10" height="5" rx="1" fill="#8c6138" />
-              <rect x="6" y="14" width="24" height="20" rx="3" fill="#d97757" stroke="#b95839" stroke-width="1" />
-              <rect x="34" y="16" width="24" height="18" rx="3" fill="#e2b887" stroke="#c0915e" stroke-width="1" />
-              <rect x="18" y="0" width="24" height="16" rx="3" fill="#CFEAE0" stroke="#5B91A3" stroke-width="1" />
-            </g>
-
-            <!-- 3D Black Asphalt Road Layers -->
-            <g filter="url(#roadShadow)">
-              <!-- 3D Extruded Sidewall / Curb Thickness -->
-              <use href="#asphaltRoadPath" transform="translate(0, 7)" stroke="#090e17" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Outer Concrete Curb -->
-              <use href="#asphaltRoadPath" stroke="#475569" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Black Asphalt Surface -->
-              <use href="#asphaltRoadPath" stroke="#181e29" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Inner Asphalt Crown -->
-              <use href="#asphaltRoadPath" stroke="#222a38" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Dashed Center Line -->
-              <use href="#asphaltRoadPath" stroke="#e2e8f0" stroke-width="2.4" stroke-dasharray="11 11" stroke-linecap="round" opacity="0.85" />
-            </g>
-
-            <!-- 3D Pickup Truck Driving Directly on Top of the Asphalt Road -->
-            <g>
-              <animateMotion dur="11s" repeatCount="indefinite" rotate="auto">
-                <mpath href="#asphaltRoadPath" />
-              </animateMotion>
-              <!-- Ground shadow -->
-              <ellipse cx="0" cy="4" rx="22" ry="12" fill="#070c16" opacity="0.45" />
-              <!-- Tires -->
-              <rect x="-15" y="-11" width="9" height="4" rx="2" fill="#0b0f17" />
-              <rect x="8" y="-11" width="9" height="4" rx="2" fill="#0b0f17" />
-              <rect x="-15" y="7" width="9" height="4" rx="2" fill="#0b0f17" />
-              <rect x="8" y="7" width="9" height="4" rx="2" fill="#0b0f17" />
-              <!-- Pickup Cargo Bed (back) -->
-              <rect x="-21" y="-9" width="22" height="18" rx="3" fill="#5B91A3" stroke="#131B2B" stroke-width="1" />
-              <rect x="-19" y="-7" width="16" height="14" rx="2" fill="#2F4A63" />
-              <!-- Material cargo inside pickup bed (bricks & box) -->
-              <rect x="-17" y="-5" width="7" height="6" rx="1.5" fill="#d97757" />
-              <rect x="-17" y="2" width="11" height="4.5" rx="1" fill="#e2b887" />
-              <rect x="-8" y="-5" width="5" height="6" rx="1" fill="#CFEAE0" />
-              <!-- Pickup Cab (front, facing +X) -->
-              <path d="M 1 -9 H 16 C 19 -9, 21 -7, 21 -4 V 4 C 21 7, 19 9, 16 9 H 1 Z" fill="#ffffff" stroke="#131B2B" stroke-width="1" />
-              <!-- Windshield & Side Windows -->
-              <path d="M 9 -7 H 15 C 16.5 -7, 17.5 -5.5, 17.5 -4 V 4 C 17.5 5.5, 16.5 7, 15 7 H 9 Z" fill="#CFEAE0" />
-              <rect x="2" y="-6.5" width="7" height="13" rx="2" fill="#e2e8f0" />
-              <!-- Headlights -->
-              <rect x="19.5" y="-7" width="2" height="4" rx="1" fill="#fde047" />
-              <rect x="19.5" y="3" width="2" height="4" rx="1" fill="#fde047" />
-            </g>
-          </svg>
+          <img class="login-3d-img" src="login-3d-cluster.png" alt="Ilustrasi 3D supply chain dan pengiriman material">
         </div>
       </div>
+
+      <!-- Front arc of 3D black asphalt ring + static pickup truck turning outside left border -->
+      <svg class="login-ring-svg login-ring-front" viewBox="0 0 440 520" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+        <defs>
+          <path id="ringFrontArc" d="M -68 352 C -74 398, 22 418, 178 390 C 318 365, 438 318, 462 278" />
+          <filter id="ringShadow" x="-25%" y="-25%" width="150%" height="160%">
+            <feDropShadow dx="0" dy="12" stdDeviation="8" flood-color="#070c16" flood-opacity="0.34" />
+          </filter>
+        </defs>
+        <g filter="url(#ringShadow)">
+          <use href="#ringFrontArc" transform="translate(0, 8)" stroke="#090e17" stroke-width="46" stroke-linecap="round" />
+          <use href="#ringFrontArc" stroke="#475569" stroke-width="46" stroke-linecap="round" />
+          <use href="#ringFrontArc" stroke="#181e29" stroke-width="40" stroke-linecap="round" />
+          <use href="#ringFrontArc" stroke="#222a38" stroke-width="30" stroke-linecap="round" />
+          <use href="#ringFrontArc" stroke="#e2e8f0" stroke-width="2.4" stroke-dasharray="11 11" stroke-linecap="round" opacity="0.88" />
+        </g>
+
+        <!-- Static 3D Pickup Truck turning on the outer-left curve outside the box border -->
+        <g transform="translate(-52, 378) rotate(32) scale(1.18)" filter="url(#ringShadow)">
+          <ellipse cx="0" cy="4" rx="22" ry="12" fill="#070c16" opacity="0.45" />
+          <!-- Tires -->
+          <rect x="-15" y="-11" width="9" height="4" rx="2" fill="#0b0f17" />
+          <rect x="8" y="-11" width="9" height="4" rx="2" fill="#0b0f17" />
+          <rect x="-15" y="7" width="9" height="4" rx="2" fill="#0b0f17" />
+          <rect x="8" y="7" width="9" height="4" rx="2" fill="#0b0f17" />
+          <!-- Pickup Cargo Bed -->
+          <rect x="-21" y="-9" width="22" height="18" rx="3" fill="#5B91A3" stroke="#131B2B" stroke-width="1" />
+          <rect x="-19" y="-7" width="16" height="14" rx="2" fill="#2F4A63" />
+          <!-- Material cargo inside bed -->
+          <rect x="-17" y="-5" width="7" height="6" rx="1.5" fill="#d97757" />
+          <rect x="-17" y="2" width="11" height="4.5" rx="1" fill="#e2b887" />
+          <rect x="-8" y="-5" width="5" height="6" rx="1" fill="#CFEAE0" />
+          <!-- Pickup Cab -->
+          <path d="M 1 -9 H 16 C 19 -9, 21 -7, 21 -4 V 4 C 21 7, 19 9, 16 9 H 1 Z" fill="#ffffff" stroke="#131B2B" stroke-width="1" />
+          <path d="M 9 -7 H 15 C 16.5 -7, 17.5 -5.5, 17.5 -4 V 4 C 17.5 5.5, 16.5 7, 15 7 H 9 Z" fill="#CFEAE0" />
+          <rect x="2" y="-6.5" width="7" height="13" rx="2" fill="#e2e8f0" />
+          <rect x="19.5" y="-7" width="2" height="4" rx="1" fill="#fde047" />
+          <rect x="19.5" y="3" width="2" height="4" rx="1" fill="#fde047" />
+        </g>
+      </svg>
       <form class="login-card" onsubmit="submitLogin(event)">
         <div class="login-head">
           <h1>Masuk</h1>
@@ -985,14 +1853,20 @@
         </div>
         <div>
           <label for="loginUser" class="login-label">Username</label>
-          <input id="loginUser" class="login-field" type="text" placeholder="Contoh: kasir1" autocomplete="username" required>
+          <input id="loginUser" class="login-field" type="text" placeholder="Contoh: kasir1" autocomplete="username"
+            required>
         </div>
         <div>
           <label for="loginPass" class="login-label">Password</label>
           <div class="login-pass-wrap">
-            <input id="loginPass" class="login-field" type="password" placeholder="Masukkan password" autocomplete="current-password" required>
+            <input id="loginPass" class="login-field" type="password" placeholder="Masukkan password"
+              autocomplete="current-password" required>
             <button type="button" class="login-pass-eye" onclick="toggleLoginPass()" aria-label="Tampilkan password">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
             </button>
           </div>
         </div>
@@ -1000,9 +1874,12 @@
         <button type="submit" class="login-btn-primary">Masuk</button>
         <div class="login-divider">Atau pilih cepat akun</div>
         <div class="quick-accounts">
-          <button type="button" class="quick-acc-btn" onclick="fillLogin('kasir1')"><b>kasir1</b><span>Kasir · ITB POS</span></button>
-          <button type="button" class="quick-acc-btn" onclick="fillLogin('gudang1')"><b>gudang1</b><span>Petugas Gudang</span></button>
-          <button type="button" class="quick-acc-btn" onclick="fillLogin('sopir1')"><b>sopir1</b><span>Sopir Armada</span></button>
+          <button type="button" class="quick-acc-btn" onclick="fillLogin('kasir1')"><b>kasir1</b><span>Kasir · ITB
+              POS</span></button>
+          <button type="button" class="quick-acc-btn" onclick="fillLogin('gudang1')"><b>gudang1</b><span>Petugas
+              Gudang</span></button>
+          <button type="button" class="quick-acc-btn" onclick="fillLogin('sopir1')"><b>sopir1</b><span>Sopir
+              Armada</span></button>
         </div>
       </form>
     </div>
@@ -1010,38 +1887,38 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script>
-const STORAGE_KEY = 'tb-do-itbpos-v2';
-const STATUS_FLOW = ['Menunggu Cek Gudang', 'Sedang Dicek Gudang', 'Siap Dikirim', 'Dalam Pengiriman', 'Terkirim'];
-const STATUS_META = {
-  'Menunggu Cek Gudang': 'st-wait',
-  'Sedang Dicek Gudang': 'st-check',
-  'Siap Dikirim': 'st-ready',
-  'Dalam Pengiriman': 'st-ship',
-  'Terkirim': 'st-done',
-  'Bermasalah': 'st-issue'
-};
+  <script>
+    const STORAGE_KEY = 'tb-do-itbpos-v2';
+    const STATUS_FLOW = ['Menunggu Cek Gudang', 'Sedang Dicek Gudang', 'Siap Dikirim', 'Dalam Pengiriman', 'Terkirim'];
+    const STATUS_META = {
+      'Menunggu Cek Gudang': 'st-wait',
+      'Sedang Dicek Gudang': 'st-check',
+      'Siap Dikirim': 'st-ready',
+      'Dalam Pengiriman': 'st-ship',
+      'Terkirim': 'st-done',
+      'Bermasalah': 'st-issue'
+    };
 
-const ROLES = {
-  kasir: { init: 'RN', name: 'Rina', label: 'Kasir · ITB POS', user: 'Rina (Kasir 1)', pages: ['Dashboard', 'Log DO'] },
-  gudang: { init: 'BD', name: 'Budi', label: 'Petugas Gudang', user: 'Budi (Kepala Gudang)', pages: ['Antrean Gudang', 'Dashboard', 'Log DO'] },
-  sopir: { init: 'DD', name: 'Dedi', label: 'Sopir Armada', user: 'Dedi (Armada B 9281)', pages: ['Tugas Sopir', 'Dashboard'] }
-};
+    const ROLES = {
+      kasir: { init: 'RN', name: 'Rina', label: 'Kasir · ITB POS', user: 'Rina (Kasir 1)', pages: ['Dashboard', 'Log DO'] },
+      gudang: { init: 'BD', name: 'Budi', label: 'Petugas Gudang', user: 'Budi (Kepala Gudang)', pages: ['Antrean Gudang', 'Dashboard', 'Log DO'] },
+      sopir: { init: 'DD', name: 'Dedi', label: 'Sopir Armada', user: 'Dedi (Armada B 9281)', pages: ['Tugas Sopir', 'Dashboard'] }
+    };
 
-// shortcut: hardcoded demo accounts, swap to API auth when backend exists
-const ACCOUNTS = {
-  kasir1: { password: '1234', role: 'kasir' },
-  gudang1: { password: '1234', role: 'gudang' },
-  sopir1: { password: '1234', role: 'sopir' }
-};
+    // shortcut: hardcoded demo accounts, swap to API auth when backend exists
+    const ACCOUNTS = {
+      kasir1: { password: '1234', role: 'kasir' },
+      gudang1: { password: '1234', role: 'gudang' },
+      sopir1: { password: '1234', role: 'sopir' }
+    };
 
-const BIG_ICONS = {
-  check: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
-  truck: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>',
-  pos: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h6"/></svg>'
-};
+    const BIG_ICONS = {
+      check: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+      truck: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>',
+      pos: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h6"/></svg>'
+    };
 
-const MINI_TRUCK_SVG = `
+    const MINI_TRUCK_SVG = `
 <svg class="route-truck" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <path d="M14 8H40L36 30H14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M38 14H46C51 14 55 18 55 23V30H48" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1051,171 +1928,171 @@ const MINI_TRUCK_SVG = `
   <circle cx="44" cy="32" r="5" fill="#fff" stroke="currentColor" stroke-width="3.2"/>
 </svg>`;
 
-const TRACK_COLOR = {
-  'Menunggu Cek Gudang': '#5B91A3',
-  'Sedang Dicek Gudang': '#16a34a',
-  'Siap Dikirim': '#16a34a',
-  'Dalam Pengiriman': '#15803d',
-  'Terkirim': '#166534',
-  'Bermasalah': '#dc2626'
-};
+    const TRACK_COLOR = {
+      'Menunggu Cek Gudang': '#5B91A3',
+      'Sedang Dicek Gudang': '#16a34a',
+      'Siap Dikirim': '#16a34a',
+      'Dalam Pengiriman': '#15803d',
+      'Terkirim': '#166534',
+      'Bermasalah': '#dc2626'
+    };
 
-function getOrderPct(st) {
-  if (st === 'Bermasalah') return 35;
-  const idx = Math.max(0, STATUS_FLOW.indexOf(st || 'Menunggu Cek Gudang'));
-  return Math.min(100, Math.round(((idx + 1) / STATUS_FLOW.length) * 100));
-}
+    function getOrderPct(st) {
+      if (st === 'Bermasalah') return 35;
+      const idx = Math.max(0, STATUS_FLOW.indexOf(st || 'Menunggu Cek Gudang'));
+      return Math.min(100, Math.round(((idx + 1) / STATUS_FLOW.length) * 100));
+    }
 
-const PROGRESS_DESC = {
-  'Menunggu Cek Gudang': 'Tahap 1/5 · Menunggu pengecekan barang di gudang',
-  'Sedang Dicek Gudang': 'Tahap 2/5 · Petugas gudang sedang memverifikasi SKU',
-  'Siap Dikirim': 'Tahap 3/5 · Lolos cek & DO terbit, siap dimuat ke truk',
-  'Dalam Pengiriman': 'Tahap 4/5 · Truk sedang menuju lokasi pelanggan',
-  'Terkirim': 'Tahap 5/5 · Barang sudah diterima di lokasi',
-  'Bermasalah': 'Tertahan · Ada selisih/kendala stok di gudang'
-};
-const NAV_ICONS = {
-  'Dashboard': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>',
-  'Log DO': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
-  'Antrean Gudang': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
-  'Tugas Sopir': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>'
-};
+    const PROGRESS_DESC = {
+      'Menunggu Cek Gudang': 'Tahap 1/5 · Menunggu pengecekan barang di gudang',
+      'Sedang Dicek Gudang': 'Tahap 2/5 · Petugas gudang sedang memverifikasi SKU',
+      'Siap Dikirim': 'Tahap 3/5 · Lolos cek & DO terbit, siap dimuat ke truk',
+      'Dalam Pengiriman': 'Tahap 4/5 · Truk sedang menuju lokasi pelanggan',
+      'Terkirim': 'Tahap 5/5 · Barang sudah diterima di lokasi',
+      'Bermasalah': 'Tertahan · Ada selisih/kendala stok di gudang'
+    };
+    const NAV_ICONS = {
+      'Dashboard': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>',
+      'Log DO': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
+      'Antrean Gudang': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+      'Tugas Sopir': '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>'
+    };
 
-function seedData() {
-  return {
-    posSeq: 1,
-    doSeq: 1,
-    orders: []
-  };
-}
+    function seedData() {
+      return {
+        posSeq: 1,
+        doSeq: 1,
+        orders: []
+      };
+    }
 
-let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || seedData();
-let loggedIn = false;
-let role = 'kasir';
-let page = 'Dashboard';
-let activeId = state.orders[0]?.posId || '';
-let q = '';
-let statusFilter = '';
-let mapPeriod = 'today';
-let toastTimer = null;
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || seedData();
+    let loggedIn = false;
+    let role = 'kasir';
+    let page = 'Dashboard';
+    let activeId = state.orders[0]?.posId || '';
+    let q = '';
+    let statusFilter = '';
+    let mapPeriod = 'today';
+    let toastTimer = null;
 
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const findOrder = id => state.orders.find(x => x.posId === id || x.doNumber === id);
-const orderLabel = o => o.doNumber ? `#${o.doNumber}` : `${o.posId} (Menunggu DO)`;
-const nowStr = () => {
-  const d = new Date();
-  const p = n => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
-};
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const findOrder = id => state.orders.find(x => x.posId === id || x.doNumber === id);
+    const orderLabel = o => o.doNumber ? `#${o.doNumber}` : `${o.posId} (Menunggu DO)`;
+    const nowStr = () => {
+      const d = new Date();
+      const p = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    };
 
-function notify(msg) {
-  const t = $('toast');
-  if (!t) return;
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
-}
+    function notify(msg) {
+      const t = $('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
 
-function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-function resetDemo() { state = seedData(); activeId = ''; save(); render(); notify('Semua data dikosongkan'); }
-function go(p) { page = p; render(); }
-function selectOrder(id) { activeId = id; render(); }
+    function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function resetDemo() { state = seedData(); activeId = ''; save(); render(); notify('Semua data dikosongkan'); }
+    function go(p) { page = p; render(); }
+    function selectOrder(id) { activeId = id; render(); }
 
-function fillLogin(user) {
-  $('loginUser').value = user;
-  $('loginPass').value = '1234';
-  $('loginErr').textContent = '';
-}
-function toggleLoginPass() {
-  const el = $('loginPass');
-  el.type = el.type === 'password' ? 'text' : 'password';
-}
+    function fillLogin(user) {
+      $('loginUser').value = user;
+      $('loginPass').value = '1234';
+      $('loginErr').textContent = '';
+    }
+    function toggleLoginPass() {
+      const el = $('loginPass');
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
 
-function submitLogin(e) {
-  e.preventDefault();
-  const user = $('loginUser').value.trim().toLowerCase();
-  const pass = $('loginPass').value;
-  const acc = ACCOUNTS[user];
-  if (!acc || acc.password !== pass) {
-    $('loginErr').textContent = 'Username atau password salah.';
-    return;
-  }
-  role = acc.role;
-  loggedIn = true;
-  page = ROLES[role].pages[0];
-  $('loginWall').classList.add('hidden');
-  render();
-  notify(`Login sebagai ${ROLES[role].name} (${ROLES[role].label})`);
-}
+    function submitLogin(e) {
+      e.preventDefault();
+      const user = $('loginUser').value.trim().toLowerCase();
+      const pass = $('loginPass').value;
+      const acc = ACCOUNTS[user];
+      if (!acc || acc.password !== pass) {
+        $('loginErr').textContent = 'Username atau password salah.';
+        return;
+      }
+      role = acc.role;
+      loggedIn = true;
+      page = ROLES[role].pages[0];
+      $('loginWall').classList.add('hidden');
+      render();
+      notify(`Login sebagai ${ROLES[role].name} (${ROLES[role].label})`);
+    }
 
-function logout() {
-  loggedIn = false;
-  $('loginWall').classList.remove('hidden');
-  $('loginUser').value = '';
-  $('loginPass').value = '';
-  $('loginErr').textContent = '';
-}
-function pill(st) { return `<span class="pill ${STATUS_META[st] || 'st-wait'}">${esc(st)}</span>`; }
+    function logout() {
+      loggedIn = false;
+      $('loginWall').classList.remove('hidden');
+      $('loginUser').value = '';
+      $('loginPass').value = '';
+      $('loginErr').textContent = '';
+    }
+    function pill(st) { return `<span class="pill ${STATUS_META[st] || 'st-wait'}">${esc(st)}</span>`; }
 
-function addLog(order, action, note) {
-  order.logs.unshift({ time: nowStr(), actor: ROLES[role].user, role: role.charAt(0).toUpperCase() + role.slice(1), action, note: note || '-' });
-}
+    function addLog(order, action, note) {
+      order.logs.unshift({ time: nowStr(), actor: ROLES[role].user, role: role.charAt(0).toUpperCase() + role.slice(1), action, note: note || '-' });
+    }
 
-function filteredOrders(overrideStatuses) {
-  const term = q.trim().toLowerCase();
-  return state.orders.filter(o => {
-    const matchText = !term || [o.doNumber, o.posId, o.customer, o.address].join(' ').toLowerCase().includes(term);
-    const matchStatus = overrideStatuses ? overrideStatuses.includes(o.status) : (!statusFilter || o.status === statusFilter);
-    return matchText && matchStatus;
-  });
-}
+    function filteredOrders(overrideStatuses) {
+      const term = q.trim().toLowerCase();
+      return state.orders.filter(o => {
+        const matchText = !term || [o.doNumber, o.posId, o.customer, o.address].join(' ').toLowerCase().includes(term);
+        const matchStatus = overrideStatuses ? overrideStatuses.includes(o.status) : (!statusFilter || o.status === statusFilter);
+        return matchText && matchStatus;
+      });
+    }
 
-const MOCK_POS_POOL = [
-  { customer: 'CV Bangun Jaya Klaten', phone: '0812-8899-1122', address: 'Jl. Pemuda No. 45, Klaten', paymentStatus: 'Lunas', items: [{ sku: 'BES-010', name: 'Besi Beton Ø10mm', unit: 'Batang', qty: 40 }, { sku: 'SMN-040', name: 'Semen Gresik 40 kg', unit: 'Sak', qty: 30 }] },
-  { customer: 'Toko Jaya Abadi Solo', phone: '0813-4455-7788', address: 'Jl. Slamet Riyadi No. 112, Surakarta', paymentStatus: 'Lunas', items: [{ sku: 'KRM-400', name: 'Keramik 40x40 Putih', unit: 'Dus', qty: 50 }, { sku: 'CAT-020', name: 'Cat Tembok 20 kg', unit: 'Pail', qty: 8 }] },
-  { customer: 'Proyek Merapi Boyolali', phone: '0815-2233-4455', address: 'Jl. Pandanaran No. 78, Boyolali', paymentStatus: 'Lunas', items: [{ sku: 'PAS-001', name: 'Pasir Merapi', unit: 'Kubik', qty: 10 }, { sku: 'SMN-040', name: 'Semen Gresik 40 kg', unit: 'Sak', qty: 45 }] },
-  { customer: 'PT Lawu Konstruksi', phone: '0817-6655-4433', address: 'Jl. Lawu No. 210, Karanganyar', paymentStatus: 'Lunas', items: [{ sku: 'BJR-075', name: 'Baja Ringan C75', unit: 'Batang', qty: 70 }, { sku: 'ATB-001', name: 'Atap Spandek 0.35mm', unit: 'Lembar', qty: 35 }] },
-  { customer: 'CV Makmur Sukoharjo', phone: '0818-9900-1122', address: 'Jl. Jend. Sudirman No. 34, Sukoharjo', paymentStatus: 'Lunas', items: [{ sku: 'BAT-001', name: 'Bata Ringan Hebel', unit: 'Kubik', qty: 12 }, { sku: 'SMN-040', name: 'Semen Mortar 40 kg', unit: 'Sak', qty: 25 }] },
-  { customer: 'UD Sembada Sleman', phone: '0819-3344-5566', address: 'Jl. Magelang Km 9, Sleman', paymentStatus: 'Lunas', items: [{ sku: 'BES-012', name: 'Besi Beton Ø12mm', unit: 'Batang', qty: 35 }, { sku: 'KWT-001', name: 'Kawat Bendrat', unit: 'Kg', qty: 20 }] },
-  { customer: 'Karya Taman Jogja', phone: '0811-2244-6688', address: 'Jl. Kaliurang Km 5, Yogyakarta', paymentStatus: 'Lunas', items: [{ sku: 'KRM-400', name: 'Keramik Granit 60x60', unit: 'Dus', qty: 40 }, { sku: 'CAT-020', name: 'Cat Eksterior 20 kg', unit: 'Pail', qty: 6 }] },
-  { customer: 'TB Sinar Bantul', phone: '0821-7788-9900', address: 'Jl. Parangtritis Km 7, Bantul', paymentStatus: 'Lunas', items: [{ sku: 'PIP-004', name: 'Pipa PVC 4 Inch', unit: 'Batang', qty: 25 }, { sku: 'SMN-040', name: 'Semen 40 kg', unit: 'Sak', qty: 40 }] },
-  { customer: 'Proyek Handayani', phone: '0822-5566-7788', address: 'Jl. Baron No. 19, Wonosari, Gunungkidul', paymentStatus: 'Lunas', items: [{ sku: 'BJR-075', name: 'Baja Ringan C75', unit: 'Batang', qty: 50 }, { sku: 'BES-010', name: 'Besi Beton Ø10mm', unit: 'Batang', qty: 25 }] },
-  { customer: 'CV Gapura Wonogiri', phone: '0852-1122-3344', address: 'Jl. Ahmad Yani No. 55, Wonogiri', paymentStatus: 'Lunas', items: [{ sku: 'BAT-001', name: 'Bata Ringan Hebel', unit: 'Kubik', qty: 15 }, { sku: 'SMN-040', name: 'Semen Gresik 40 kg', unit: 'Sak', qty: 50 }] }
-];
+    const MOCK_POS_POOL = [
+      { customer: 'CV Bangun Jaya Klaten', phone: '0812-8899-1122', address: 'Jl. Pemuda No. 45, Klaten', paymentStatus: 'Lunas', items: [{ sku: 'BES-010', name: 'Besi Beton Ø10mm', unit: 'Batang', qty: 40 }, { sku: 'SMN-040', name: 'Semen Gresik 40 kg', unit: 'Sak', qty: 30 }] },
+      { customer: 'Toko Jaya Abadi Solo', phone: '0813-4455-7788', address: 'Jl. Slamet Riyadi No. 112, Surakarta', paymentStatus: 'Lunas', items: [{ sku: 'KRM-400', name: 'Keramik 40x40 Putih', unit: 'Dus', qty: 50 }, { sku: 'CAT-020', name: 'Cat Tembok 20 kg', unit: 'Pail', qty: 8 }] },
+      { customer: 'Proyek Merapi Boyolali', phone: '0815-2233-4455', address: 'Jl. Pandanaran No. 78, Boyolali', paymentStatus: 'Lunas', items: [{ sku: 'PAS-001', name: 'Pasir Merapi', unit: 'Kubik', qty: 10 }, { sku: 'SMN-040', name: 'Semen Gresik 40 kg', unit: 'Sak', qty: 45 }] },
+      { customer: 'PT Lawu Konstruksi', phone: '0817-6655-4433', address: 'Jl. Lawu No. 210, Karanganyar', paymentStatus: 'Lunas', items: [{ sku: 'BJR-075', name: 'Baja Ringan C75', unit: 'Batang', qty: 70 }, { sku: 'ATB-001', name: 'Atap Spandek 0.35mm', unit: 'Lembar', qty: 35 }] },
+      { customer: 'CV Makmur Sukoharjo', phone: '0818-9900-1122', address: 'Jl. Jend. Sudirman No. 34, Sukoharjo', paymentStatus: 'Lunas', items: [{ sku: 'BAT-001', name: 'Bata Ringan Hebel', unit: 'Kubik', qty: 12 }, { sku: 'SMN-040', name: 'Semen Mortar 40 kg', unit: 'Sak', qty: 25 }] },
+      { customer: 'UD Sembada Sleman', phone: '0819-3344-5566', address: 'Jl. Magelang Km 9, Sleman', paymentStatus: 'Lunas', items: [{ sku: 'BES-012', name: 'Besi Beton Ø12mm', unit: 'Batang', qty: 35 }, { sku: 'KWT-001', name: 'Kawat Bendrat', unit: 'Kg', qty: 20 }] },
+      { customer: 'Karya Taman Jogja', phone: '0811-2244-6688', address: 'Jl. Kaliurang Km 5, Yogyakarta', paymentStatus: 'Lunas', items: [{ sku: 'KRM-400', name: 'Keramik Granit 60x60', unit: 'Dus', qty: 40 }, { sku: 'CAT-020', name: 'Cat Eksterior 20 kg', unit: 'Pail', qty: 6 }] },
+      { customer: 'TB Sinar Bantul', phone: '0821-7788-9900', address: 'Jl. Parangtritis Km 7, Bantul', paymentStatus: 'Lunas', items: [{ sku: 'PIP-004', name: 'Pipa PVC 4 Inch', unit: 'Batang', qty: 25 }, { sku: 'SMN-040', name: 'Semen 40 kg', unit: 'Sak', qty: 40 }] },
+      { customer: 'Proyek Handayani', phone: '0822-5566-7788', address: 'Jl. Baron No. 19, Wonosari, Gunungkidul', paymentStatus: 'Lunas', items: [{ sku: 'BJR-075', name: 'Baja Ringan C75', unit: 'Batang', qty: 50 }, { sku: 'BES-010', name: 'Besi Beton Ø10mm', unit: 'Batang', qty: 25 }] },
+      { customer: 'CV Gapura Wonogiri', phone: '0852-1122-3344', address: 'Jl. Ahmad Yani No. 55, Wonogiri', paymentStatus: 'Lunas', items: [{ sku: 'BAT-001', name: 'Bata Ringan Hebel', unit: 'Kubik', qty: 15 }, { sku: 'SMN-040', name: 'Semen Gresik 40 kg', unit: 'Sak', qty: 50 }] }
+    ];
 
-function ingestPosOrder(posPayload) {
-  if (!posPayload || !posPayload.customer || !Array.isArray(posPayload.items) || !posPayload.items.length) {
-    throw new Error('Payload ITB POS tidak valid: customer dan items wajib diisi.');
-  }
-  const posId = posPayload.posId || `POS-ITB-261128-${String(state.posSeq++).padStart(3, '0')}`;
-  const order = {
-    posId, doNumber: null, createdAt: nowStr(),
-    customer: String(posPayload.customer), phone: String(posPayload.phone || '-'),
-    address: String(posPayload.address || '-'), paymentStatus: String(posPayload.paymentStatus || 'Lunas'),
-    status: 'Menunggu Cek Gudang', driverNote: '', receiverName: '', signatureData: '',
-    items: posPayload.items.map(it => ({ sku: String(it.sku), name: String(it.name), unit: String(it.unit || 'Pcs'), qty: Number(it.qty), actualQty: Number(it.qty), checked: false, note: '' })),
-    logs: []
-  };
-  addLog(order, 'Order Masuk dari ITB POS', `Faktur ${posId} (${order.paymentStatus}) — menunggu cek gudang sebelum DO terbit`);
-  state.orders.unshift(order);
-  activeId = posId;
-  save();
-  return order;
-}
+    function ingestPosOrder(posPayload) {
+      if (!posPayload || !posPayload.customer || !Array.isArray(posPayload.items) || !posPayload.items.length) {
+        throw new Error('Payload ITB POS tidak valid: customer dan items wajib diisi.');
+      }
+      const posId = posPayload.posId || `POS-ITB-261128-${String(state.posSeq++).padStart(3, '0')}`;
+      const order = {
+        posId, doNumber: null, createdAt: nowStr(),
+        customer: String(posPayload.customer), phone: String(posPayload.phone || '-'),
+        address: String(posPayload.address || '-'), paymentStatus: String(posPayload.paymentStatus || 'Lunas'),
+        status: 'Menunggu Cek Gudang', driverNote: '', receiverName: '', signatureData: '',
+        items: posPayload.items.map(it => ({ sku: String(it.sku), name: String(it.name), unit: String(it.unit || 'Pcs'), qty: Number(it.qty), actualQty: Number(it.qty), checked: false, note: '' })),
+        logs: []
+      };
+      addLog(order, 'Order Masuk dari ITB POS', `Faktur ${posId} (${order.paymentStatus}) — menunggu cek gudang sebelum DO terbit`);
+      state.orders.unshift(order);
+      activeId = posId;
+      save();
+      return order;
+    }
 
-function simulatePosPull() {
-  const sample = MOCK_POS_POOL[state.posSeq % MOCK_POS_POOL.length];
-  const created = ingestPosOrder(sample);
-  render();
-  notify(`${created.posId} masuk antrean cek gudang`);
-}
+    function simulatePosPull() {
+      const sample = MOCK_POS_POOL[state.posSeq % MOCK_POS_POOL.length];
+      const created = ingestPosOrder(sample);
+      render();
+      notify(`${created.posId} masuk antrean cek gudang`);
+    }
 
-function openPosImportModal() {
-  const exampleJson = JSON.stringify({ posId: 'POS-ITB-261128-099', customer: 'CV Mandiri Konstruksi', phone: '0812-3344-5566', address: 'Jl. Sudirman Kav 12, Tangerang', paymentStatus: 'Lunas', items: [{ sku: 'BES-010', name: 'Besi Beton Ø10mm', unit: 'Batang', qty: 30 }, { sku: 'SMN-040', name: 'Semen 40 kg', unit: 'Sak', qty: 20 }] }, null, 2);
-  $('dlgTitle').textContent = 'Impor JSON / Webhook ITB POS';
-  $('dlgBody').innerHTML = `
+    function openPosImportModal() {
+      const exampleJson = JSON.stringify({ posId: 'POS-ITB-261128-099', customer: 'CV Mandiri Konstruksi', phone: '0812-3344-5566', address: 'Jl. Sudirman Kav 12, Tangerang', paymentStatus: 'Lunas', items: [{ sku: 'BES-010', name: 'Besi Beton Ø10mm', unit: 'Batang', qty: 30 }, { sku: 'SMN-040', name: 'Semen 40 kg', unit: 'Sak', qty: 20 }] }, null, 2);
+      $('dlgTitle').textContent = 'Impor JSON / Webhook ITB POS';
+      $('dlgBody').innerHTML = `
     <p class="muted" style="margin-top:0">Tempel payload JSON transaksi ITB POS untuk menerbitkan DO digital.</p>
     <textarea id="posJsonInput" rows="10" style="width:100%;font-family:monospace;font-size:12px">${esc(exampleJson)}</textarea>
     <p id="posErr" class="err"></p>
@@ -1223,46 +2100,46 @@ function openPosImportModal() {
       <button type="button" class="btn secondary" onclick="dlg.close()">Batal</button>
       <button type="button" class="btn" onclick="submitPosJson()">Terbitkan DO</button>
     </div>`;
-  dlg.showModal();
-}
+      dlg.showModal();
+    }
 
-function submitPosJson() {
-  try {
-    const created = ingestPosOrder(JSON.parse($('posJsonInput').value));
-    dlg.close(); render(); notify(`${created.posId} masuk antrean cek gudang`);
-  } catch (err) { $('posErr').textContent = err.message; }
-}
+    function submitPosJson() {
+      try {
+        const created = ingestPosOrder(JSON.parse($('posJsonInput').value));
+        dlg.close(); render(); notify(`${created.posId} masuk antrean cek gudang`);
+      } catch (err) { $('posErr').textContent = err.message; }
+    }
 
-function nextActionBtn(o, small) {
-  const sm = small ? ' sm' : '';
-  const id = esc(o.posId);
-  // Segregation of Duties: only the right role sees each action button
-  if (['Menunggu Cek Gudang', 'Sedang Dicek Gudang', 'Bermasalah'].includes(o.status)) {
-    if (role !== 'gudang') return `<span class="muted" style="font-size:11px">Hanya Gudang</span>`;
-    return `<button type="button" class="btn${sm}" onclick="event.stopPropagation();openWarehouseVerify('${id}')">Cek Gudang</button>`;
-  }
-  if (o.status === 'Siap Dikirim') {
-    if (role !== 'sopir') return `<span class="muted" style="font-size:11px">Hanya Sopir</span>`;
-    const waLabel = o.waSent ? 'WA Terkirim ✓' : 'Kirim WA';
-    const waCls = o.waSent ? 'btn secondary' + sm : 'btn success' + sm;
-    return `<button type="button" class="${waCls}" onclick="event.stopPropagation();sendCustomerWhatsApp('${id}')">${waLabel}</button> <button type="button" class="btn${sm}" onclick="event.stopPropagation();driverDepart('${id}')">Kirim</button>`;
-  }
-  if (o.status === 'Dalam Pengiriman') {
-    if (role !== 'sopir') return `<span class="muted" style="font-size:11px">Hanya Sopir</span>`;
-    return `<button type="button" class="btn success${sm}" onclick="event.stopPropagation();openDriverHandover('${id}')">Serah Terima</button>`;
-  }
-  return '';
-}
+    function nextActionBtn(o, small) {
+      const sm = small ? ' sm' : '';
+      const id = esc(o.posId);
+      // Segregation of Duties: only the right role sees each action button
+      if (['Menunggu Cek Gudang', 'Sedang Dicek Gudang', 'Bermasalah'].includes(o.status)) {
+        if (role !== 'gudang') return `<span class="muted" style="font-size:11px">Hanya Gudang</span>`;
+        return `<button type="button" class="btn${sm}" onclick="event.stopPropagation();openWarehouseVerify('${id}')">Cek Gudang</button>`;
+      }
+      if (o.status === 'Siap Dikirim') {
+        if (role !== 'sopir') return `<span class="muted" style="font-size:11px">Hanya Sopir</span>`;
+        const waLabel = o.waSent ? 'WA Terkirim ✓' : 'Kirim WA';
+        const waCls = o.waSent ? 'btn secondary' + sm : 'btn success' + sm;
+        return `<button type="button" class="${waCls}" onclick="event.stopPropagation();sendCustomerWhatsApp('${id}')">${waLabel}</button> <button type="button" class="btn${sm}" onclick="event.stopPropagation();driverDepart('${id}')">Kirim</button>`;
+      }
+      if (o.status === 'Dalam Pengiriman') {
+        if (role !== 'sopir') return `<span class="muted" style="font-size:11px">Hanya Sopir</span>`;
+        return `<button type="button" class="btn success${sm}" onclick="event.stopPropagation();openDriverHandover('${id}')">Serah Terima</button>`;
+      }
+      return '';
+    }
 
-function renderOrderRows(list) {
-  if (!list.length) return '<tr><td colspan="7" class="muted" style="text-align:center;padding:24px">Tidak ada pesanan / Delivery Order yang cocok.</td></tr>';
-  return list.map(o => {
-    const checkedCount = o.items.filter(i => i.checked).length;
-    const id = esc(o.posId);
-    const pct = getOrderPct(o.status);
-    const col = TRACK_COLOR[o.status] || '#94a3b8';
-    const actionBtn = `${nextActionBtn(o, true)} <button type="button" class="btn secondary sm" onclick="event.stopPropagation();openDetail('${id}')">Detail</button>`;
-    return `
+    function renderOrderRows(list) {
+      if (!list.length) return '<tr><td colspan="7" class="muted" style="text-align:center;padding:24px">Tidak ada pesanan / Delivery Order yang cocok.</td></tr>';
+      return list.map(o => {
+        const checkedCount = o.items.filter(i => i.checked).length;
+        const id = esc(o.posId);
+        const pct = getOrderPct(o.status);
+        const col = TRACK_COLOR[o.status] || '#94a3b8';
+        const actionBtn = `${nextActionBtn(o, true)} <button type="button" class="btn secondary sm" onclick="event.stopPropagation();openDetail('${id}')">Detail</button>`;
+        return `
       <tr class="${o.posId === activeId ? 'selected-row' : ''}" onclick="selectOrder('${id}')">
         <td>${o.doNumber ? `<b>#${esc(o.doNumber)}</b>` : `<span class="muted">Belum terbit</span>`}</td>
         <td>${esc(o.customer)}</td>
@@ -1275,14 +2152,14 @@ function renderOrderRows(list) {
         </td>
         <td style="white-space:nowrap">${actionBtn}</td>
       </tr>`;
-  }).join('');
-}
+      }).join('');
+    }
 
-function renderCards(list, emptyMsg) {
-  if (!list.length) return `<div class="glass m-card muted" style="text-align:center;padding:28px">${esc(emptyMsg)}</div>`;
-  return `<div class="cards">${list.map(o => {
-    const id = esc(o.posId);
-    return `
+    function renderCards(list, emptyMsg) {
+      if (!list.length) return `<div class="glass m-card muted" style="text-align:center;padding:28px">${esc(emptyMsg)}</div>`;
+      return `<div class="cards">${list.map(o => {
+        const id = esc(o.posId);
+        return `
     <div class="glass m-card">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <div>
@@ -1298,57 +2175,57 @@ function renderCards(list, emptyMsg) {
         <button type="button" class="btn secondary" onclick="openDetail('${id}')">Detail &amp; Log</button>
       </div>
     </div>`;
-  }).join('')}</div>`;
-}
+      }).join('')}</div>`;
+    }
 
-function renderChart() {
-  const wrap = $('doChart');
-  if (!wrap) return;
-  // Build 7-day data from orders (group by date)
-  const dayMap = {};
-  state.orders.forEach(o => {
-    const d = (o.createdAt || '').slice(0, 10);
-    if (d) dayMap[d] = (dayMap[d] || 0) + 1;
-  });
-  // Always show 7 days ending today
-  const today = new Date();
-  const days = [];
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date(today); d.setDate(d.getDate() - i);
-    const key = d.toISOString().slice(0, 10);
-    const label = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'][d.getDay()];
-    days.push({ key, label, count: dayMap[key] || 0 });
-  }
-  const maxV = Math.max(1, ...days.map(d => d.count));
-  const W = 300, H = 90, pad = { l: 28, r: 12, t: 10, b: 22 };
-  const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
-  const pts = days.map((d, i) => ({
-    x: pad.l + (i / 6) * cw,
-    y: pad.t + ch - (d.count / maxV) * ch,
-    ...d
-  }));
-  // Smooth cubic bezier path
-  let linePath = `M${pts[0].x},${pts[0].y}`;
-  for (let i = 1; i < pts.length; i++) {
-    const cp = (pts[i].x - pts[i - 1].x) * 0.4;
-    linePath += ` C${pts[i - 1].x + cp},${pts[i - 1].y} ${pts[i].x - cp},${pts[i].y} ${pts[i].x},${pts[i].y}`;
-  }
-  const areaPath = linePath + ` L${pts[pts.length - 1].x},${pad.t + ch} L${pts[0].x},${pad.t + ch} Z`;
-  // Grid lines
-  const gridSteps = Math.min(maxV, 4);
-  let gridLines = '';
-  for (let i = 0; i <= gridSteps; i++) {
-    const y = pad.t + ch - (i / gridSteps) * ch;
-    const val = Math.round((i / gridSteps) * maxV);
-    gridLines += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#e5e7eb" stroke-width="0.7" stroke-dasharray="${i === 0 ? '0' : '3,3'}"/>`;
-    gridLines += `<text x="${pad.l - 5}" y="${y + 3.5}" text-anchor="end" fill="#9ca3af" font-size="8" font-family="inherit">${val}</text>`;
-  }
-  // X labels
-  const xLabels = pts.map(p => `<text x="${p.x}" y="${H - 4}" text-anchor="middle" fill="#9ca3af" font-size="8" font-family="inherit" font-weight="500">${p.label}</text>`).join('');
-  // Dots
-  const dots = pts.map((p, i) => `<circle class="chart-dot" cx="${p.x}" cy="${p.y}" r="4" fill="#fff" stroke="#16a34a" stroke-width="2" data-idx="${i}" onmouseenter="showChartTip(event,${i})" onmouseleave="hideChartTip()"/>`).join('');
+    function renderChart() {
+      const wrap = $('doChart');
+      if (!wrap) return;
+      // Build 7-day data from orders (group by date)
+      const dayMap = {};
+      state.orders.forEach(o => {
+        const d = (o.createdAt || '').slice(0, 10);
+        if (d) dayMap[d] = (dayMap[d] || 0) + 1;
+      });
+      // Always show 7 days ending today
+      const today = new Date();
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(today); d.setDate(d.getDate() - i);
+        const key = d.toISOString().slice(0, 10);
+        const label = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'][d.getDay()];
+        days.push({ key, label, count: dayMap[key] || 0 });
+      }
+      const maxV = Math.max(1, ...days.map(d => d.count));
+      const W = 300, H = 90, pad = { l: 28, r: 12, t: 10, b: 22 };
+      const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+      const pts = days.map((d, i) => ({
+        x: pad.l + (i / 6) * cw,
+        y: pad.t + ch - (d.count / maxV) * ch,
+        ...d
+      }));
+      // Smooth cubic bezier path
+      let linePath = `M${pts[0].x},${pts[0].y}`;
+      for (let i = 1; i < pts.length; i++) {
+        const cp = (pts[i].x - pts[i - 1].x) * 0.4;
+        linePath += ` C${pts[i - 1].x + cp},${pts[i - 1].y} ${pts[i].x - cp},${pts[i].y} ${pts[i].x},${pts[i].y}`;
+      }
+      const areaPath = linePath + ` L${pts[pts.length - 1].x},${pad.t + ch} L${pts[0].x},${pad.t + ch} Z`;
+      // Grid lines
+      const gridSteps = Math.min(maxV, 4);
+      let gridLines = '';
+      for (let i = 0; i <= gridSteps; i++) {
+        const y = pad.t + ch - (i / gridSteps) * ch;
+        const val = Math.round((i / gridSteps) * maxV);
+        gridLines += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#e5e7eb" stroke-width="0.7" stroke-dasharray="${i === 0 ? '0' : '3,3'}"/>`;
+        gridLines += `<text x="${pad.l - 5}" y="${y + 3.5}" text-anchor="end" fill="#9ca3af" font-size="8" font-family="inherit">${val}</text>`;
+      }
+      // X labels
+      const xLabels = pts.map(p => `<text x="${p.x}" y="${H - 4}" text-anchor="middle" fill="#9ca3af" font-size="8" font-family="inherit" font-weight="500">${p.label}</text>`).join('');
+      // Dots
+      const dots = pts.map((p, i) => `<circle class="chart-dot" cx="${p.x}" cy="${p.y}" r="4" fill="#fff" stroke="#16a34a" stroke-width="2" data-idx="${i}" onmouseenter="showChartTip(event,${i})" onmouseleave="hideChartTip()"/>`).join('');
 
-  wrap.innerHTML = `
+      wrap.innerHTML = `
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:${H}px" aria-hidden="true">
       <defs>
         <linearGradient id="gChartFill" x1="0" y1="0" x2="0" y2="1">
@@ -1365,79 +2242,79 @@ function renderChart() {
       ${pts.length && pts[pts.length - 1].count > 0 ? `<circle cx="${pts[pts.length - 1].x}" cy="${pts[pts.length - 1].y}" r="6" fill="#16a34a" opacity="0.2"><animate attributeName="r" values="6;10;6" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.06;0.2" dur="2s" repeatCount="indefinite"/></circle>` : ''}
     </svg>
     <div class="chart-tip" id="chartTip"></div>`;
-}
-// shortcut: tooltip positioned relative to chart-wrap; works at current layout, may need adjust if chart moves
-window.showChartTip = function(e, idx) {
-  const wrap = $('doChart');
-  if (!wrap) return;
-  const dot = e.target;
-  const rect = wrap.getBoundingClientRect();
-  const dRect = dot.getBoundingClientRect();
-  const tip = $('chartTip');
-  // Build 7-day data again to get label
-  const today = new Date();
-  const days = [];
-  const dayMap = {};
-  state.orders.forEach(o => { const d = (o.createdAt || '').slice(0, 10); if (d) dayMap[d] = (dayMap[d] || 0) + 1; });
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date(today); d.setDate(d.getDate() - i);
-    const key = d.toISOString().slice(0, 10);
-    const label = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'][d.getDay()];
-    days.push({ key, label, count: dayMap[key] || 0 });
-  }
-  const day = days[idx];
-  if (!day) return;
-  tip.textContent = `${day.label}, ${day.key.slice(5)} — ${day.count} DO`;
-  tip.classList.add('show');
-  const tx = dRect.left - rect.left + dRect.width / 2 - tip.offsetWidth / 2;
-  const ty = dRect.top - rect.top - tip.offsetHeight - 8;
-  tip.style.left = Math.max(0, tx) + 'px';
-  tip.style.top = ty + 'px';
-};
-window.hideChartTip = function() { const t = $('chartTip'); if (t) t.classList.remove('show'); };
+    }
+    // shortcut: tooltip positioned relative to chart-wrap; works at current layout, may need adjust if chart moves
+    window.showChartTip = function (e, idx) {
+      const wrap = $('doChart');
+      if (!wrap) return;
+      const dot = e.target;
+      const rect = wrap.getBoundingClientRect();
+      const dRect = dot.getBoundingClientRect();
+      const tip = $('chartTip');
+      // Build 7-day data again to get label
+      const today = new Date();
+      const days = [];
+      const dayMap = {};
+      state.orders.forEach(o => { const d = (o.createdAt || '').slice(0, 10); if (d) dayMap[d] = (dayMap[d] || 0) + 1; });
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(today); d.setDate(d.getDate() - i);
+        const key = d.toISOString().slice(0, 10);
+        const label = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'][d.getDay()];
+        days.push({ key, label, count: dayMap[key] || 0 });
+      }
+      const day = days[idx];
+      if (!day) return;
+      tip.textContent = `${day.label}, ${day.key.slice(5)} — ${day.count} DO`;
+      tip.classList.add('show');
+      const tx = dRect.left - rect.left + dRect.width / 2 - tip.offsetWidth / 2;
+      const ty = dRect.top - rect.top - tip.offsetHeight - 8;
+      tip.style.left = Math.max(0, tx) + 'px';
+      tip.style.top = ty + 'px';
+    };
+    window.hideChartTip = function () { const t = $('chartTip'); if (t) t.classList.remove('show'); };
 
-const KLATEN_AREAS = [{"id":"boyolali","name":"Boyolali","keys":["boyolali"],"cx":160,"cy":60,"d":"M108,82L124.9,88.3L138.2,105L139.9,98.6L144.7,95.5L149.2,96.3L149.8,92.6L168.9,97.2L173.4,89.8L170.6,88.8L170.2,85.7L183.6,84.1L188.7,86.1L190.2,84L188.1,72L181.9,68.8L183.9,67L181.4,64.3L182.1,59.6L187.7,55L185.1,53.8L187.8,47.3L186.1,37.5L187.6,35.1L192.3,35.9L192.5,30L198,25.3L193.5,23L186,31L181,31.7L184.5,22.3L179.7,20.9L181.5,19.2L176.7,16.7L176.4,12L166.6,21.4L169.5,26.2L167,31L154.8,27.1L156.5,35.4L153.6,36.3L153.8,40.2L149.9,40.6L149.6,45.1L152.1,48.5L158.4,48.3L154.3,57.6L156.8,61.5L156.4,66.5L153.2,69.6L154.1,71.3L158.9,69.9L155.2,73L161.2,74.9L161.1,79L150.1,77.9L145.5,72.6L147.7,73.1L146.2,69.7L149.7,69.9L145.4,65.2L144.3,68.5L144,65.6L142,66.8L141.3,70.6L139.3,67.1L134.2,68.2L132.8,62.3L127.9,61.4L123.2,63.6L117.3,76.8L108,82Z M145.9,70.9L145.4,70.6L146,70.5L145.9,70.9Z"},{"id":"surakarta","name":"Surakarta (Solo)","keys":["surakarta","solo"],"cx":188,"cy":91,"d":"M181.4,89.3L183.9,93.9L187.5,93.1L190.7,97.4L193.3,97.5L200.1,88.6L190.1,84L186.5,88.9L181.4,89.3Z"},{"id":"karanganyar","name":"Karanganyar","keys":["karanganyar"],"cx":219,"cy":99,"d":"M170,87.2L186.5,88.9L187.4,86L177.6,84L170,87.2Z M188.1,72L190.5,85.1L197.5,86.2L200.1,88.5L198.7,92.3L208.3,95.5L206.5,101.1L214.7,101.9L214.9,111.5L217.3,114.2L213.7,124.6L218.9,124.8L220,128L218.3,129.7L218.7,130.5L228,128.3L233.3,132.8L234.2,128.3L245.3,124.2L245.7,126.3L250.6,120.9L258.9,119.5L261,101.2L253.6,91.7L252.5,84.4L249.1,81.8L245.6,85.5L241.8,85.4L239.5,84.3L239.5,79.5L236.7,78.9L232.3,81.8L233,86.6L213.4,78.7L200.7,77.6L194.8,72.1L188.1,72Z"},{"id":"klaten","name":"Klaten","keys":["klaten","delanggu","ceper","pedan","jatinom","prambanan"],"cx":157,"cy":113,"d":"M120.9,87.4L129.4,129.7L133.2,130.6L136.7,135.6L144,132.9L147.1,137.5L159,134.7L160.5,136.8L162.9,133.3L165,137.1L170.7,136.4L181.6,120.4L181.3,114.2L183.8,113.7L183.1,110.7L187.1,106.3L180.4,105.2L181,102.7L176.9,101.5L176.6,98.2L157.4,95.8L149.8,92.6L149.2,96.3L144.7,95.5L139.9,98.6L138.2,105L126.1,89.4L120.9,87.4Z"},{"id":"sukoharjo","name":"Sukoharjo","keys":["sukoharjo"],"cx":189,"cy":111,"d":"M168.9,97.1L176.6,98.2L176.9,101.5L181,102.7L180.4,105.2L187.1,106.4L183.1,110.7L183.8,113.7L181.3,114.2L181.6,120.4L171.4,133.4L178.3,140.5L181.6,137.4L184.5,139.1L184.4,136L188.4,134.2L197.5,138.5L198.5,128.3L201.7,125.9L207.9,127.6L212.8,132.1L213.7,120.9L217.3,114.2L214.9,111.5L214.7,101.9L206.5,101.1L208.3,95.5L198.6,92.3L194.8,96.6L190.7,97.4L187.5,93.1L183.9,93.9L181.8,88.2L173.2,86.8L170.9,87.5L173.4,89.8L168.9,97.1Z"},{"id":"sleman","name":"Sleman (DIY)","keys":["sleman"],"cx":108,"cy":131,"d":"M77.7,125L80.9,138.7L90.9,133.1L91.3,142.3L96.7,140.4L96.7,137.1L99.1,137.4L103.2,129.7L111.2,133.8L116.1,133.4L117.8,142.9L122.3,139.8L134.6,141.8L139.5,138.9L140.3,134.4L136.7,135.6L133.2,130.6L129.4,129.7L120.9,87.4L94.2,108.8L88.3,118.5L80.9,119.7L77.7,125Z"},{"id":"yogyakarta","name":"Kota Yogyakarta","keys":["yogyakarta","jogja","diy"],"cx":108,"cy":137,"d":"M103.2,129.7L103.1,140.7L107.5,140.5L110,143.5L111,141L113.4,142.4L111.7,133.8L106.3,130.2L103.2,129.7Z"},{"id":"bantul","name":"Bantul (DIY)","keys":["bantul"],"cx":108,"cy":152,"d":"M75.4,170.3L100.9,178.7L99.3,173.3L103.2,172.3L102.5,168.6L111.6,169.9L111.6,167.3L120.3,167.3L121.5,163.5L122.5,167.3L124.7,164.9L124.1,167.5L126.6,168.1L125.8,164.7L129.5,161.8L130.5,154.7L126.5,152.8L124.9,148.4L128.8,143L134.9,142L127.5,139.2L117.8,142.9L116.1,133.4L111.9,133.2L113.4,142.4L111,141L110,143.5L107.5,140.5L103.1,140.7L103,129.9L99.1,137.4L96.7,137.1L96.7,140.4L91.3,142.3L91.3,133.2L89.5,133.3L81.6,137.6L78.6,142.8L88.2,152.7L88.2,158.3L83.6,159.9L75.4,170.3Z"},{"id":"gunungkidul","name":"Gunungkidul","keys":["gunungkidul","wonosari"],"cx":151,"cy":177,"d":"M99.2,174.5L107.5,186.9L119,192.2L150.3,200.7L152.2,202L152.4,202L152.8,202.2L153,202.3L153.2,202.4L153.7,202.6L154.4,203.1L156.6,203.8L157.9,205L159.5,205.3L159.9,205.9L166.7,208.5L169.8,207.9L170.1,211.1L186.9,209L193.7,211.6L194.5,206.8L190.2,204.4L192.8,199L189.9,199.4L187,203.8L184.6,201.8L183.2,186.3L178.9,178.1L184.2,149.5L184.5,139.1L182.1,137.5L178.4,140.6L172.8,134.6L166.8,137.5L162.9,133.3L160.5,136.8L159,134.7L147.1,137.5L145.2,136.9L146.3,134L141.8,132.8L138.9,140.3L128.8,143L124.9,148.4L126.5,152.8L130.5,154.7L129.5,161.8L125.8,164.7L126.7,168L124.1,167.5L124.6,164.8L122.5,167.3L121.5,163.5L120.3,167.3L111.6,167.3L111.6,169.9L102.5,168.6L103.2,172.3L99.2,174.5Z M153,202.3L153.1,202.3L153.2,202.4L153,202.3Z"},{"id":"wonogiri","name":"Wonogiri","keys":["wonogiri"],"cx":231,"cy":160,"d":"M178.9,178.1L183.2,186.1L185.4,203.1L192.8,199L190.2,204.4L194.5,206.8L194.2,212.1L207.6,213L205.7,207.1L207.5,196.9L215.8,185.2L223.5,188.9L231.4,188.6L238.2,185.5L237.3,180.1L239.2,178.1L242.2,179.2L242.1,185.7L245.9,184.1L248.3,185.6L250.3,176.9L247.9,168.3L252.3,167.1L253.4,159.2L259.1,158.2L261.8,162.2L265.3,159.6L270.9,163.8L275.5,162.5L280.6,147.6L284.6,146.1L280.7,136.2L277.4,133.9L279.1,125.2L276.2,123.7L269.5,126.8L260.6,119.5L253.1,120L245.7,126.3L245.3,124.2L234.2,128.3L233.3,132.8L228,128.3L218.8,130.6L219.9,127.1L217.2,123.6L213.7,124.6L212.7,132.2L206.7,127.1L199.2,127.1L197.4,138.5L189,134.3L184.1,136.4L184.2,149.5L178.9,178.1Z"}];
+    const KLATEN_AREAS = [{ "id": "boyolali", "name": "Boyolali", "keys": ["boyolali"], "cx": 160, "cy": 60, "d": "M108,82L124.9,88.3L138.2,105L139.9,98.6L144.7,95.5L149.2,96.3L149.8,92.6L168.9,97.2L173.4,89.8L170.6,88.8L170.2,85.7L183.6,84.1L188.7,86.1L190.2,84L188.1,72L181.9,68.8L183.9,67L181.4,64.3L182.1,59.6L187.7,55L185.1,53.8L187.8,47.3L186.1,37.5L187.6,35.1L192.3,35.9L192.5,30L198,25.3L193.5,23L186,31L181,31.7L184.5,22.3L179.7,20.9L181.5,19.2L176.7,16.7L176.4,12L166.6,21.4L169.5,26.2L167,31L154.8,27.1L156.5,35.4L153.6,36.3L153.8,40.2L149.9,40.6L149.6,45.1L152.1,48.5L158.4,48.3L154.3,57.6L156.8,61.5L156.4,66.5L153.2,69.6L154.1,71.3L158.9,69.9L155.2,73L161.2,74.9L161.1,79L150.1,77.9L145.5,72.6L147.7,73.1L146.2,69.7L149.7,69.9L145.4,65.2L144.3,68.5L144,65.6L142,66.8L141.3,70.6L139.3,67.1L134.2,68.2L132.8,62.3L127.9,61.4L123.2,63.6L117.3,76.8L108,82Z M145.9,70.9L145.4,70.6L146,70.5L145.9,70.9Z" }, { "id": "surakarta", "name": "Surakarta (Solo)", "keys": ["surakarta", "solo"], "cx": 188, "cy": 91, "d": "M181.4,89.3L183.9,93.9L187.5,93.1L190.7,97.4L193.3,97.5L200.1,88.6L190.1,84L186.5,88.9L181.4,89.3Z" }, { "id": "karanganyar", "name": "Karanganyar", "keys": ["karanganyar"], "cx": 219, "cy": 99, "d": "M170,87.2L186.5,88.9L187.4,86L177.6,84L170,87.2Z M188.1,72L190.5,85.1L197.5,86.2L200.1,88.5L198.7,92.3L208.3,95.5L206.5,101.1L214.7,101.9L214.9,111.5L217.3,114.2L213.7,124.6L218.9,124.8L220,128L218.3,129.7L218.7,130.5L228,128.3L233.3,132.8L234.2,128.3L245.3,124.2L245.7,126.3L250.6,120.9L258.9,119.5L261,101.2L253.6,91.7L252.5,84.4L249.1,81.8L245.6,85.5L241.8,85.4L239.5,84.3L239.5,79.5L236.7,78.9L232.3,81.8L233,86.6L213.4,78.7L200.7,77.6L194.8,72.1L188.1,72Z" }, { "id": "klaten", "name": "Klaten", "keys": ["klaten", "delanggu", "ceper", "pedan", "jatinom", "prambanan"], "cx": 157, "cy": 113, "d": "M120.9,87.4L129.4,129.7L133.2,130.6L136.7,135.6L144,132.9L147.1,137.5L159,134.7L160.5,136.8L162.9,133.3L165,137.1L170.7,136.4L181.6,120.4L181.3,114.2L183.8,113.7L183.1,110.7L187.1,106.3L180.4,105.2L181,102.7L176.9,101.5L176.6,98.2L157.4,95.8L149.8,92.6L149.2,96.3L144.7,95.5L139.9,98.6L138.2,105L126.1,89.4L120.9,87.4Z" }, { "id": "sukoharjo", "name": "Sukoharjo", "keys": ["sukoharjo"], "cx": 189, "cy": 111, "d": "M168.9,97.1L176.6,98.2L176.9,101.5L181,102.7L180.4,105.2L187.1,106.4L183.1,110.7L183.8,113.7L181.3,114.2L181.6,120.4L171.4,133.4L178.3,140.5L181.6,137.4L184.5,139.1L184.4,136L188.4,134.2L197.5,138.5L198.5,128.3L201.7,125.9L207.9,127.6L212.8,132.1L213.7,120.9L217.3,114.2L214.9,111.5L214.7,101.9L206.5,101.1L208.3,95.5L198.6,92.3L194.8,96.6L190.7,97.4L187.5,93.1L183.9,93.9L181.8,88.2L173.2,86.8L170.9,87.5L173.4,89.8L168.9,97.1Z" }, { "id": "sleman", "name": "Sleman (DIY)", "keys": ["sleman"], "cx": 108, "cy": 131, "d": "M77.7,125L80.9,138.7L90.9,133.1L91.3,142.3L96.7,140.4L96.7,137.1L99.1,137.4L103.2,129.7L111.2,133.8L116.1,133.4L117.8,142.9L122.3,139.8L134.6,141.8L139.5,138.9L140.3,134.4L136.7,135.6L133.2,130.6L129.4,129.7L120.9,87.4L94.2,108.8L88.3,118.5L80.9,119.7L77.7,125Z" }, { "id": "yogyakarta", "name": "Kota Yogyakarta", "keys": ["yogyakarta", "jogja", "diy"], "cx": 108, "cy": 137, "d": "M103.2,129.7L103.1,140.7L107.5,140.5L110,143.5L111,141L113.4,142.4L111.7,133.8L106.3,130.2L103.2,129.7Z" }, { "id": "bantul", "name": "Bantul (DIY)", "keys": ["bantul"], "cx": 108, "cy": 152, "d": "M75.4,170.3L100.9,178.7L99.3,173.3L103.2,172.3L102.5,168.6L111.6,169.9L111.6,167.3L120.3,167.3L121.5,163.5L122.5,167.3L124.7,164.9L124.1,167.5L126.6,168.1L125.8,164.7L129.5,161.8L130.5,154.7L126.5,152.8L124.9,148.4L128.8,143L134.9,142L127.5,139.2L117.8,142.9L116.1,133.4L111.9,133.2L113.4,142.4L111,141L110,143.5L107.5,140.5L103.1,140.7L103,129.9L99.1,137.4L96.7,137.1L96.7,140.4L91.3,142.3L91.3,133.2L89.5,133.3L81.6,137.6L78.6,142.8L88.2,152.7L88.2,158.3L83.6,159.9L75.4,170.3Z" }, { "id": "gunungkidul", "name": "Gunungkidul", "keys": ["gunungkidul", "wonosari"], "cx": 151, "cy": 177, "d": "M99.2,174.5L107.5,186.9L119,192.2L150.3,200.7L152.2,202L152.4,202L152.8,202.2L153,202.3L153.2,202.4L153.7,202.6L154.4,203.1L156.6,203.8L157.9,205L159.5,205.3L159.9,205.9L166.7,208.5L169.8,207.9L170.1,211.1L186.9,209L193.7,211.6L194.5,206.8L190.2,204.4L192.8,199L189.9,199.4L187,203.8L184.6,201.8L183.2,186.3L178.9,178.1L184.2,149.5L184.5,139.1L182.1,137.5L178.4,140.6L172.8,134.6L166.8,137.5L162.9,133.3L160.5,136.8L159,134.7L147.1,137.5L145.2,136.9L146.3,134L141.8,132.8L138.9,140.3L128.8,143L124.9,148.4L126.5,152.8L130.5,154.7L129.5,161.8L125.8,164.7L126.7,168L124.1,167.5L124.6,164.8L122.5,167.3L121.5,163.5L120.3,167.3L111.6,167.3L111.6,169.9L102.5,168.6L103.2,172.3L99.2,174.5Z M153,202.3L153.1,202.3L153.2,202.4L153,202.3Z" }, { "id": "wonogiri", "name": "Wonogiri", "keys": ["wonogiri"], "cx": 231, "cy": 160, "d": "M178.9,178.1L183.2,186.1L185.4,203.1L192.8,199L190.2,204.4L194.5,206.8L194.2,212.1L207.6,213L205.7,207.1L207.5,196.9L215.8,185.2L223.5,188.9L231.4,188.6L238.2,185.5L237.3,180.1L239.2,178.1L242.2,179.2L242.1,185.7L245.9,184.1L248.3,185.6L250.3,176.9L247.9,168.3L252.3,167.1L253.4,159.2L259.1,158.2L261.8,162.2L265.3,159.6L270.9,163.8L275.5,162.5L280.6,147.6L284.6,146.1L280.7,136.2L277.4,133.9L279.1,125.2L276.2,123.7L269.5,126.8L260.6,119.5L253.1,120L245.7,126.3L245.3,124.2L234.2,128.3L233.3,132.8L228,128.3L218.8,130.6L219.9,127.1L217.2,123.6L213.7,124.6L212.7,132.2L206.7,127.1L199.2,127.1L197.4,138.5L189,134.3L184.1,136.4L184.2,149.5L178.9,178.1Z" }];
 
-function detectArea(addr) {
-  const s = (addr || '').toLowerCase();
-  const hit = KLATEN_AREAS.find(a => a.keys.some(k => s.includes(k)));
-  return hit ? hit.id : 'klaten';
-}
+    function detectArea(addr) {
+      const s = (addr || '').toLowerCase();
+      const hit = KLATEN_AREAS.find(a => a.keys.some(k => s.includes(k)));
+      return hit ? hit.id : 'klaten';
+    }
 
-function ordersInPeriod(period) {
-  if (period === 'all') return state.orders;
-  const days = period === 'today' ? 0 : period === '7d' ? 7 : period === '30d' ? 30 : 90;
-  const cutoff = new Date();
-  cutoff.setHours(0, 0, 0, 0);
-  cutoff.setDate(cutoff.getDate() - days);
-  return state.orders.filter(o => {
-    const d = new Date((o.createdAt || '').replace(' ', 'T'));
-    return isNaN(d) ? true : d >= cutoff;
-  });
-}
+    function ordersInPeriod(period) {
+      if (period === 'all') return state.orders;
+      const days = period === 'today' ? 0 : period === '7d' ? 7 : period === '30d' ? 30 : 90;
+      const cutoff = new Date();
+      cutoff.setHours(0, 0, 0, 0);
+      cutoff.setDate(cutoff.getDate() - days);
+      return state.orders.filter(o => {
+        const d = new Date((o.createdAt || '').replace(' ', 'T'));
+        return isNaN(d) ? true : d >= cutoff;
+      });
+    }
 
-function renderKlatenMap() {
-  const wrap = $('klatenMap');
-  if (!wrap) return;
-  const list = ordersInPeriod(mapPeriod);
-  const counts = Object.fromEntries(KLATEN_AREAS.map(a => [a.id, 0]));
-  list.forEach(o => { counts[detectArea(o.address)]++; });
-  const maxC = Math.max(1, ...Object.values(counts));
-  const highThresh = Math.max(2, Math.ceil(maxC * 0.6));
-  let highVol = 0, lowVol = 0;
+    function renderKlatenMap() {
+      const wrap = $('klatenMap');
+      if (!wrap) return;
+      const list = ordersInPeriod(mapPeriod);
+      const counts = Object.fromEntries(KLATEN_AREAS.map(a => [a.id, 0]));
+      list.forEach(o => { counts[detectArea(o.address)]++; });
+      const maxC = Math.max(1, ...Object.values(counts));
+      const highThresh = Math.max(2, Math.ceil(maxC * 0.6));
+      let highVol = 0, lowVol = 0;
 
-  const polys = KLATEN_AREAS.map(a => {
-    const c = counts[a.id];
-    let fill = '#dbe5ec';
-    if (c >= highThresh && c > 0) { fill = '#2F4A63'; highVol++; }
-    else if (c > 0) { fill = '#5B91A3'; lowVol++; }
-    return `<path class="map-poly" d="${a.d}" fill="${fill}" onmouseenter="showMapTip('${esc(a.name)}',${c},${a.cx},${a.cy})" onmouseleave="hideMapTip()" onclick="q='${esc(a.name)}';renderOrdersBody();notify('Filter: ${esc(a.name)}')"/>`;
-  }).join('');
+      const polys = KLATEN_AREAS.map(a => {
+        const c = counts[a.id];
+        let fill = '#dbe5ec';
+        if (c >= highThresh && c > 0) { fill = '#2F4A63'; highVol++; }
+        else if (c > 0) { fill = '#5B91A3'; lowVol++; }
+        return `<path class="map-poly" d="${a.d}" fill="${fill}" onmouseenter="showMapTip('${esc(a.name)}',${c},${a.cx},${a.cy})" onmouseleave="hideMapTip()" onclick="q='${esc(a.name)}';renderOrdersBody();notify('Filter: ${esc(a.name)}')"/>`;
+      }).join('');
 
-  const done = list.filter(o => o.status === 'Terkirim').length;
-  const donePct = list.length ? Math.round((done / list.length) * 100) : 0;
+      const done = list.filter(o => o.status === 'Terkirim').length;
+      const donePct = list.length ? Math.round((done / list.length) * 100) : 0;
 
-  wrap.innerHTML = `
+      wrap.innerHTML = `
     <div class="map-svg-wrap">
       <svg viewBox="0 0 360 225" aria-label="Peta distribusi Klaten">${polys}</svg>
       <div class="map-tip" id="mapTip"></div>
@@ -1452,22 +2329,22 @@ function renderKlatenMap() {
         <span><i class="map-dot" style="background:#5B91A3"></i><b>${lowVol}</b> Low Vol.</span>
       </div>
     </div>`;
-}
-window.showMapTip = function(name, count, cx, cy) {
-  const t = $('mapTip');
-  if (!t) return;
-  t.textContent = `${name} · ${count} pengiriman`;
-  t.style.left = ((cx / 360) * 100) + '%';
-  t.style.top = ((cy / 225) * 100 - 4) + '%';
-  t.classList.add('show');
-};
-window.hideMapTip = function() { const t = $('mapTip'); if (t) t.classList.remove('show'); };
+    }
+    window.showMapTip = function (name, count, cx, cy) {
+      const t = $('mapTip');
+      if (!t) return;
+      t.textContent = `${name} · ${count} pengiriman`;
+      t.style.left = ((cx / 360) * 100) + '%';
+      t.style.top = ((cy / 225) * 100 - 4) + '%';
+      t.classList.add('show');
+    };
+    window.hideMapTip = function () { const t = $('mapTip'); if (t) t.classList.remove('show'); };
 
-function renderOrdersBody() {
-  const box = $('ordersBody');
-  if (!box) return;
-  const list = filteredOrders();
-  box.innerHTML = `
+    function renderOrdersBody() {
+      const box = $('ordersBody');
+      if (!box) return;
+      const list = filteredOrders();
+      box.innerHTML = `
     <div class="desktop-only">
       <table>
         <thead><tr><th>Order ID</th><th>Pelanggan</th><th>Faktur ITB POS</th><th>Tujuan</th><th>Material</th><th>Status</th><th>Aksi</th></tr></thead>
@@ -1475,23 +2352,23 @@ function renderOrdersBody() {
       </table>
     </div>
     <div class="mobile-only">${renderCards(list, 'Tidak ada DO yang cocok.')}</div>`;
-}
+    }
 
-function render() {
-  if (!loggedIn) return;
-  $('avatarInit').textContent = ROLES[role].init;
-  $('userName').textContent = ROLES[role].name;
-  $('userRoleLbl').textContent = ROLES[role].label;
-  $('nav').innerHTML = ROLES[role].pages.map(p => `<button type="button" class="${p === page ? 'active' : ''}" onclick="go('${p}')">${NAV_ICONS[p] || ''}<span>${p}</span></button>`).join('');
-  $('sideFoot').innerHTML = role === 'kasir' ? '<button type="button" class="btn secondary sm" style="width:100%" onclick="resetDemo()">Kosongkan Data</button>' : '';
+    function render() {
+      if (!loggedIn) return;
+      $('avatarInit').textContent = ROLES[role].init;
+      $('userName').textContent = ROLES[role].name;
+      $('userRoleLbl').textContent = ROLES[role].label;
+      $('nav').innerHTML = ROLES[role].pages.map(p => `<button type="button" class="${p === page ? 'active' : ''}" onclick="go('${p}')">${NAV_ICONS[p] || ''}<span>${p}</span></button>`).join('');
+      $('sideFoot').innerHTML = role === 'kasir' ? '<button type="button" class="btn secondary sm" style="width:100%" onclick="resetDemo()">Kosongkan Data</button>' : '';
 
-  const all = state.orders;
-  if (!all.some(o => o.posId === activeId) && all.length) activeId = all[0].posId;
-  const spot = all.find(o => o.posId === activeId) || all[0] || null;
+      const all = state.orders;
+      if (!all.some(o => o.posId === activeId) && all.length) activeId = all[0].posId;
+      const spot = all.find(o => o.posId === activeId) || all[0] || null;
 
-  if (page === 'Log DO') {
-    const logs = all.flatMap(o => o.logs.map(l => ({ ...l, posId: o.posId, label: orderLabel(o) })));
-    $('content').innerHTML = `
+      if (page === 'Log DO') {
+        const logs = all.flatMap(o => o.logs.map(l => ({ ...l, posId: o.posId, label: orderLabel(o) })));
+        $('content').innerHTML = `
       <div class="glass orders-card">
         <div class="orders-head"><h3>Riwayat &amp; Log Aktivitas DO <span class="count-badge">${logs.length}</span></h3></div>
         <table>
@@ -1506,35 +2383,35 @@ function render() {
             </tr>`).join('') || '<tr><td colspan="5" class="muted" style="text-align:center;padding:24px">Belum ada log aktivitas.</td></tr>'}</tbody>
         </table>
       </div>`;
-    return;
-  }
+        return;
+      }
 
-  if (page === 'Tugas Sopir') {
-    const list = filteredOrders(['Siap Dikirim', 'Dalam Pengiriman', 'Terkirim']);
-    $('content').innerHTML = `
+      if (page === 'Tugas Sopir') {
+        const list = filteredOrders(['Siap Dikirim', 'Dalam Pengiriman', 'Terkirim']);
+        $('content').innerHTML = `
       <div class="tools"><input class="grow" placeholder="Cari No. DO atau alamat tujuan..." value="${esc(q)}" oninput="q=this.value;render()"></div>
       ${renderCards(list, 'Belum ada DO siap kirim atau dalam pengiriman.')}`;
-    return;
-  }
+        return;
+      }
 
-  if (page === 'Antrean Gudang') {
-    const list = filteredOrders(['Menunggu Cek Gudang', 'Sedang Dicek Gudang', 'Bermasalah']);
-    $('content').innerHTML = `
+      if (page === 'Antrean Gudang') {
+        const list = filteredOrders(['Menunggu Cek Gudang', 'Sedang Dicek Gudang', 'Bermasalah']);
+        $('content').innerHTML = `
       <div class="tools"><input class="grow" placeholder="Cari No. DO atau pelanggan..." value="${esc(q)}" oninput="q=this.value;render()"></div>
       ${renderCards(list, 'Semua antrean DO gudang sudah terverifikasi.')}`;
-    return;
-  }
+        return;
+      }
 
-  const totalItems = all.reduce((s, o) => s + o.items.length, 0);
-  const checkedItems = all.reduce((s, o) => s + o.items.filter(i => i.checked).length, 0);
-  const checkPct = totalItems ? Math.round((checkedItems / totalItems) * 100) : 0;
-  const routePct = spot ? getOrderPct(spot.status) : 0;
-  const routeCol = spot ? (TRACK_COLOR[spot.status] || '#94a3b8') : '#94a3b8';
-  const waitCount = all.filter(o => o.status === 'Menunggu Cek Gudang' || o.status === 'Sedang Dicek Gudang').length;
-  const shipCount = all.filter(o => o.status === 'Siap Dikirim' || o.status === 'Dalam Pengiriman').length;
-  const doneCount = all.filter(o => o.status === 'Terkirim').length;
+      const totalItems = all.reduce((s, o) => s + o.items.length, 0);
+      const checkedItems = all.reduce((s, o) => s + o.items.filter(i => i.checked).length, 0);
+      const checkPct = totalItems ? Math.round((checkedItems / totalItems) * 100) : 0;
+      const routePct = spot ? getOrderPct(spot.status) : 0;
+      const routeCol = spot ? (TRACK_COLOR[spot.status] || '#94a3b8') : '#94a3b8';
+      const waitCount = all.filter(o => o.status === 'Menunggu Cek Gudang' || o.status === 'Sedang Dicek Gudang').length;
+      const shipCount = all.filter(o => o.status === 'Siap Dikirim' || o.status === 'Dalam Pengiriman').length;
+      const doneCount = all.filter(o => o.status === 'Terkirim').length;
 
-  $('content').innerHTML = `
+      $('content').innerHTML = `
     <section class="overview">
       ${spot ? `
       <div class="glass spot-card">
@@ -1615,8 +2492,8 @@ function render() {
             <b style="font-size:13.5px">Peta Distribusi</b>
             <select aria-label="Pilih periode peta" onchange="mapPeriod=this.value;renderKlatenMap()" style="min-height:28px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600">
               ${[['today', 'Hari Ini'], ['7d', '1 Minggu'], ['30d', '1 Bulan'], ['90d', '3 Bulan'], ['all', 'Semua']].map(([k, lbl]) =>
-                `<option value="${k}" ${mapPeriod === k ? 'selected' : ''}>${lbl}</option>`
-              ).join('')}
+        `<option value="${k}" ${mapPeriod === k ? 'selected' : ''}>${lbl}</option>`
+      ).join('')}
             </select>
           </div>
           <div id="klatenMap"></div>
@@ -1645,8 +2522,8 @@ function render() {
         <h3>Delivery Orders <span class="count-badge">${all.length}</span></h3>
         <div class="seg-tabs" role="tablist">
           ${['', 'Menunggu Cek Gudang', 'Siap Dikirim', 'Dalam Pengiriman', 'Terkirim', 'Bermasalah'].map(st =>
-            `<button type="button" class="${statusFilter === st ? 'active' : ''}" onclick="statusFilter='${st}';render()">${st ? st.replace(' Cek Gudang', '') : 'Semua'}</button>`
-          ).join('')}
+        `<button type="button" class="${statusFilter === st ? 'active' : ''}" onclick="statusFilter='${st}';render()">${st ? st.replace(' Cek Gudang', '') : 'Semua'}</button>`
+      ).join('')}
         </div>
       </div>
       <div class="tools">
@@ -1655,16 +2532,16 @@ function render() {
       <div id="ordersBody"></div>
     </section>
   `;
-  renderOrdersBody();
-  renderChart();
-  renderKlatenMap();
-}
+      renderOrdersBody();
+      renderChart();
+      renderKlatenMap();
+    }
 
-function openDetail(id) {
-  const o = findOrder(id);
-  if (!o) return;
-  $('dlgTitle').textContent = o.doNumber ? `Delivery Order #${o.doNumber}` : `Antrean POS · ${o.posId}`;
-  $('dlgBody').innerHTML = `
+    function openDetail(id) {
+      const o = findOrder(id);
+      if (!o) return;
+      $('dlgTitle').textContent = o.doNumber ? `Delivery Order #${o.doNumber}` : `Antrean POS · ${o.posId}`;
+      $('dlgBody').innerHTML = `
     <div class="grid-2">
       <div class="box">
         <div><b>No. Delivery Order:</b> ${o.doNumber ? `<b>#${esc(o.doNumber)}</b>` : '<span class="muted">Belum terbit (menunggu cek gudang)</span>'}</div>
@@ -1711,19 +2588,19 @@ function openDetail(id) {
       ${o.doNumber ? `<button type="button" class="btn" onclick="window.print()">Cetak / Unduh Bukti DO</button>` : `<span class="muted" style="align-self:center">Cetak DO aktif setelah lolos pengecekan gudang.</span>`}
       ${nextActionBtn(o, false)}
     </div>`;
-  dlg.showModal();
-}
+      dlg.showModal();
+    }
 
-function openWarehouseVerify(id) {
-  const o = findOrder(id);
-  if (!o) return;
-  if (o.status === 'Menunggu Cek Gudang') {
-    o.status = 'Sedang Dicek Gudang';
-    addLog(o, 'Mulai Cek Gudang', 'Petugas gudang membuka checker verifikasi barang');
-    save(); render();
-  }
-  $('dlgTitle').textContent = `Checker Gudang — ${o.doNumber ? '#' + o.doNumber : o.posId}`;
-  $('dlgBody').innerHTML = `
+    function openWarehouseVerify(id) {
+      const o = findOrder(id);
+      if (!o) return;
+      if (o.status === 'Menunggu Cek Gudang') {
+        o.status = 'Sedang Dicek Gudang';
+        addLog(o, 'Mulai Cek Gudang', 'Petugas gudang membuka checker verifikasi barang');
+        save(); render();
+      }
+      $('dlgTitle').textContent = `Checker Gudang — ${o.doNumber ? '#' + o.doNumber : o.posId}`;
+      $('dlgBody').innerHTML = `
     <div class="box" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
       <div><b>${esc(o.customer)}</b> · ${esc(o.posId)}<div class="muted">${esc(o.address)}</div></div>
       ${pill(o.status)}
@@ -1748,62 +2625,62 @@ function openWarehouseVerify(id) {
       <button type="button" class="btn danger" onclick="submitWarehouse('${esc(o.posId)}', 'Bermasalah')">Tandai Bermasalah</button>
       <button type="button" class="btn success" onclick="submitWarehouse('${esc(o.posId)}', 'Siap Dikirim')">Lolos Cek &amp; Terbitkan DO</button>
     </div>`;
-  dlg.showModal();
-}
-
-function submitWarehouse(id, targetStatus) {
-  const o = findOrder(id);
-  if (!o) return;
-  const updated = o.items.map((it, idx) => ({ ...it, checked: $('chk_' + idx).checked, actualQty: Number($('qty_' + idx).value), note: $('note_' + idx).value.trim() }));
-  if (targetStatus === 'Siap Dikirim') {
-    if (updated.some(it => !it.checked)) { $('whErr').textContent = 'Centang semua item sebelum menerbitkan DO.'; return; }
-    if (updated.some(it => it.actualQty !== it.qty)) { $('whErr').textContent = 'Ada selisih kuantitas aktual; DO tidak bisa diterbitkan. Tandai Bermasalah.'; return; }
-    if (!o.doNumber) {
-      const d = new Date(), p = n => String(n).padStart(2, '0');
-      o.doNumber = `${p(d.getDate())}/${p(d.getMonth() + 1)}/${String(d.getFullYear()).slice(-2)}-${String(state.doSeq++).padStart(3, '0')}`;
+      dlg.showModal();
     }
-  }
-  o.items = updated; o.status = targetStatus;
-  const gNote = $('whGeneralNote').value.trim();
-  const diff = updated.filter(it => it.actualQty !== it.qty).length;
-  const actionTitle = targetStatus === 'Siap Dikirim' ? `Lolos Cek · DO #${o.doNumber} Terbit` : 'Tandai Bermasalah (DO Ditahan)';
-  addLog(o, actionTitle, gNote || (diff ? `${diff} item selisih` : `Semua ${updated.length} SKU lolos verifikasi`));
-  save(); dlg.close(); render(); notify(targetStatus === 'Siap Dikirim' ? `DO #${o.doNumber} terbit & Siap Dikirim` : `${o.posId} ditandai Bermasalah`);
-}
 
-function formatWaPhone(phone) {
-  const digits = String(phone || '').replace(/\D/g, '');
-  if (!digits) return '';
-  return digits.startsWith('0') ? '62' + digits.slice(1) : digits;
-}
+    function submitWarehouse(id, targetStatus) {
+      const o = findOrder(id);
+      if (!o) return;
+      const updated = o.items.map((it, idx) => ({ ...it, checked: $('chk_' + idx).checked, actualQty: Number($('qty_' + idx).value), note: $('note_' + idx).value.trim() }));
+      if (targetStatus === 'Siap Dikirim') {
+        if (updated.some(it => !it.checked)) { $('whErr').textContent = 'Centang semua item sebelum menerbitkan DO.'; return; }
+        if (updated.some(it => it.actualQty !== it.qty)) { $('whErr').textContent = 'Ada selisih kuantitas aktual; DO tidak bisa diterbitkan. Tandai Bermasalah.'; return; }
+        if (!o.doNumber) {
+          const d = new Date(), p = n => String(n).padStart(2, '0');
+          o.doNumber = `${p(d.getDate())}/${p(d.getMonth() + 1)}/${String(d.getFullYear()).slice(-2)}-${String(state.doSeq++).padStart(3, '0')}`;
+        }
+      }
+      o.items = updated; o.status = targetStatus;
+      const gNote = $('whGeneralNote').value.trim();
+      const diff = updated.filter(it => it.actualQty !== it.qty).length;
+      const actionTitle = targetStatus === 'Siap Dikirim' ? `Lolos Cek · DO #${o.doNumber} Terbit` : 'Tandai Bermasalah (DO Ditahan)';
+      addLog(o, actionTitle, gNote || (diff ? `${diff} item selisih` : `Semua ${updated.length} SKU lolos verifikasi`));
+      save(); dlg.close(); render(); notify(targetStatus === 'Siap Dikirim' ? `DO #${o.doNumber} terbit & Siap Dikirim` : `${o.posId} ditandai Bermasalah`);
+    }
 
-function sendCustomerWhatsApp(id) {
-  const o = findOrder(id);
-  if (!o) return;
-  const waPhone = formatWaPhone(o.phone);
-  const itemsText = o.items.map(it => `- ${it.name} (${it.qty} ${it.unit})`).join('\n');
-  const msg = `Halo ${o.customer}, pesanan Anda dari Toko Bangunan Sejahtera (DO #${o.doNumber || o.posId}) siap dikirim ke ${o.address}.\n\nRincian:\n${itemsText}\n\nMohon konfirmasi kesiapan penerimaan di lokasi. Terima kasih!`;
-  window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-  o.waSent = true;
-  addLog(o, 'Konfirmasi WhatsApp', `Pesan WA dikirim ke ${o.phone}`);
-  save(); render(); notify(`WhatsApp konfirmasi dibuka untuk ${o.customer}`);
-}
+    function formatWaPhone(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      return digits.startsWith('0') ? '62' + digits.slice(1) : digits;
+    }
 
-function driverDepart(id) {
-  const o = findOrder(id);
-  if (!o || o.status !== 'Siap Dikirim') return;
-  if (!o.waSent) { notify('Kirim WhatsApp konfirmasi ke pelanggan dulu sebelum berangkat.'); return; }
-  o.status = 'Dalam Pengiriman';
-  addLog(o, 'Dalam Pengiriman', 'Sopir berangkat menuju lokasi tujuan');
-  save(); dlg.close(); render(); notify(`#${o.doNumber} Dalam Pengiriman`);
-}
+    function sendCustomerWhatsApp(id) {
+      const o = findOrder(id);
+      if (!o) return;
+      const waPhone = formatWaPhone(o.phone);
+      const itemsText = o.items.map(it => `- ${it.name} (${it.qty} ${it.unit})`).join('\n');
+      const msg = `Halo ${o.customer}, pesanan Anda dari Toko Bangunan Sejahtera (DO #${o.doNumber || o.posId}) siap dikirim ke ${o.address}.\n\nRincian:\n${itemsText}\n\nMohon konfirmasi kesiapan penerimaan di lokasi. Terima kasih!`;
+      window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      o.waSent = true;
+      addLog(o, 'Konfirmasi WhatsApp', `Pesan WA dikirim ke ${o.phone}`);
+      save(); render(); notify(`WhatsApp konfirmasi dibuka untuk ${o.customer}`);
+    }
 
-function openDriverHandover(id) {
-  const o = findOrder(id);
-  if (!o) return;
-  handoverPhotoData = '';
-  $('dlgTitle').textContent = `Serah Terima — #${o.doNumber}`;
-  $('dlgBody').innerHTML = `
+    function driverDepart(id) {
+      const o = findOrder(id);
+      if (!o || o.status !== 'Siap Dikirim') return;
+      if (!o.waSent) { notify('Kirim WhatsApp konfirmasi ke pelanggan dulu sebelum berangkat.'); return; }
+      o.status = 'Dalam Pengiriman';
+      addLog(o, 'Dalam Pengiriman', 'Sopir berangkat menuju lokasi tujuan');
+      save(); dlg.close(); render(); notify(`#${o.doNumber} Dalam Pengiriman`);
+    }
+
+    function openDriverHandover(id) {
+      const o = findOrder(id);
+      if (!o) return;
+      handoverPhotoData = '';
+      $('dlgTitle').textContent = `Serah Terima — #${o.doNumber}`;
+      $('dlgBody').innerHTML = `
     <div class="box" style="margin-bottom:12px"><b>${esc(o.customer)}</b> (${esc(o.phone)})<div class="muted">${esc(o.address)}</div></div>
     <label for="recvName" style="display:block;margin-bottom:5px;font-weight:600;font-size:12.5px">Nama Penerima *</label>
     <input id="recvName" style="width:100%;margin-bottom:10px" placeholder="Contoh: Pak Budi (Mandor)">
@@ -1819,80 +2696,81 @@ function openDriverHandover(id) {
       <button type="button" class="btn secondary" onclick="dlg.close()">Batal</button>
       <button type="button" class="btn success" onclick="submitHandover('${esc(o.posId)}')">Konfirmasi Terkirim</button>
     </div>`;
-  dlg.showModal();
-  initSigPad();
-}
-
-let sigHasStroke = false;
-function initSigPad() {
-  sigHasStroke = false;
-  const c = $('sigPad'), ctx = c.getContext('2d');
-  ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.strokeStyle = '#111827';
-  let drawing = false;
-  const pos = e => { const r = c.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return { x: (t.clientX - r.left) * (c.width / r.width), y: (t.clientY - r.top) * (c.height / r.height) }; };
-  const start = e => { drawing = true; sigHasStroke = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
-  const move = e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
-  const end = () => { drawing = false; };
-  c.onmousedown = start; c.onmousemove = move; window.onmouseup = end;
-  c.ontouchstart = start; c.ontouchmove = move; c.ontouchend = end;
-}
-function clearSig() { $('sigPad').getContext('2d').clearRect(0, 0, 520, 125); sigHasStroke = false; }
-
-let handoverPhotoData = '';
-function onHandoverPhotoChange(input) {
-  const file = input.files && input.files[0];
-  if (!file) { handoverPhotoData = ''; return; }
-  const reader = new FileReader();
-  reader.onload = () => {
-    handoverPhotoData = reader.result;
-    const prev = $('recvPhotoPreview');
-    if (prev) { prev.src = handoverPhotoData; prev.style.display = 'block'; }
-    if ($('drvErr')) $('drvErr').textContent = '';
-  };
-  reader.readAsDataURL(file);
-}
-
-function submitHandover(id) {
-  const o = findOrder(id);
-  if (!o) return;
-  const name = $('recvName').value.trim();
-  if (!name) { $('drvErr').textContent = 'Nama penerima wajib diisi.'; return; }
-  if (!handoverPhotoData) { $('drvErr').textContent = 'Foto bukti serah terima wajib diunggah.'; return; }
-  o.receiverName = name; o.driverNote = $('recvNote').value.trim();
-  o.photoData = handoverPhotoData;
-  o.signatureData = sigHasStroke ? $('sigPad').toDataURL('image/png') : '';
-  o.status = 'Terkirim';
-  addLog(o, 'Terkirim', `Diterima oleh ${name}${o.driverNote ? ' · ' + o.driverNote : ''}`);
-  save(); dlg.close(); render(); notify(`#${o.doNumber} selesai terkirim`);
-}
-
-render();
-
-// Parallax on scroll + mouse-wheel horizontal scroll on .do-strip
-(function initMotionEffects() {
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const y = window.scrollY;
-        const ov = document.querySelector('.overview');
-        const tel = document.querySelector('.telemetry');
-        if (ov) ov.style.transform = `translate3d(0, ${Math.min(28, y * 0.06)}px, 0)`;
-        if (tel) tel.style.transform = `translate3d(0, ${Math.max(-18, y * -0.03)}px, 0)`;
-        ticking = false;
-      });
-    }, { passive: true });
-  }
-  document.addEventListener('wheel', (e) => {
-    const strip = e.target.closest('.do-strip');
-    if (strip && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-      e.preventDefault();
-      strip.scrollLeft += e.deltaY;
+      dlg.showModal();
+      initSigPad();
     }
-  }, { passive: false });
-})();
-</script>
+
+    let sigHasStroke = false;
+    function initSigPad() {
+      sigHasStroke = false;
+      const c = $('sigPad'), ctx = c.getContext('2d');
+      ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.strokeStyle = '#111827';
+      let drawing = false;
+      const pos = e => { const r = c.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return { x: (t.clientX - r.left) * (c.width / r.width), y: (t.clientY - r.top) * (c.height / r.height) }; };
+      const start = e => { drawing = true; sigHasStroke = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+      const move = e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
+      const end = () => { drawing = false; };
+      c.onmousedown = start; c.onmousemove = move; window.onmouseup = end;
+      c.ontouchstart = start; c.ontouchmove = move; c.ontouchend = end;
+    }
+    function clearSig() { $('sigPad').getContext('2d').clearRect(0, 0, 520, 125); sigHasStroke = false; }
+
+    let handoverPhotoData = '';
+    function onHandoverPhotoChange(input) {
+      const file = input.files && input.files[0];
+      if (!file) { handoverPhotoData = ''; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        handoverPhotoData = reader.result;
+        const prev = $('recvPhotoPreview');
+        if (prev) { prev.src = handoverPhotoData; prev.style.display = 'block'; }
+        if ($('drvErr')) $('drvErr').textContent = '';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitHandover(id) {
+      const o = findOrder(id);
+      if (!o) return;
+      const name = $('recvName').value.trim();
+      if (!name) { $('drvErr').textContent = 'Nama penerima wajib diisi.'; return; }
+      if (!handoverPhotoData) { $('drvErr').textContent = 'Foto bukti serah terima wajib diunggah.'; return; }
+      o.receiverName = name; o.driverNote = $('recvNote').value.trim();
+      o.photoData = handoverPhotoData;
+      o.signatureData = sigHasStroke ? $('sigPad').toDataURL('image/png') : '';
+      o.status = 'Terkirim';
+      addLog(o, 'Terkirim', `Diterima oleh ${name}${o.driverNote ? ' · ' + o.driverNote : ''}`);
+      save(); dlg.close(); render(); notify(`#${o.doNumber} selesai terkirim`);
+    }
+
+    render();
+
+    // Parallax on scroll + mouse-wheel horizontal scroll on .do-strip
+    (function initMotionEffects() {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            const y = window.scrollY;
+            const ov = document.querySelector('.overview');
+            const tel = document.querySelector('.telemetry');
+            if (ov) ov.style.transform = `translate3d(0, ${Math.min(28, y * 0.06)}px, 0)`;
+            if (tel) tel.style.transform = `translate3d(0, ${Math.max(-18, y * -0.03)}px, 0)`;
+            ticking = false;
+          });
+        }, { passive: true });
+      }
+      document.addEventListener('wheel', (e) => {
+        const strip = e.target.closest('.do-strip');
+        if (strip && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          strip.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+    })();
+  </script>
 </body>
+
 </html>
