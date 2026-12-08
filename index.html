@@ -957,7 +957,9 @@ function nextActionBtn(o, small) {
   }
   if (o.status === 'Siap Dikirim') {
     if (role !== 'sopir') return `<span class="muted" style="font-size:11px">Hanya Sopir</span>`;
-    return `<button type="button" class="btn${sm}" onclick="event.stopPropagation();driverDepart('${id}')">Kirim</button>`;
+    const waLabel = o.waSent ? 'WA Terkirim ✓' : 'Kirim WA';
+    const waCls = o.waSent ? 'btn secondary' + sm : 'btn success' + sm;
+    return `<button type="button" class="${waCls}" onclick="event.stopPropagation();sendCustomerWhatsApp('${id}')">${waLabel}</button> <button type="button" class="btn${sm}" onclick="event.stopPropagation();driverDepart('${id}')">Kirim</button>`;
   }
   if (o.status === 'Dalam Pengiriman') {
     if (role !== 'sopir') return `<span class="muted" style="font-size:11px">Hanya Sopir</span>`;
@@ -1483,9 +1485,28 @@ function submitWarehouse(id, targetStatus) {
   save(); dlg.close(); render(); notify(targetStatus === 'Siap Dikirim' ? `DO #${o.doNumber} terbit & Siap Dikirim` : `${o.posId} ditandai Bermasalah`);
 }
 
+function formatWaPhone(phone) {
+  const digits = String(phone || '').replace(/\D/g, '');
+  if (!digits) return '';
+  return digits.startsWith('0') ? '62' + digits.slice(1) : digits;
+}
+
+function sendCustomerWhatsApp(id) {
+  const o = findOrder(id);
+  if (!o) return;
+  const waPhone = formatWaPhone(o.phone);
+  const itemsText = o.items.map(it => `- ${it.name} (${it.qty} ${it.unit})`).join('\n');
+  const msg = `Halo ${o.customer}, pesanan Anda dari Toko Bangunan Sejahtera (DO #${o.doNumber || o.posId}) siap dikirim ke ${o.address}.\n\nRincian:\n${itemsText}\n\nMohon konfirmasi kesiapan penerimaan di lokasi. Terima kasih!`;
+  window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  o.waSent = true;
+  addLog(o, 'Konfirmasi WhatsApp', `Pesan WA dikirim ke ${o.phone}`);
+  save(); render(); notify(`WhatsApp konfirmasi dibuka untuk ${o.customer}`);
+}
+
 function driverDepart(id) {
   const o = findOrder(id);
   if (!o || o.status !== 'Siap Dikirim') return;
+  if (!o.waSent) { notify('Kirim WhatsApp konfirmasi ke pelanggan dulu sebelum berangkat.'); return; }
   o.status = 'Dalam Pengiriman';
   addLog(o, 'Dalam Pengiriman', 'Sopir berangkat menuju lokasi tujuan');
   save(); dlg.close(); render(); notify(`#${o.doNumber} Dalam Pengiriman`);
