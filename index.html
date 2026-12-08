@@ -1108,9 +1108,8 @@
 
     .login-ring-svg {
       position: absolute;
-      left: 0;
-      top: 0;
-      width: 49.02%;
+      inset: 0;
+      width: 100%;
       height: 100%;
       overflow: visible;
       pointer-events: none;
@@ -1786,15 +1785,18 @@
 
   <div id="loginWall" class="login-wall">
     <div class="login-shell">
-      <!-- Back arc of 3D black asphalt ring (passes behind left panel) -->
-      <svg class="login-ring-svg login-ring-back" viewBox="0 0 440 520" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+      <!-- Back arc of 3D black asphalt ring (passes behind both panels, peeks out left & right) -->
+      <svg class="login-ring-svg login-ring-back" viewBox="0 0 920 520" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
         <defs>
-          <path id="ringBackArc" d="M -68 352 C -76 292, 42 222, 200 205 C 345 190, 465 212, 472 268" />
+          <path id="ringBackArc" d="M -60 330 A 520 112 0 0 1 980 330" />
         </defs>
-        <use href="#ringBackArc" transform="translate(0, 7)" stroke="#090e17" stroke-width="44" stroke-linecap="round" />
-        <use href="#ringBackArc" stroke="#475569" stroke-width="44" stroke-linecap="round" />
-        <use href="#ringBackArc" stroke="#181e29" stroke-width="38" stroke-linecap="round" />
-        <use href="#ringBackArc" stroke="#e2e8f0" stroke-width="2.2" stroke-dasharray="11 11" stroke-linecap="round" opacity="0.75" />
+        <g transform="rotate(-11 460 330)">
+          <use href="#ringBackArc" transform="translate(0, 7)" stroke="#090e17" stroke-width="46" stroke-linecap="butt" />
+          <use href="#ringBackArc" stroke="#475569" stroke-width="46" stroke-linecap="butt" />
+          <use href="#ringBackArc" stroke="#181e29" stroke-width="40" stroke-linecap="butt" />
+          <use href="#ringBackArc" stroke="#222a38" stroke-width="30" stroke-linecap="butt" />
+          <use href="#ringBackArc" stroke="#e2e8f0" stroke-width="2.4" stroke-dasharray="11 11" stroke-linecap="butt" opacity="0.82" />
+        </g>
       </svg>
 
       <div class="login-aside">
@@ -1807,43 +1809,41 @@
         </div>
       </div>
 
-      <!-- Front arc of 3D black asphalt ring + static pickup truck turning outside left border -->
-      <svg class="login-ring-svg login-ring-front" viewBox="0 0 440 520" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+      <!-- Front arc of 3D black asphalt ring (sweeps flush to right panel) + static turning pickup -->
+      <svg class="login-ring-svg login-ring-front" viewBox="0 0 920 520" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
         <defs>
-          <path id="ringFrontArc" d="M -68 352 C -74 398, 22 418, 178 390 C 318 365, 438 318, 462 278" />
-          <filter id="ringShadow" x="-25%" y="-25%" width="150%" height="160%">
-            <feDropShadow dx="0" dy="12" stdDeviation="8" flood-color="#070c16" flood-opacity="0.34" />
+          <path id="ringFrontArc" d="M -60 330 A 520 112 0 0 0 980 330" />
+          <filter id="ringShadow" x="-20%" y="-25%" width="140%" height="160%">
+            <feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#070c16" flood-opacity="0.32" />
           </filter>
         </defs>
-        <g filter="url(#ringShadow)">
-          <use href="#ringFrontArc" transform="translate(0, 8)" stroke="#090e17" stroke-width="46" stroke-linecap="round" />
-          <use href="#ringFrontArc" stroke="#475569" stroke-width="46" stroke-linecap="round" />
-          <use href="#ringFrontArc" stroke="#181e29" stroke-width="40" stroke-linecap="round" />
-          <use href="#ringFrontArc" stroke="#222a38" stroke-width="30" stroke-linecap="round" />
-          <use href="#ringFrontArc" stroke="#e2e8f0" stroke-width="2.4" stroke-dasharray="11 11" stroke-linecap="round" opacity="0.88" />
-        </g>
+        <g transform="rotate(-11 460 330)">
+          <g filter="url(#ringShadow)">
+            <use href="#ringFrontArc" transform="translate(0, 7)" stroke="#090e17" stroke-width="46" stroke-linecap="butt" />
+            <use href="#ringFrontArc" stroke="#475569" stroke-width="46" stroke-linecap="butt" />
+            <use href="#ringFrontArc" stroke="#181e29" stroke-width="40" stroke-linecap="butt" />
+            <use href="#ringFrontArc" stroke="#222a38" stroke-width="30" stroke-linecap="butt" />
+            <use href="#ringFrontArc" stroke="#e2e8f0" stroke-width="2.4" stroke-dasharray="11 11" stroke-linecap="butt" opacity="0.88" />
+          </g>
 
-        <!-- Static 3D Pickup Truck turning on the outer-left curve outside the box border -->
-        <g transform="translate(-52, 378) rotate(32) scale(1.18)" filter="url(#ringShadow)">
-          <ellipse cx="0" cy="4" rx="22" ry="12" fill="#070c16" opacity="0.45" />
-          <!-- Tires -->
-          <rect x="-15" y="-11" width="9" height="4" rx="2" fill="#0b0f17" />
-          <rect x="8" y="-11" width="9" height="4" rx="2" fill="#0b0f17" />
-          <rect x="-15" y="7" width="9" height="4" rx="2" fill="#0b0f17" />
-          <rect x="8" y="7" width="9" height="4" rx="2" fill="#0b0f17" />
-          <!-- Pickup Cargo Bed -->
-          <rect x="-21" y="-9" width="22" height="18" rx="3" fill="#5B91A3" stroke="#131B2B" stroke-width="1" />
-          <rect x="-19" y="-7" width="16" height="14" rx="2" fill="#2F4A63" />
-          <!-- Material cargo inside bed -->
-          <rect x="-17" y="-5" width="7" height="6" rx="1.5" fill="#d97757" />
-          <rect x="-17" y="2" width="11" height="4.5" rx="1" fill="#e2b887" />
-          <rect x="-8" y="-5" width="5" height="6" rx="1" fill="#CFEAE0" />
-          <!-- Pickup Cab -->
-          <path d="M 1 -9 H 16 C 19 -9, 21 -7, 21 -4 V 4 C 21 7, 19 9, 16 9 H 1 Z" fill="#ffffff" stroke="#131B2B" stroke-width="1" />
-          <path d="M 9 -7 H 15 C 16.5 -7, 17.5 -5.5, 17.5 -4 V 4 C 17.5 5.5, 16.5 7, 15 7 H 9 Z" fill="#CFEAE0" />
-          <rect x="2" y="-6.5" width="7" height="13" rx="2" fill="#e2e8f0" />
-          <rect x="19.5" y="-7" width="2" height="4" rx="1" fill="#fde047" />
-          <rect x="19.5" y="3" width="2" height="4" rx="1" fill="#fde047" />
+          <!-- Static 3D Pickup Truck turning on the outer-left curve outside the box border -->
+          <g transform="translate(-44, 360) rotate(56) scale(1.18)" filter="url(#ringShadow)">
+            <ellipse cx="0" cy="4" rx="22" ry="12" fill="#070c16" opacity="0.45" />
+            <rect x="-15" y="-11" width="9" height="4" rx="2" fill="#0b0f17" />
+            <rect x="8" y="-11" width="9" height="4" rx="2" fill="#0b0f17" />
+            <rect x="-15" y="7" width="9" height="4" rx="2" fill="#0b0f17" />
+            <rect x="8" y="7" width="9" height="4" rx="2" fill="#0b0f17" />
+            <rect x="-21" y="-9" width="22" height="18" rx="3" fill="#5B91A3" stroke="#131B2B" stroke-width="1" />
+            <rect x="-19" y="-7" width="16" height="14" rx="2" fill="#2F4A63" />
+            <rect x="-17" y="-5" width="7" height="6" rx="1.5" fill="#d97757" />
+            <rect x="-17" y="2" width="11" height="4.5" rx="1" fill="#e2b887" />
+            <rect x="-8" y="-5" width="5" height="6" rx="1" fill="#CFEAE0" />
+            <path d="M 1 -9 H 16 C 19 -9, 21 -7, 21 -4 V 4 C 21 7, 19 9, 16 9 H 1 Z" fill="#ffffff" stroke="#131B2B" stroke-width="1" />
+            <path d="M 9 -7 H 15 C 16.5 -7, 17.5 -5.5, 17.5 -4 V 4 C 17.5 5.5, 16.5 7, 15 7 H 9 Z" fill="#CFEAE0" />
+            <rect x="2" y="-6.5" width="7" height="13" rx="2" fill="#e2e8f0" />
+            <rect x="19.5" y="-7" width="2" height="4" rx="1" fill="#fde047" />
+            <rect x="19.5" y="3" width="2" height="4" rx="1" fill="#fde047" />
+          </g>
         </g>
       </svg>
       <form class="login-card" onsubmit="submitLogin(event)">
