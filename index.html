@@ -1101,15 +1101,18 @@
 
     .login-shell {
       position: relative;
-      width: min(920px, 100%);
+      width: min(960px, 100%);
       background: transparent;
-      border-radius: 24px;
-      box-shadow: 0 20px 48px rgba(19, 27, 43, 0.08);
       display: grid;
-      grid-template-columns: 1fr 1.04fr;
-      align-items: stretch;
+      grid-template-columns: 430px 1fr;
+      gap: 58px;
+      align-items: center;
       overflow: visible;
-      animation: cardEnter 260ms ease-out;
+    }
+
+    .login-aside-wrap {
+      position: relative;
+      overflow: visible;
     }
 
     .login-ring-svg {
@@ -1127,33 +1130,22 @@
     }
 
     .login-ring-front {
-      z-index: 5;
-    }
-
-    .login-dash-flow {
-      animation: roadDashFlow 14s linear infinite;
-    }
-
-    @keyframes roadDashFlow {
-      from {
-        stroke-dashoffset: 0;
-      }
-
-      to {
-        stroke-dashoffset: -176;
-      }
+      z-index: 3;
     }
 
     .login-aside {
       position: relative;
       z-index: 2;
       overflow: visible;
-      border-radius: 24px 0 0 24px;
+      border-radius: 24px;
       background:
         linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
         linear-gradient(155deg, #131B2B 0%, #243b55 55%, #2F4A63 100%);
       background-size: 28px 28px, 28px 28px, 100% 100%;
+      box-shadow:
+        0 26px 56px rgba(19, 27, 43, 0.24),
+        0 8px 20px rgba(19, 27, 43, 0.12);
       color: #ffffff;
       padding: 34px 30px 26px;
       display: flex;
@@ -1199,7 +1191,6 @@
       max-height: 275px;
       object-fit: contain;
       filter: drop-shadow(0 14px 22px rgba(11, 18, 32, 0.28));
-      animation: scFloat 6.2s ease-in-out infinite;
     }
 
     .login-status-pill {
@@ -1254,13 +1245,16 @@
       z-index: 4;
       background: var(--card);
       border: 1px solid var(--card-border);
-      border-left: 0;
-      border-radius: 0 24px 24px 0;
-      padding: 28px 40px 88px;
+      border-radius: 24px;
+      box-shadow:
+        0 26px 56px rgba(19, 27, 43, 0.14),
+        0 8px 20px rgba(19, 27, 43, 0.06);
+      padding: 36px 38px 32px;
+      min-height: 520px;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      gap: 13px;
+      justify-content: center;
+      gap: 14px;
     }
 
     .login-head {
@@ -1421,13 +1415,11 @@
       margin-top: 2px;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 900px) {
       .login-shell {
         grid-template-columns: 1fr;
-        border-radius: 20px;
-        overflow: hidden;
-        background: var(--card);
-        border: 1px solid var(--card-border);
+        gap: 20px;
+        width: min(460px, 100%);
       }
 
       .login-ring-svg {
@@ -1436,7 +1428,7 @@
 
       .login-aside {
         min-height: auto;
-        border-radius: 0;
+        border-radius: 20px;
         padding: 26px 24px 12px;
       }
 
@@ -1450,9 +1442,9 @@
       }
 
       .login-card {
-        border: 0;
-        border-radius: 0;
-        padding: 26px 22px 24px;
+        min-height: auto;
+        border-radius: 20px;
+        padding: 28px 24px 26px;
       }
     }
 
@@ -1832,73 +1824,75 @@
 
   <div id="loginWall" class="login-wall">
     <div class="login-shell">
-      <!-- Back arc of 3D black asphalt ring (passes behind both panels, peeks out left & right) -->
-      <svg class="login-ring-svg login-ring-back" viewBox="0 0 920 520" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
-        <defs>
-          <path id="ringBackArc" d="M -60 392 A 520 92 0 0 1 980 392" />
-        </defs>
-        <g transform="rotate(-4 460 392)">
-          <use href="#ringBackArc" transform="translate(0, 7)" stroke="#090e17" stroke-width="44" stroke-linecap="butt" />
-          <use href="#ringBackArc" stroke="#475569" stroke-width="44" stroke-linecap="butt" />
-          <use href="#ringBackArc" stroke="#181e29" stroke-width="38" stroke-linecap="butt" />
-          <use href="#ringBackArc" stroke="#222a38" stroke-width="28" stroke-linecap="butt" />
-          <use class="login-dash-flow" href="#ringBackArc" stroke="#e2e8f0" stroke-width="2.2" stroke-dasharray="11 11" stroke-linecap="butt" opacity="0.82" />
-        </g>
-      </svg>
+      <div class="login-aside-wrap">
+        <!-- Back arc of 3D black asphalt ring (wraps behind left panel only) -->
+        <svg class="login-ring-svg login-ring-back" viewBox="0 0 430 520" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+          <defs>
+            <path id="ringBackArc" d="M -35 365 A 250 80 0 0 1 465 365" />
+          </defs>
+          <g transform="rotate(-11 215 365)">
+            <use href="#ringBackArc" transform="translate(0, 7)" stroke="#090e17" stroke-width="44" stroke-linecap="butt" />
+            <use href="#ringBackArc" stroke="#475569" stroke-width="44" stroke-linecap="butt" />
+            <use href="#ringBackArc" stroke="#181e29" stroke-width="38" stroke-linecap="butt" />
+            <use href="#ringBackArc" stroke="#222a38" stroke-width="28" stroke-linecap="butt" />
+            <use href="#ringBackArc" stroke="#e2e8f0" stroke-width="2.2" stroke-dasharray="11 11" stroke-linecap="butt" opacity="0.82" />
+          </g>
+        </svg>
 
-      <div class="login-aside">
-        <div class="login-aside-copy">
-          <div class="login-status-pill"><i></i><span>Operasional DO · Aktif</span></div>
-          <h2>Kontrol Penuh Pengiriman Material</h2>
-          <p>Sinkronisasi faktur ITB POS, verifikasi gudang, hingga bukti serah terima armada dalam satu alur.</p>
+        <div class="login-aside">
+          <div class="login-aside-copy">
+            <div class="login-status-pill"><i></i><span>Operasional DO · Aktif</span></div>
+            <h2>Kontrol Penuh Pengiriman Material</h2>
+            <p>Sinkronisasi faktur ITB POS, verifikasi gudang, hingga bukti serah terima armada dalam satu alur.</p>
+          </div>
+          <div class="login-aside-stage" aria-hidden="true">
+            <img class="login-3d-img" src="login-3d-cluster.png" alt="Ilustrasi 3D supply chain dan pengiriman material">
+          </div>
         </div>
-        <div class="login-aside-stage" aria-hidden="true">
-          <img class="login-3d-img" src="login-3d-cluster.png" alt="Ilustrasi 3D supply chain dan pengiriman material">
-        </div>
+
+        <!-- Front arc of 3D black asphalt ring (wraps left panel only) + static turning pickup -->
+        <svg class="login-ring-svg login-ring-front" viewBox="0 0 430 520" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+          <defs>
+            <path id="ringFrontArc" d="M -35 365 A 250 80 0 0 0 465 365" />
+            <linearGradient id="headlightCone" x1="0" y1="0.5" x2="1" y2="0.5">
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#fef08a" stop-opacity="0" />
+            </linearGradient>
+            <filter id="ringShadow" x="-20%" y="-25%" width="140%" height="160%">
+              <feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#070c16" flood-opacity="0.32" />
+            </filter>
+          </defs>
+          <g transform="rotate(-11 215 365)">
+            <g filter="url(#ringShadow)">
+              <use href="#ringFrontArc" transform="translate(0, 7)" stroke="#090e17" stroke-width="44" stroke-linecap="butt" />
+              <use href="#ringFrontArc" stroke="#475569" stroke-width="44" stroke-linecap="butt" />
+              <use href="#ringFrontArc" stroke="#181e29" stroke-width="38" stroke-linecap="butt" />
+              <use href="#ringFrontArc" stroke="#222a38" stroke-width="28" stroke-linecap="butt" />
+              <use href="#ringFrontArc" stroke="#e2e8f0" stroke-width="2.2" stroke-dasharray="11 11" stroke-linecap="butt" opacity="0.88" />
+            </g>
+
+            <!-- Static 3D Pickup Truck turning on the outer-left curve outside the box border -->
+            <g transform="translate(-26, 392) rotate(54) scale(1.12)" filter="url(#ringShadow)">
+              <path d="M 20 -6 L 62 -16 L 62 16 L 20 6 Z" fill="url(#headlightCone)" />
+              <ellipse cx="0" cy="4" rx="22" ry="12" fill="#070c16" opacity="0.45" />
+              <rect x="-15" y="-11" width="9" height="4" rx="2" fill="#0b0f17" />
+              <rect x="8" y="-11" width="9" height="4" rx="2" fill="#0b0f17" />
+              <rect x="-15" y="7" width="9" height="4" rx="2" fill="#0b0f17" />
+              <rect x="8" y="7" width="9" height="4" rx="2" fill="#0b0f17" />
+              <rect x="-21" y="-9" width="22" height="18" rx="3" fill="#5B91A3" stroke="#131B2B" stroke-width="1" />
+              <rect x="-19" y="-7" width="16" height="14" rx="2" fill="#2F4A63" />
+              <rect x="-17" y="-5" width="7" height="6" rx="1.5" fill="#d97757" />
+              <rect x="-17" y="2" width="11" height="4.5" rx="1" fill="#e2b887" />
+              <rect x="-8" y="-5" width="5" height="6" rx="1" fill="#CFEAE0" />
+              <path d="M 1 -9 H 16 C 19 -9, 21 -7, 21 -4 V 4 C 21 7, 19 9, 16 9 H 1 Z" fill="#ffffff" stroke="#131B2B" stroke-width="1" />
+              <path d="M 9 -7 H 15 C 16.5 -7, 17.5 -5.5, 17.5 -4 V 4 C 17.5 5.5, 16.5 7, 15 7 H 9 Z" fill="#CFEAE0" />
+              <rect x="2" y="-6.5" width="7" height="13" rx="2" fill="#e2e8f0" />
+              <rect x="19.5" y="-7" width="2" height="4" rx="1" fill="#fde047" />
+              <rect x="19.5" y="3" width="2" height="4" rx="1" fill="#fde047" />
+            </g>
+          </g>
+        </svg>
       </div>
-
-      <!-- Front arc of 3D black asphalt ring (sweeps visibly across both panels below login buttons) + static turning pickup -->
-      <svg class="login-ring-svg login-ring-front" viewBox="0 0 920 520" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
-        <defs>
-          <path id="ringFrontArc" d="M -60 392 A 520 92 0 0 0 980 392" />
-          <linearGradient id="headlightCone" x1="0" y1="0.5" x2="1" y2="0.5">
-            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.45" />
-            <stop offset="100%" stop-color="#fef08a" stop-opacity="0" />
-          </linearGradient>
-          <filter id="ringShadow" x="-20%" y="-25%" width="140%" height="160%">
-            <feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#070c16" flood-opacity="0.32" />
-          </filter>
-        </defs>
-        <g transform="rotate(-4 460 392)">
-          <g filter="url(#ringShadow)">
-            <use href="#ringFrontArc" transform="translate(0, 7)" stroke="#090e17" stroke-width="44" stroke-linecap="butt" />
-            <use href="#ringFrontArc" stroke="#475569" stroke-width="44" stroke-linecap="butt" />
-            <use href="#ringFrontArc" stroke="#181e29" stroke-width="38" stroke-linecap="butt" />
-            <use href="#ringFrontArc" stroke="#222a38" stroke-width="28" stroke-linecap="butt" />
-            <use class="login-dash-flow" href="#ringFrontArc" stroke="#e2e8f0" stroke-width="2.2" stroke-dasharray="11 11" stroke-linecap="butt" opacity="0.88" />
-          </g>
-
-          <!-- Static 3D Pickup Truck turning on the outer-left curve outside the box border -->
-          <g transform="translate(-44, 418) rotate(52) scale(1.18)" filter="url(#ringShadow)">
-            <path d="M 20 -6 L 62 -16 L 62 16 L 20 6 Z" fill="url(#headlightCone)" />
-            <ellipse cx="0" cy="4" rx="22" ry="12" fill="#070c16" opacity="0.45" />
-            <rect x="-15" y="-11" width="9" height="4" rx="2" fill="#0b0f17" />
-            <rect x="8" y="-11" width="9" height="4" rx="2" fill="#0b0f17" />
-            <rect x="-15" y="7" width="9" height="4" rx="2" fill="#0b0f17" />
-            <rect x="8" y="7" width="9" height="4" rx="2" fill="#0b0f17" />
-            <rect x="-21" y="-9" width="22" height="18" rx="3" fill="#5B91A3" stroke="#131B2B" stroke-width="1" />
-            <rect x="-19" y="-7" width="16" height="14" rx="2" fill="#2F4A63" />
-            <rect x="-17" y="-5" width="7" height="6" rx="1.5" fill="#d97757" />
-            <rect x="-17" y="2" width="11" height="4.5" rx="1" fill="#e2b887" />
-            <rect x="-8" y="-5" width="5" height="6" rx="1" fill="#CFEAE0" />
-            <path d="M 1 -9 H 16 C 19 -9, 21 -7, 21 -4 V 4 C 21 7, 19 9, 16 9 H 1 Z" fill="#ffffff" stroke="#131B2B" stroke-width="1" />
-            <path d="M 9 -7 H 15 C 16.5 -7, 17.5 -5.5, 17.5 -4 V 4 C 17.5 5.5, 16.5 7, 15 7 H 9 Z" fill="#CFEAE0" />
-            <rect x="2" y="-6.5" width="7" height="13" rx="2" fill="#e2e8f0" />
-            <rect x="19.5" y="-7" width="2" height="4" rx="1" fill="#fde047" />
-            <rect x="19.5" y="3" width="2" height="4" rx="1" fill="#fde047" />
-          </g>
-        </g>
-      </svg>
       <form class="login-card" onsubmit="submitLogin(event)">
         <div class="login-head">
           <h1>Masuk</h1>
