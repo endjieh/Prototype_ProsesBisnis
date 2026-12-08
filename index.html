@@ -552,13 +552,13 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Login Split Layout */
+    /* Login Centered Layout + Subtle Route Motion */
     .login-wall {
       position: fixed;
       inset: 0;
       background:
-        linear-gradient(to right, rgba(19, 27, 43, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(19, 27, 43, 0.03) 1px, transparent 1px),
+        linear-gradient(to right, rgba(19, 27, 43, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(19, 27, 43, 0.035) 1px, transparent 1px),
         #f5f6f8;
       background-size: 36px 36px;
       display: grid;
@@ -566,70 +566,91 @@
       padding: 20px;
       z-index: 100;
       overflow-y: auto;
+      overflow-x: hidden;
     }
     .login-wall.hidden { display: none; }
-    .login-shell {
-      width: min(860px, 100%);
+    .login-bg-scene {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .login-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .route-track {
+      fill: none;
+      stroke: rgba(19, 27, 43, 0.08);
+      stroke-width: 1.5;
+    }
+    .route-flow {
+      fill: none;
+      stroke: rgba(15, 118, 110, 0.24);
+      stroke-width: 1.75;
+      stroke-dasharray: 10 18;
+      stroke-linecap: round;
+      animation: routeDash 16s linear infinite;
+    }
+    .route-flow.slow {
+      stroke: rgba(19, 27, 43, 0.16);
+      stroke-dasharray: 6 22;
+      animation-duration: 24s;
+      animation-direction: reverse;
+    }
+    .route-node { fill: #ffffff; stroke: rgba(19, 27, 43, 0.22); stroke-width: 1.5; }
+    .route-node-core { fill: #0f766e; opacity: 0.45; }
+    .login-chip {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid #e4e7ec;
+      box-shadow: 0 4px 14px rgba(16, 24, 40, 0.04);
+      font-size: 11.5px;
+      color: #475467;
+      white-space: nowrap;
+      animation: chipFloat 9s ease-in-out infinite;
+    }
+    .login-chip b { color: #131B2B; font-weight: 600; }
+    .login-chip-dot { width: 6px; height: 6px; border-radius: 50%; background: #0f766e; opacity: 0.75; }
+    .login-chip.c1 { top: 16%; left: 7%; animation-delay: 0s; }
+    .login-chip.c2 { bottom: 18%; left: 9%; animation-delay: -3s; }
+    .login-chip.c3 { top: 20%; right: 7%; animation-delay: -1.5s; }
+    .login-chip.c4 { bottom: 16%; right: 8%; animation-delay: -4.5s; }
+    @keyframes routeDash {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -280; }
+    }
+    @keyframes chipFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .login-card {
+      position: relative;
+      z-index: 1;
+      width: min(420px, 100%);
       background: #ffffff;
       border: 1px solid #e4e7ec;
       border-radius: 16px;
       box-shadow: 0 12px 32px rgba(16, 24, 40, 0.08);
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      overflow: hidden;
-    }
-    .login-aside {
-      background:
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        #131B2B;
-      background-size: 28px 28px;
-      color: #f4f4f5;
       padding: 32px 28px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
+      justify-content: center;
+      gap: 16px;
+      animation: cardEnter 260ms ease-out;
     }
-    .login-aside-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      align-self: flex-start;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      font-size: 12px;
-      font-weight: 500;
-      color: #d4d4d8;
-    }
-    .login-aside-pill i { width: 6px; height: 6px; border-radius: 50%; background: #16a34a; display: inline-block; }
-    .login-aside h2 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; color: #ffffff; }
-    .login-aside p { margin: 0; font-size: 13.5px; line-height: 1.55; color: #94a3b8; }
-    .login-flow { display: flex; flex-direction: column; gap: 10px; }
-    .login-flow-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .login-flow-ico {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: rgba(207, 234, 224, 0.12);
-      color: #CFEAE0;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .login-flow-item b { display: block; font-size: 13px; font-weight: 500; color: #f4f4f5; }
-    .login-flow-item span { display: block; font-size: 12px; color: #94a3b8; }
-    .login-card { padding: 32px 28px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
     .login-head h1 { margin: 0 0 4px; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
     .login-head p { margin: 0; font-size: 13px; color: var(--muted); }
     .quick-accounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -647,11 +668,14 @@
     .quick-acc-btn:hover { background: #eef4f7; border-color: #94a3b8; }
     .quick-acc-btn b { display: block; font-size: 12px; font-weight: 600; }
     .quick-acc-btn span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
-    @media (max-width: 760px) {
-      .login-shell { grid-template-columns: 1fr; }
-      .login-aside { padding: 22px 20px; gap: 16px; }
-      .login-flow { display: none; }
+    @media (max-width: 960px) {
+      .login-chip { display: none; }
+    }
+    @media (max-width: 520px) {
       .login-card { padding: 24px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .route-flow, .login-chip, .login-card { animation: none; }
     }
     .role-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .role-opt {
@@ -794,59 +818,51 @@
   </dialog>
 
   <div id="loginWall" class="login-wall">
-    <div class="login-shell">
-      <div class="login-aside">
-        <div class="login-aside-pill"><i></i><span>Operasional DO · Live</span></div>
-        <div>
-          <h2>Kontrol Penuh Pengiriman Material</h2>
-          <p>Sinkronisasi faktur kasir ITB POS, verifikasi fisik gudang, hingga bukti serah terima armada dalam satu alur terstruktur.</p>
-        </div>
-        <div class="login-flow">
-          <div class="login-flow-item">
-            <div class="login-flow-ico" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h6"/></svg>
-            </div>
-            <div><b>Kasir · ITB POS</b><span>Tarik faktur &amp; impor JSON otomatis</span></div>
-          </div>
-          <div class="login-flow-item">
-            <div class="login-flow-ico" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            </div>
-            <div><b>Gudang · Checker SKU</b><span>Verifikasi fisik &amp; terbitkan No. DO</span></div>
-          </div>
-          <div class="login-flow-item">
-            <div class="login-flow-ico" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
-            </div>
-            <div><b>Sopir · Armada &amp; E-POD</b><span>Konfirmasi WA, foto bukti &amp; TTD digital</span></div>
-          </div>
+    <div class="login-bg-scene" aria-hidden="true">
+      <svg class="login-bg-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <path class="route-track" d="M -40 190 H 320 L 420 290 H 1040 L 1140 190 H 1480" />
+        <path class="route-flow" d="M -40 190 H 320 L 420 290 H 1040 L 1140 190 H 1480" />
+        <path class="route-track" d="M -40 710 H 280 L 380 610 H 1060 L 1160 710 H 1480" />
+        <path class="route-flow slow" d="M -40 710 H 280 L 380 610 H 1060 L 1160 710 H 1480" />
+        <path class="route-track" d="M 190 -20 V 190 M 1250 710 V 920" />
+        <circle class="route-node" cx="320" cy="190" r="5" />
+        <circle class="route-node-core" cx="320" cy="190" r="2.2" />
+        <circle class="route-node" cx="1140" cy="190" r="5" />
+        <circle class="route-node-core" cx="1140" cy="190" r="2.2" />
+        <circle class="route-node" cx="280" cy="710" r="5" />
+        <circle class="route-node-core" cx="280" cy="710" r="2.2" />
+        <circle class="route-node" cx="1160" cy="710" r="5" />
+        <circle class="route-node-core" cx="1160" cy="710" r="2.2" />
+      </svg>
+      <div class="login-chip c1"><span class="login-chip-dot"></span><b>ITB POS</b><span>Faktur Masuk</span></div>
+      <div class="login-chip c2"><span class="login-chip-dot"></span><b>Checker Gudang</b><span>Verifikasi SKU</span></div>
+      <div class="login-chip c3"><span class="login-chip-dot"></span><b>Armada DO</b><span>Konfirmasi WhatsApp</span></div>
+      <div class="login-chip c4"><span class="login-chip-dot"></span><b>E-POD</b><span>Foto Serah Terima</span></div>
+    </div>
+    <form class="login-card" onsubmit="submitLogin(event)">
+      <div class="login-head">
+        <h1>Login Sistem DO</h1>
+        <p>Masukkan kredensial divisi untuk melanjutkan</p>
+      </div>
+      <div>
+        <label for="loginUser" style="display:block;font-size:12px;font-weight:600;margin-bottom:6px">Username</label>
+        <input id="loginUser" type="text" placeholder="Contoh: kasir1" style="width:100%;min-height:44px" autocomplete="username" required>
+      </div>
+      <div>
+        <label for="loginPass" style="display:block;font-size:12px;font-weight:600;margin-bottom:6px">Password</label>
+        <input id="loginPass" type="password" placeholder="Masukkan password" style="width:100%;min-height:44px" autocomplete="current-password" required>
+      </div>
+      <p id="loginErr" class="err" style="margin:0"></p>
+      <button type="submit" class="btn" style="width:100%;border-radius:10px;min-height:44px;font-size:14px">Masuk</button>
+      <div>
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px">Pilih cepat akun divisi:</div>
+        <div class="quick-accounts">
+          <button type="button" class="quick-acc-btn" onclick="fillLogin('kasir1')"><b>kasir1</b><span>Kasir · ITB POS</span></button>
+          <button type="button" class="quick-acc-btn" onclick="fillLogin('gudang1')"><b>gudang1</b><span>Petugas Gudang</span></button>
+          <button type="button" class="quick-acc-btn" onclick="fillLogin('sopir1')"><b>sopir1</b><span>Sopir Armada</span></button>
         </div>
       </div>
-      <form class="login-card" onsubmit="submitLogin(event)">
-        <div class="login-head">
-          <h1>Login Sistem DO</h1>
-          <p>Masukkan kredensial divisi untuk melanjutkan</p>
-        </div>
-        <div>
-          <label for="loginUser" style="display:block;font-size:12px;font-weight:600;margin-bottom:6px">Username</label>
-          <input id="loginUser" type="text" placeholder="Contoh: kasir1" style="width:100%;min-height:44px" autocomplete="username" required>
-        </div>
-        <div>
-          <label for="loginPass" style="display:block;font-size:12px;font-weight:600;margin-bottom:6px">Password</label>
-          <input id="loginPass" type="password" placeholder="Masukkan password" style="width:100%;min-height:44px" autocomplete="current-password" required>
-        </div>
-        <p id="loginErr" class="err" style="margin:0"></p>
-        <button type="submit" class="btn" style="width:100%;border-radius:10px;min-height:44px;font-size:14px">Masuk</button>
-        <div>
-          <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px">Pilih cepat akun divisi:</div>
-          <div class="quick-accounts">
-            <button type="button" class="quick-acc-btn" onclick="fillLogin('kasir1')"><b>kasir1</b><span>Kasir · ITB POS</span></button>
-            <button type="button" class="quick-acc-btn" onclick="fillLogin('gudang1')"><b>gudang1</b><span>Petugas Gudang</span></button>
-            <button type="button" class="quick-acc-btn" onclick="fillLogin('sopir1')"><b>sopir1</b><span>Sopir Armada</span></button>
-          </div>
-        </div>
-      </form>
-    </div>
+    </form>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
