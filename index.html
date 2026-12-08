@@ -23,8 +23,8 @@
       --tertiary: #5B91A3;
       --accent-soft: #CFEAE0;
       --accent-soft-ink: #131B2B;
-      --shadow: 0 4px 12px rgba(16, 24, 40, 0.04);
-      --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.05);
+      --shadow: 0 12px 28px rgba(19, 27, 43, 0.09), 0 3px 8px rgba(19, 27, 43, 0.05);
+      --shadow-sm: 0 4px 12px rgba(19, 27, 43, 0.07), 0 1px 3px rgba(19, 27, 43, 0.05);
       --r: 12px;
     }
 
@@ -745,9 +745,23 @@
       padding: 9px 13px;
       border: 1px solid var(--line);
       border-radius: 11px;
-      background: rgba(255, 255, 255, 0.92);
+      background: #ffffff;
       color: var(--ink);
       min-height: 40px;
+      box-shadow:
+        0 3px 8px rgba(19, 27, 43, 0.06),
+        0 1px 2px rgba(19, 27, 43, 0.04);
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow:
+        0 4px 12px rgba(19, 27, 43, 0.08),
+        0 0 0 3px rgba(47, 74, 99, 0.14);
     }
 
     input.grow {
@@ -1286,13 +1300,16 @@
     .login-field {
       width: 100%;
       min-height: 46px;
-      background: #f5f6f8;
+      background: #ffffff;
       border: 1.5px solid var(--line);
       border-radius: 12px;
       padding: 0 14px;
       font: inherit;
       font-size: 14px;
       color: var(--ink);
+      box-shadow:
+        0 4px 10px rgba(19, 27, 43, 0.06),
+        0 1px 3px rgba(19, 27, 43, 0.04);
       transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
     }
 
@@ -1304,7 +1321,9 @@
       outline: none;
       background: #ffffff;
       border-color: var(--secondary);
-      box-shadow: 0 0 0 3px rgba(47, 74, 99, 0.14);
+      box-shadow:
+        0 6px 14px rgba(19, 27, 43, 0.08),
+        0 0 0 3px rgba(47, 74, 99, 0.14);
     }
 
     .login-pass-wrap {
