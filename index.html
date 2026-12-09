@@ -280,7 +280,7 @@
     .route-track {
       position: relative;
       height: 6px;
-      background: #e5e7eb;
+      background: rgba(255, 255, 255, 0.14);
       border-radius: 99px;
       margin: 8px 0 6px;
     }
@@ -305,7 +305,7 @@
 
     .mini-track {
       height: 5px;
-      background: #e5e7eb;
+      background: rgba(255, 255, 255, 0.14);
       border-radius: 99px;
       overflow: hidden;
       margin-top: 5px;
@@ -336,8 +336,8 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      background: rgba(249, 250, 251, 0.85);
-      border: 1px solid var(--line);
+      background: rgba(11, 17, 30, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 12px;
       padding: 12px 14px;
       font-size: 12.5px;
@@ -491,8 +491,8 @@
 
     .map-poly {
       cursor: pointer;
-      stroke: #fff;
-      stroke-width: 2;
+      stroke: #131B2B;
+      stroke-width: 1.8;
       stroke-linejoin: round;
       transition: opacity 140ms ease, filter 140ms ease;
     }
@@ -594,8 +594,8 @@
     }
 
     .ico-lime {
-      background: rgba(19, 27, 43, 0.08);
-      color: #131B2B;
+      background: rgba(207, 234, 224, 0.16);
+      color: #CFEAE0;
     }
 
     .ico-amber {
@@ -1841,11 +1841,12 @@
       position: sticky;
       top: 12px;
       z-index: 15;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(12px);
+      background: rgba(15, 26, 43, 0.88);
+      backdrop-filter: blur(14px);
       padding: 10px 12px;
       border-radius: 14px;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 20px rgba(4, 9, 20, 0.28);
     }
 
     .do-strip {
@@ -2353,7 +2354,7 @@
       for (let i = 0; i <= gridSteps; i++) {
         const y = pad.t + ch - (i / gridSteps) * ch;
         const val = Math.round((i / gridSteps) * maxV);
-        gridLines += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#e5e7eb" stroke-width="0.7" stroke-dasharray="${i === 0 ? '0' : '3,3'}"/>`;
+        gridLines += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="rgba(255, 255, 255, 0.14)" stroke-width="0.7" stroke-dasharray="${i === 0 ? '0' : '3,3'}"/>`;
         gridLines += `<text x="${pad.l - 5}" y="${y + 3.5}" text-anchor="end" fill="#9ca3af" font-size="8" font-family="inherit">${val}</text>`;
       }
       // X labels
@@ -2441,8 +2442,8 @@
 
       const polys = KLATEN_AREAS.map(a => {
         const c = counts[a.id];
-        let fill = '#dbe5ec';
-        if (c >= highThresh && c > 0) { fill = '#2F4A63'; highVol++; }
+        let fill = '#22334a';
+        if (c >= highThresh && c > 0) { fill = '#CFEAE0'; highVol++; }
         else if (c > 0) { fill = '#5B91A3'; lowVol++; }
         return `<path class="map-poly" d="${a.d}" fill="${fill}" onmouseenter="showMapTip('${esc(a.name)}',${c},${a.cx},${a.cy})" onmouseleave="hideMapTip()" onclick="q='${esc(a.name)}';renderOrdersBody();notify('Filter: ${esc(a.name)}')"/>`;
       }).join('');
@@ -2461,7 +2462,7 @@
         <div><div class="map-stat-lbl">Selesai terkirim</div><div class="map-stat-val">${donePct}%</div></div>
       </div>
       <div class="map-legend">
-        <span><i class="map-dot" style="background:#2F4A63"></i><b>${highVol}</b> High Vol.</span>
+        <span><i class="map-dot" style="background:#CFEAE0"></i><b>${highVol}</b> High Vol.</span>
         <span><i class="map-dot" style="background:#5B91A3"></i><b>${lowVol}</b> Low Vol.</span>
       </div>
     </div>`;
