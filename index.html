@@ -2185,10 +2185,16 @@
         return `<button type="button" class="btn${sm}" onclick="event.stopPropagation();openWarehouseVerify('${id}')">Cek Gudang</button>`;
       }
       if (o.status === 'Siap Dikirim') {
-        if (role !== 'sopir') return `<span class="muted" style="font-size:11px">Hanya Sopir</span>`;
-        const waLabel = o.waSent ? 'WA Terkirim ✓' : 'Kirim WA';
-        const waCls = o.waSent ? 'btn secondary' + sm : 'btn success' + sm;
-        return `<button type="button" class="${waCls}" onclick="event.stopPropagation();sendCustomerWhatsApp('${id}')">${waLabel}</button> <button type="button" class="btn${sm}" onclick="event.stopPropagation();driverDepart('${id}')">Kirim</button>`;
+        if (role === 'kasir') {
+          const waLabel = o.waSent ? 'WA Terkirim ✓' : 'Kirim WA';
+          const waCls = o.waSent ? 'btn secondary' + sm : 'btn success' + sm;
+          return `<button type="button" class="${waCls}" onclick="event.stopPropagation();sendCustomerWhatsApp('${id}')">${waLabel}</button>`;
+        }
+        if (role === 'sopir') {
+          const waStatus = o.waSent ? 'WA Kasir ✓' : 'Menunggu WA Kasir';
+          return `<span class="muted" style="font-size:11px">${waStatus}</span> <button type="button" class="btn${sm}" onclick="event.stopPropagation();driverDepart('${id}')">Kirim</button>`;
+        }
+        return `<span class="muted" style="font-size:11px">Kasir (WA) / Sopir</span>`;
       }
       if (o.status === 'Dalam Pengiriman') {
         if (role !== 'sopir') return `<span class="muted" style="font-size:11px">Hanya Sopir</span>`;
@@ -2721,6 +2727,7 @@
     }
 
     function sendCustomerWhatsApp(id) {
+      if (role !== 'kasir') { notify('Hanya kasir yang dapat mengirim WhatsApp konfirmasi.'); return; }
       const o = findOrder(id);
       if (!o) return;
       const waPhone = formatWaPhone(o.phone);
@@ -2735,7 +2742,7 @@
     function driverDepart(id) {
       const o = findOrder(id);
       if (!o || o.status !== 'Siap Dikirim') return;
-      if (!o.waSent) { notify('Kirim WhatsApp konfirmasi ke pelanggan dulu sebelum berangkat.'); return; }
+      if (!o.waSent) { notify('Menunggu kasir mengirim WhatsApp konfirmasi ke pelanggan dulu.'); return; }
       o.status = 'Dalam Pengiriman';
       addLog(o, 'Dalam Pengiriman', 'Sopir berangkat menuju lokasi tujuan');
       save(); dlg.close(); render(); notify(`#${o.doNumber} Dalam Pengiriman`);
