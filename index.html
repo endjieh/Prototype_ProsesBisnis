@@ -208,11 +208,16 @@
     }
 
     .glass {
-      background: var(--card);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      outline: 1px solid rgba(19, 27, 43, 0.08);
       border-radius: var(--r);
-      box-shadow: var(--shadow);
+      box-shadow:
+        0 16px 36px rgba(19, 27, 43, 0.11),
+        0 4px 12px rgba(19, 27, 43, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     /* Clean 12-col Overview Bento */
@@ -673,7 +678,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       margin-bottom: 14px;
     }
 
@@ -681,6 +686,19 @@
       margin: 0;
       font-size: 16px;
       font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .orders-search {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    @media (max-width: 1120px) {
+      .orders-head {
+        flex-wrap: wrap;
+      }
     }
 
     .count-badge {
@@ -695,32 +713,46 @@
 
     .seg-tabs {
       display: inline-flex;
-      gap: 4px;
+      gap: 6px;
       flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
     .seg-tabs button {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 999px;
+      border: 1px solid #d5dde7;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink-2);
+      padding: 7px 12px;
+      border-radius: 10px;
       font: inherit;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      box-shadow:
+        0 2px 6px rgba(19, 27, 43, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: background 140ms ease, border-color 140ms ease, transform 120ms ease, box-shadow 140ms ease, color 140ms ease;
     }
 
     .seg-tabs button:hover {
       color: var(--ink);
-      background: rgba(207, 234, 224, 0.4);
+      background: #ffffff;
+      border-color: var(--tertiary);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 12px rgba(19, 27, 43, 0.11);
+    }
+
+    .seg-tabs button:active {
+      transform: translateY(0);
+      box-shadow: 0 1px 3px rgba(19, 27, 43, 0.08);
     }
 
     .seg-tabs button.active {
-      background: #CFEAE0;
-      color: #131B2B;
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
       font-weight: 700;
-      box-shadow: 0 1px 4px rgba(19, 27, 43, 0.08);
+      box-shadow: 0 4px 12px rgba(19, 27, 43, 0.22);
     }
 
     .tools {
@@ -2592,14 +2624,12 @@
     <section class="glass orders-card">
       <div class="orders-head">
         <h3>Delivery Orders <span class="count-badge">${all.length}</span></h3>
+        <input class="orders-search" aria-label="Cari DO, faktur ITB POS, atau pelanggan" placeholder="Cari No. DO, No. Faktur ITB POS, atau nama pelanggan..." value="${esc(q)}" oninput="q=this.value;renderOrdersBody()">
         <div class="seg-tabs" role="tablist">
           ${['', 'Menunggu Cek Gudang', 'Siap Dikirim', 'Dalam Pengiriman', 'Terkirim', 'Bermasalah'].map(st =>
         `<button type="button" class="${statusFilter === st ? 'active' : ''}" onclick="statusFilter='${st}';render()">${st ? st.replace(' Cek Gudang', '') : 'Semua'}</button>`
       ).join('')}
         </div>
-      </div>
-      <div class="tools">
-        <input class="grow" aria-label="Cari DO, faktur ITB POS, atau pelanggan" placeholder="Cari No. DO, No. Faktur ITB POS, atau nama pelanggan..." value="${esc(q)}" oninput="q=this.value;renderOrdersBody()">
       </div>
       <div id="ordersBody"></div>
     </section>
