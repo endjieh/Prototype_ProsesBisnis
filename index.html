@@ -11,7 +11,10 @@
     rel="stylesheet">
   <style>
     :root {
-      --bg-grad: #f5f6f8;
+      --bg-grad:
+        radial-gradient(circle at 14% 18%, rgba(91, 145, 163, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 82%, rgba(207, 234, 224, 0.14), transparent 46%),
+        linear-gradient(155deg, #0b111e 0%, #131B2B 52%, #19263a 100%);
       --card: #ffffff;
       --card-border: #e4e7ec;
       --line: #e4e7ec;
@@ -38,6 +41,7 @@
       min-height: 100vh;
       font: 13.5px/1.5 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       background: var(--bg-grad);
+      background-attachment: fixed;
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
     }
@@ -146,6 +150,15 @@
       gap: 14px;
       flex-wrap: wrap;
       margin-bottom: 16px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 14px;
+      box-shadow:
+        0 14px 32px rgba(4, 9, 20, 0.28),
+        0 4px 10px rgba(4, 9, 20, 0.16);
     }
 
     .top-title {
@@ -208,15 +221,15 @@
     }
 
     .glass {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(18px) saturate(160%);
       -webkit-backdrop-filter: blur(18px) saturate(160%);
       border: 1px solid rgba(255, 255, 255, 0.92);
-      outline: 1px solid rgba(19, 27, 43, 0.08);
+      outline: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: var(--r);
       box-shadow:
-        0 16px 36px rgba(19, 27, 43, 0.11),
-        0 4px 12px rgba(19, 27, 43, 0.06),
+        0 18px 40px rgba(4, 9, 20, 0.34),
+        0 4px 12px rgba(4, 9, 20, 0.2),
         inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
@@ -1128,11 +1141,11 @@
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 20% 24%, rgba(91, 145, 163, 0.13), transparent 44%),
-        radial-gradient(circle at 82% 78%, rgba(207, 234, 224, 0.42), transparent 46%),
-        linear-gradient(to right, rgba(19, 27, 43, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(19, 27, 43, 0.03) 1px, transparent 1px),
-        var(--bg-grad);
+        radial-gradient(circle at 20% 24%, rgba(91, 145, 163, 0.22), transparent 44%),
+        radial-gradient(circle at 82% 78%, rgba(207, 234, 224, 0.14), transparent 46%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        #0d1524;
       background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
       display: grid;
       place-items: center;
