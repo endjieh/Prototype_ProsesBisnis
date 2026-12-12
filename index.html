@@ -212,14 +212,24 @@
     @keyframes maskReveal {
       from {
         clip-path: inset(0 0 100% 0 round 12px);
-        opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(14px);
       }
 
       to {
         clip-path: inset(0 0 0 0 round 12px);
-        opacity: 1;
         transform: translateY(0);
+      }
+    }
+
+    @keyframes maskWipeCard {
+      from {
+        clip-path: inset(0 100% 0 0 round 12px);
+        transform: translateX(-10px);
+      }
+
+      to {
+        clip-path: inset(0 0 0 0 round 12px);
+        transform: translateX(0);
       }
     }
 
@@ -246,35 +256,35 @@
     }
 
     .login-aside-copy {
-      animation: maskReveal 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: maskReveal 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .login-aside-stage {
-      animation: maskReveal 540ms 90ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: maskWipeCard 950ms 140ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .overview .spot-card {
-      animation: maskReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: maskReveal 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .overview .telemetry {
-      animation: stageUp 360ms 70ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: stageUp 480ms 110ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .do-strip {
-      animation: stageUp 360ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: stageUp 480ms 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .orders-card {
-      animation: stageUp 380ms 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: maskReveal 780ms 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .route-fill {
-      animation: maskWipeX 520ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: maskWipeX 900ms 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     dialog[open] {
-      animation: maskReveal 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: maskReveal 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     dialog::backdrop {
