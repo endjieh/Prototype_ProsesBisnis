@@ -53,6 +53,7 @@
       *::before,
       *::after {
         transition: none !important;
+        animation: none !important;
       }
     }
 
@@ -205,6 +206,145 @@
       padding: 0;
       cursor: pointer;
       font-weight: 600;
+    }
+
+    /* UX Polish: Reveal with Mask + Stage the Focus + Hick's Law */
+    @keyframes maskReveal {
+      from {
+        clip-path: inset(0 0 100% 0 round 12px);
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        clip-path: inset(0 0 0 0 round 12px);
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes maskWipeX {
+      from {
+        clip-path: inset(0 100% 0 0 round 99px);
+      }
+
+      to {
+        clip-path: inset(0 0 0 0 round 99px);
+      }
+    }
+
+    @keyframes stageUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .login-aside-copy {
+      animation: maskReveal 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .login-aside-stage {
+      animation: maskReveal 540ms 90ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .overview .spot-card {
+      animation: maskReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .overview .telemetry {
+      animation: stageUp 360ms 70ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .do-strip {
+      animation: stageUp 360ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .orders-card {
+      animation: stageUp 380ms 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .route-fill {
+      animation: maskWipeX 520ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    dialog[open] {
+      animation: maskReveal 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(5px);
+    }
+
+    .pos-menu {
+      position: relative;
+      display: inline-block;
+    }
+
+    .pos-menu summary {
+      list-style: none;
+    }
+
+    .pos-menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .pos-menu-pop {
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 6px);
+      min-width: 170px;
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 14px 30px rgba(19, 27, 43, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 30;
+    }
+
+    .pos-menu-pop button {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pos-menu-pop button:hover {
+      background: #f0f6f8;
+    }
+
+    .seg-more {
+      min-height: 34px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #d5dde7;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+
+    .seg-more.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
     }
 
     .glass {
@@ -631,18 +771,23 @@
       padding: 10px 14px;
       cursor: pointer;
       text-align: left;
-      transition: background 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+      opacity: 0.72;
+      transform: scale(0.985);
+      transition: background 140ms ease, transform 140ms ease, box-shadow 140ms ease, opacity 140ms ease;
     }
 
     .do-chip:hover {
+      opacity: 1;
+      transform: scale(1);
       background: rgba(255, 255, 255, 0.92);
     }
 
     .do-chip.active {
+      opacity: 1;
       background: #ffffff;
-      box-shadow: 0 6px 20px rgba(19, 27, 43, 0.08);
-      border-color: #5B91A3;
-      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(19, 27, 43, 0.10);
+      border-color: #2F4A63;
+      transform: translateY(-2px) scale(1);
     }
 
     .do-chip-top {
@@ -2545,8 +2690,13 @@
         <div class="spot-actions">
           ${nextActionBtn(spot, false)}
           <button type="button" class="btn secondary" onclick="openDetail('${esc(spot.posId)}')">Detail &amp; Cetak DO</button>
-          ${role === 'kasir' ? `<button type="button" class="btn secondary" onclick="simulatePosPull()">+ Tarik ITB POS</button>
-          <button type="button" class="btn secondary" onclick="openPosImportModal()">Impor JSON</button>` : ''}
+          ${role === 'kasir' ? `<details class="pos-menu">
+            <summary class="btn secondary">+ Sumber POS ▾</summary>
+            <div class="pos-menu-pop">
+              <button type="button" onclick="this.closest('details').open=false;simulatePosPull()">+ Tarik ITB POS</button>
+              <button type="button" onclick="this.closest('details').open=false;openPosImportModal()">Impor JSON POS</button>
+            </div>
+          </details>` : ''}
         </div>
       </div>` : `
       <div class="glass spot-card">
@@ -2626,9 +2776,14 @@
         <h3>Delivery Orders <span class="count-badge">${all.length}</span></h3>
         <input class="orders-search" aria-label="Cari DO, faktur ITB POS, atau pelanggan" placeholder="Cari No. DO, No. Faktur ITB POS, atau nama pelanggan..." value="${esc(q)}" oninput="q=this.value;renderOrdersBody()">
         <div class="seg-tabs" role="tablist">
-          ${['', 'Menunggu Cek Gudang', 'Siap Dikirim', 'Dalam Pengiriman', 'Terkirim', 'Bermasalah'].map(st =>
+          ${['', 'Menunggu Cek Gudang', 'Siap Dikirim', 'Terkirim'].map(st =>
         `<button type="button" class="${statusFilter === st ? 'active' : ''}" onclick="statusFilter='${st}';render()">${st ? st.replace(' Cek Gudang', '') : 'Semua'}</button>`
       ).join('')}
+          <select class="seg-more ${['Dalam Pengiriman', 'Bermasalah'].includes(statusFilter) ? 'active' : ''}" aria-label="Filter status lainnya" onchange="statusFilter=this.value;render()">
+            <option value="" ${!['Dalam Pengiriman', 'Bermasalah'].includes(statusFilter) ? 'selected' : ''}>Lainnya ▾</option>
+            <option value="Dalam Pengiriman" ${statusFilter === 'Dalam Pengiriman' ? 'selected' : ''}>Dalam Pengiriman</option>
+            <option value="Bermasalah" ${statusFilter === 'Bermasalah' ? 'selected' : ''}>Bermasalah</option>
+          </select>
         </div>
       </div>
       <div id="ordersBody"></div>
