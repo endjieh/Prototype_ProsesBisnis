@@ -1594,31 +1594,31 @@
       border: 1px solid var(--line);
       background: #ffffff;
       border-radius: 10px;
-      padding: 9px 6px;
-      min-height: 44px;
-      text-align: center;
+      padding: 10px 12px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       cursor: pointer;
       font: inherit;
+      font-size: 14px;
+      font-weight: 600;
       color: var(--ink);
-      transition: border-color 140ms ease, background 140ms ease;
+      box-shadow: 0 2px 6px rgba(19, 27, 43, 0.05);
+      transition: border-color 140ms ease, background 140ms ease, transform 120ms ease, box-shadow 140ms ease;
     }
 
     .quick-acc-btn:hover {
       background: #f0f6f8;
       border-color: var(--tertiary);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 12px rgba(19, 27, 43, 0.09);
     }
 
-    .quick-acc-btn b {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .quick-acc-btn span {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
+    .quick-acc-btn svg {
+      flex-shrink: 0;
+      color: var(--secondary);
     }
 
     @media (max-width: 900px) {
@@ -2127,12 +2127,18 @@
         <button type="submit" class="login-btn-primary">Masuk</button>
         <div class="login-divider">Atau pilih cepat akun</div>
         <div class="quick-accounts">
-          <button type="button" class="quick-acc-btn" onclick="fillLogin('kasir1')"><b>kasir1</b><span>Kasir · ITB
-              POS</span></button>
-          <button type="button" class="quick-acc-btn" onclick="fillLogin('gudang1')"><b>gudang1</b><span>Petugas
-              Gudang</span></button>
-          <button type="button" class="quick-acc-btn" onclick="fillLogin('sopir1')"><b>sopir1</b><span>Sopir
-              Armada</span></button>
+          <button type="button" class="quick-acc-btn" onclick="fillLogin('kasir1')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h6"/></svg>
+            <span>Kasir</span>
+          </button>
+          <button type="button" class="quick-acc-btn" onclick="fillLogin('gudang1')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            <span>Gudang</span>
+          </button>
+          <button type="button" class="quick-acc-btn" onclick="fillLogin('sopir1')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+            <span>Sopir</span>
+          </button>
         </div>
       </form>
     </div>
