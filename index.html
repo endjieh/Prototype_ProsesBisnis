@@ -1334,20 +1334,58 @@
       bottom: 20px;
       background: var(--ink);
       color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
+      padding: 11px 16px 13px;
+      border-radius: 12px;
       font-size: 12.5px;
       font-weight: 600;
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(14px) scale(0.96);
       pointer-events: none;
-      transition: opacity 150ms ease, transform 150ms ease;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(19, 27, 43, 0.24);
+      transition: opacity 180ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 50;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
+    }
+
+    .toast.show::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 100%;
+      background: #CFEAE0;
+      transform-origin: left center;
+      animation: toastBar 2.6s linear forwards;
+    }
+
+    @keyframes toastBar {
+      from {
+        transform: scaleX(1);
+      }
+
+      to {
+        transform: scaleX(0);
+      }
+    }
+
+    @keyframes rowFlash {
+      0% {
+        background: rgba(207, 234, 224, 0.92);
+      }
+
+      100% {
+        background: transparent;
+      }
+    }
+
+    tbody tr.row-flash {
+      animation: rowFlash 1.2s ease-out;
     }
 
     /* Login Split Card Layout (Aligned with App Palette) */
@@ -2341,10 +2379,15 @@
       return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
     };
 
+    let flashOrderId = '';
+    const _prevKpi = {};
+
     function notify(msg) {
       const t = $('toast');
       if (!t) return;
       t.textContent = msg;
+      t.classList.remove('show');
+      void t.offsetWidth;
       t.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
@@ -2433,6 +2476,7 @@
       addLog(order, 'Order Masuk dari ITB POS', `Faktur ${posId} (${order.paymentStatus}) — menunggu cek gudang sebelum DO terbit`);
       state.orders.unshift(order);
       activeId = posId;
+      flashOrderId = posId;
       save();
       return order;
     }
@@ -2501,7 +2545,7 @@
         const col = TRACK_COLOR[o.status] || '#94a3b8';
         const actionBtn = `${nextActionBtn(o, true)} <button type="button" class="btn secondary sm" onclick="event.stopPropagation();openDetail('${id}')">Detail</button>`;
         return `
-      <tr class="${o.posId === activeId ? 'selected-row' : ''}" onclick="selectOrder('${id}')">
+      <tr class="${o.posId === activeId ? 'selected-row' : ''} ${o.posId === flashOrderId ? 'row-flash' : ''}" onclick="selectOrder('${id}')">
         <td>${o.doNumber ? `<b>#${esc(o.doNumber)}</b>` : `<span class="muted">Belum terbit</span>`}</td>
         <td>${esc(o.customer)}</td>
         <td class="muted">${esc(o.posId)}</td>
@@ -2826,7 +2870,7 @@
         <div class="lime-card">
           <div class="big-ico ico-lime" aria-hidden="true">${BIG_ICONS.check}</div>
           <div>
-            <div class="tele-val">${checkedItems}/${totalItems}</div>
+            <div class="tele-val" data-kpi="checked" data-target="${checkedItems}" data-suffix="/${totalItems}">${checkedItems}/${totalItems}</div>
             <div class="tele-lbl">SKU Terverifikasi (${checkPct}%)</div>
           </div>
         </div>
@@ -2834,7 +2878,7 @@
         <div class="glass tele-card">
           <div class="big-ico ico-amber" aria-hidden="true">${BIG_ICONS.truck}</div>
           <div>
-            <div class="tele-val">${waitCount + shipCount} DO</div>
+            <div class="tele-val" data-kpi="active" data-target="${waitCount + shipCount}" data-suffix=" DO">${waitCount + shipCount} DO</div>
             <div class="tele-lbl">${waitCount} gudang · ${shipCount} pengiriman</div>
           </div>
         </div>
@@ -2902,10 +2946,32 @@
     </section>
   `;
       renderOrdersBody();
+      flashOrderId = '';
       renderChart();
       renderKlatenMap();
+      animateKpiNums();
       requestAnimationFrame(() => {
         glidePill($('nav'), 'side');
+      });
+    }
+
+    function animateKpiNums() {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('.tele-val[data-kpi]').forEach(el => {
+        const key = el.dataset.kpi;
+        const target = Number(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        const from = _prevKpi[key] ?? 0;
+        _prevKpi[key] = target;
+        if (reduced || from === target) { el.textContent = target + suffix; return; }
+        const start = performance.now(), dur = 380;
+        const step = now => {
+          const p = Math.min(1, (now - start) / dur);
+          const v = Math.round(from + (target - from) * (1 - Math.pow(1 - p, 3)));
+          el.textContent = v + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
       });
     }
 
@@ -3013,6 +3079,7 @@
         }
       }
       o.items = updated; o.status = targetStatus;
+      flashOrderId = o.posId;
       const gNote = $('whGeneralNote').value.trim();
       const diff = updated.filter(it => it.actualQty !== it.qty).length;
       const actionTitle = targetStatus === 'Siap Dikirim' ? `Lolos Cek · DO #${o.doNumber} Terbit` : 'Tandai Bermasalah (DO Ditahan)';
@@ -3036,6 +3103,7 @@
       const msg = `Halo ${o.customer}, pesanan Anda dari Toko Bangunan Sejahtera (DO #${o.doNumber || o.posId}) siap dikirim ke ${o.address}.\n\nRincian:\n${itemsText}\n\nMohon konfirmasi kesiapan penerimaan di lokasi. Terima kasih!`;
       window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       o.waSent = true;
+      flashOrderId = o.posId;
       addLog(o, 'Konfirmasi WhatsApp', `Pesan WA dikirim ke ${o.phone}`);
       save(); render(); notify(`WhatsApp konfirmasi dibuka untuk ${o.customer}`);
     }
@@ -3045,6 +3113,7 @@
       if (!o || o.status !== 'Siap Dikirim') return;
       if (!o.waSent) { notify('Menunggu kasir mengirim WhatsApp konfirmasi ke pelanggan dulu.'); return; }
       o.status = 'Dalam Pengiriman';
+      flashOrderId = o.posId;
       addLog(o, 'Dalam Pengiriman', 'Sopir berangkat menuju lokasi tujuan');
       save(); dlg.close(); render(); notify(`#${o.doNumber} Dalam Pengiriman`);
     }
@@ -3113,6 +3182,7 @@
       o.photoData = handoverPhotoData;
       o.signatureData = sigHasStroke ? $('sigPad').toDataURL('image/png') : '';
       o.status = 'Terkirim';
+      flashOrderId = o.posId;
       addLog(o, 'Terkirim', `Diterima oleh ${name}${o.driverNote ? ' · ' + o.driverNote : ''}`);
       save(); dlg.close(); render(); notify(`#${o.doNumber} selesai terkirim`);
       burstParticles();
